@@ -102,6 +102,11 @@ def editorial_http_error(error, path):
 def base_url():
     value = os.environ.get("ALPHAGBM_BASE_URL", "https://www.alphagbm.com").rstrip("/")
     parsed = urlparse(value)
+    if parsed.hostname == "alphagbm.com":
+        # The bare domain answers 307 to www and the opener below refuses
+        # redirects, so normalise it before the origin check.
+        value = value.replace("://alphagbm.com", "://www.alphagbm.com", 1)
+        parsed = urlparse(value)
     try:
         valid_port = parsed.port in (None, 443)
     except ValueError:
