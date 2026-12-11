@@ -17,7 +17,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, quote, urlencode, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-HOSTS = {"www.alphagbm.com", "alphagbm.com", "alphagbm.zeabur.app", "alphagbm-staging.zeabur.app", "dev.alphagbm.com"}
+HOSTS = {"www.alphagbm.com", "alphagbm.com", "dev.alphagbm.com", "aws-api.alphagbm.com"}
 MAX_BYTES = 12_000_000
 MAX_ERROR_BYTES = 16_384
 TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.^=-]{0,23}$")
@@ -102,6 +102,11 @@ def editorial_http_error(error, path):
 def base_url():
     value = os.environ.get("ALPHAGBM_BASE_URL", "https://www.alphagbm.com").rstrip("/")
     parsed = urlparse(value)
+    if parsed.hostname == "alphagbm.com":
+        # The bare domain answers 307 to www and the opener below refuses
+        # redirects, so normalise it before the origin check.
+        value = value.replace("://alphagbm.com", "://www.alphagbm.com", 1)
+        parsed = urlparse(value)
     try:
         valid_port = parsed.port in (None, 443)
     except ValueError:
