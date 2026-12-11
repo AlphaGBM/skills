@@ -17,7 +17,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, quote, urlencode, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-HOSTS = {"www.alphagbm.com", "alphagbm.com", "alphagbm.zeabur.app", "alphagbm-staging.zeabur.app", "dev.alphagbm.com"}
+HOSTS = {"www.alphagbm.com", "alphagbm.com", "alphagbm.zeabur.app", "alphagbm-staging.zeabur.app", "dev.alphagbm.com", "aws-api.alphagbm.com"}
 MAX_BYTES = 12_000_000
 MAX_ERROR_BYTES = 16_384
 TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.^=-]{0,23}$")
