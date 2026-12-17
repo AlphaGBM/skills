@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-stock-research",
+  "name": {
+    "zh": "单只股票分析",
+    "en": "Stock research"
+  },
+  "description": "Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research.",
+  "purpose": "Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research.",
+  "mode": "stock",
+  "status": "account_workflow",
+  "boundary": "Uses the existing account analysis endpoint with an approved allowance. Paid end-to-end host verification is pending. Structured output may lack independent sentiment/homepage-selection fields.",
+  "instructions": "Confirm ticker and market. Show the returned score basis, quote dates, fundamentals and risks. Read the public sentiment dataset only as separate dated context; do not claim it was an input to a cached model report. Never invent a homepage selection snapshot or profit probability."
+}

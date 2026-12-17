@@ -1,0 +1,183 @@
+"""Product task runner. Standard library only; public reads never attach a key."""
+import argparse
+import html
+import json
+from pathlib import Path
+import sys
+from urllib.parse import urlencode, urlparse
+import workflow
+
+ROOT = Path(__file__).resolve().parent
+
+def catalogue():
+    return json.loads((ROOT / 'product-catalog.json').read_text())
+
+def access(language, skill=None):
+    return {'status': 'navigation_only', 'requestedSkill': skill, 'purchaseCreated': False, 'capabilityPurchaseVerified': False, 'pricingUrl': 'https://www.alphagbm.com/' + language + '/pricing',
+            'accountUrl': 'https://www.alphagbm.com/api-keys',
+            'price': None, 'discount': None, 'remainingAllowance': None,
+            'note': 'Check current account entitlements and checkout terms. No checkout or payment was created.'}
+
+def run(args):
+    cat = catalogue()
+    if args.command == 'guide':
+        return {'catalogue': {'version': cat['version'], 'skills': [{k:x[k] for k in ('id','name','status','boundary')} for x in cat['skills']]}, 'access': access(args.lang)}
+    if args.command == 'access':
+        return access(args.lang, args.skill)
+    item = next((x for x in cat['skills'] if x['id'] == args.skill), None)
+    if item is None:
+        raise workflow.WorkflowError('UNKNOWN_SKILL', 'Use a stable ID from the guide.')
+    mode = item['mode']
+    if mode == 'guide':
+        return run(parser().parse_args(['guide','--lang',args.lang]))
+    if mode == 'blocked':
+        raise workflow.WorkflowError('CAPABILITY_NOT_RELEASED', item['boundary'], {'skill': item['id'], 'status': item['status']})
+    if mode == 'course':
+        return {'status': 'navigation_only', 'url': 'https://www.alphagbm.com/' + args.lang + '/knowledge/courses/' + item['course'],
+                'language': 'zh_original', 'boundary': item['boundary']}
+    if mode == 'stock':
+        if not args.ticker:
+            raise workflow.WorkflowError('INPUT_REQUIRED', 'Provide an explicit stock ticker and market suffix if needed.')
+        command = ['stock', args.ticker, '--style', args.style, '--workflow', '--lang', args.lang]
+        if args.confirm_usage:
+            command.append('--confirm-usage')
+        return workflow.execute(workflow.parser().parse_args(command))
+    if mode == 'opportunities':
+        return workflow.execute(workflow.parser().parse_args(['radar', '--market', args.market, '--limit', str(args.limit)]))
+    if mode == 'editorial':
+        if args.slug:
+            if args.page != 1 or args.query:
+                raise workflow.WorkflowError('INVALID_FILTER','A single article cannot use pagination or search filters.')
+            result = workflow.execute(workflow.parser().parse_args(['research','--slug',args.slug,'--lang',args.lang]))
+        else:
+            params={'collection':item['collection'],'lang':args.lang,'limit':args.limit,'page':args.page,'sort':'date'}
+            if item.get('view'):params['view']=item['view']
+            if args.query:params['q']=args.query
+            result=workflow.fetch_json('GET','/api/insights/catalogue?'+urlencode(params))
+            if not isinstance(result.get('articles'),list):
+                raise workflow.WorkflowError('INVALID_RESPONSE','Published article records are unavailable.')
+            workflow.validate_catalogue_workflows(result['articles'],args.lang)
+        return {'scope':'published_content_only','data':result,'boundary':item['boundary']}
+    path = item['endpoint']
+    if mode == 'macro':
+        path += '?' + urlencode({'page_size': args.limit, 'page': args.page, 'q': args.query or ''})
+    data = workflow.fetch_json('GET', path)
+    return {'scope': item['status'], 'data': data, 'boundary': item['boundary']}
+
+def render(value, language='en', title='AlphaGBM'):
+    zh = language == 'zh'
+    esc = lambda x: html.escape(str(x), quote=True)
+    intro = 'AlphaGBM，把数据、基本面与市场情绪连接到你的研究。' if zh else 'AlphaGBM connects data, fundamentals and market sentiment to your research.'
+    labels = ['概览', '数据与依据', '账户与下一步'] if zh else ['Overview', 'Data and evidence', 'Account and next steps']
+    # Render values as text, never source HTML, scripts, or URLs supplied by upstream content.
+    def node(x, depth=0):
+        if isinstance(x, dict):
+            return '<dl>' + ''.join('<dt>'+esc(k)+'</dt><dd>'+node(v,depth+1)+'</dd>' for k,v in x.items()) + '</dl>'
+        if isinstance(x, list):
+            if x and all(isinstance(v,dict) for v in x) and depth < 4:
+                keys=list(dict.fromkeys(k for row in x for k in row))
+                return '<div class="scroll"><table><thead><tr>'+''.join('<th>'+esc(k)+'</th>' for k in keys)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+node(row.get(k),depth+1)+'</td>' for k in keys)+'</tr>' for row in x)+'</tbody></table></div>'
+            return '<ul>'+''.join('<li>'+node(v,depth+1)+'</li>' for v in x)+'</ul>'
+        if isinstance(x,str):
+            u=urlparse(x)
+            if u.scheme in ('https','http') and u.netloc and not u.username and not u.password:
+                return '<a rel="noreferrer noopener" href="'+esc(x)+'">'+esc(u.netloc)+'</a>'
+        return esc('—' if x is None else x)
+    counts = len(value) if isinstance(value,(dict,list)) else 1
+    overview = ('保留原始时间、范围与缺失值。' if zh else 'Original dates, scope and missing values are preserved.')
+    next_label = '查看套餐与权益' if zh else 'View plans and access'
+    nav = ''.join('<a href="#s'+str(i)+'">'+v+'</a>' for i,v in enumerate(labels))
+    # Localize catalogue display without changing the original structured result.
+    if isinstance(value,dict) and 'catalogue' in value:
+        value={**value,'catalogue':{**value['catalogue'],'skills':[{**row,'name':row['name'][language]} for row in value['catalogue']['skills']]}}
+    body=value.get('data',value) if isinstance(value,dict) else value
+    preview_html=''
+    if isinstance(body,dict) and isinstance(body.get('articles'),list):
+        articles=body['articles']
+        preview_html='<p>'+str(len(articles))+(' 条记录' if zh else ' records')+'</p>'
+        if not articles:preview_html+='<p>'+('没有匹配的公开内容。' if zh else 'No matching published records.')+'</p>'
+        for article in articles[:5]:
+            description=str(article.get('description',''))
+            excerpt=description[:120 if zh else 240]
+            if excerpt!=description:excerpt+='…'
+            preview_html+='<article><h3>'+esc(article.get('title',''))+'</h3><p>'+esc(excerpt)+'</p><small>'+esc(article.get('published_at','—'))+'</small>'
+            for source in article.get('sources',[]):
+                preview_html+='<p>'+esc(source.get('name',''))+' · '+node(source.get('url'))+'</p>'
+            preview_html+='</article>'
+    elif isinstance(value,dict) and 'catalogue' in value:
+        preview_html='<div class="cards">'
+        for row in value['catalogue']['skills']:
+            status=row['status']
+            translations={'not_released':'尚未开放','public_preview':'公开预览','public_read':'公开读取','account_workflow':'账户分析','local':'本地指南','navigation':'课程导航'}
+            preview_html+='<article><h3>'+esc(row['name'])+'</h3><span class="pill">'+esc(translations.get(status,status) if zh else status.replace('_',' '))+'</span></article>'
+        preview_html+='</div>'
+    else:
+        preview=body
+        if isinstance(body,dict) and isinstance(body.get('items'),list):
+            preview=[{k:v for k,v in row.items() if k in ('title','summary','symbol','market','asOf','published_at','status','score','source_name')} if isinstance(row,dict) else row for row in body['items'][:5]]
+        preview_html=node(preview)
+    purchase_note=('套餐链接仅供了解现有权益，不表示本次数据已开放购买。' if zh else 'The plan link describes existing access; it does not mean this dataset is available to purchase.')
+    css = """
+:root{color-scheme:light dark;--bg:#f5f8f8;--fg:#152c2e;--card:white;--line:#c8d9d9}
+@media(prefers-color-scheme:dark){:root{--bg:#101b1d;--fg:#e2eeee;--card:#18282b;--line:#395355}}
+*{box-sizing:border-box}main,section,article,details,dd{min-width:0}a,p,small,h3{overflow-wrap:anywhere}body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui;margin:0}
+main{max-width:1050px;margin:auto;padding:28px 18px}header{border-top:5px solid #169c98}
+h1{font-size:clamp(24px,5vw,38px)}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:#168e8a}
+section{background:var(--card);padding:22px;border:1px solid var(--line);border-radius:14px;margin:22px 0}
+dt{font-weight:650}dd{margin:0 0 12px;overflow-wrap:anywhere}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);min-width:100px;vertical-align:top}
+article{padding:16px 0;border-bottom:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}ul{padding-left:22px}.pill{display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:20px}summary{cursor:pointer}
+"""
+    return f'''<!doctype html><html lang="{language}"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{esc(title)}</title><style>{css}</style><main><header><p>{intro}</p>
+<h1>{esc(title)}</h1><nav>{nav}</nav></header>
+<section id="s0"><h2>{labels[0]}</h2><p>{overview}</p>{preview_html}</section>
+<section id="s1"><h2>{labels[1]}</h2><details><summary>{labels[1]}</summary>{node(value)}</details></section>
+<section id="s2"><h2>{labels[2]}</h2><p>{purchase_note}</p><a href="https://www.alphagbm.com/{language}/pricing">{next_label}</a></section>
+</main></html>'''
+
+def parser():
+    p=argparse.ArgumentParser(description='AlphaGBM product Skills. No demo substitution or automatic paid retries.')
+    p.add_argument('command', choices=['guide','access','run'])
+    p.add_argument('skill',nargs='?')
+    p.add_argument('--lang',choices=['zh','en'],default='en')
+    p.add_argument('--ticker',type=workflow.symbol)
+    p.add_argument('--market',choices=['US','HK','CN','ALL'],default='ALL')
+    p.add_argument('--style',choices=['quality','value','growth','momentum','balanced'],default='quality')
+    p.add_argument('--limit',type=workflow.limit,default=5)
+    p.add_argument('--page',type=int,default=1)
+    p.add_argument('--query');p.add_argument('--slug')
+    p.add_argument('--confirm-usage',action='store_true')
+    p.add_argument('--html',type=Path,help='Write an HTML preview to a new file; JSON remains on stdout.')
+    return p
+
+def main():
+    args=parser().parse_args()
+    output = None
+    result_emitted = False
+    try:
+        if not 1 <= args.page <= 1000: raise workflow.WorkflowError('INVALID_PAGE','Page must be positive.')
+        # Reserve a new file before any potentially chargeable call. Includes dangling symlinks.
+        if args.html:
+            try: output = args.html.open('x',encoding='utf-8')
+            except FileExistsError: raise workflow.WorkflowError('OUTPUT_EXISTS','Choose a new HTML output path before calling a service.') from None
+        value=run(args)
+        print(json.dumps(value,ensure_ascii=False,allow_nan=False))
+        result_emitted = True
+        if output:
+            item = next((x for x in catalogue()['skills'] if x['id'] == args.skill), None)
+            title = item['name'][args.lang] if item else 'AlphaGBM'
+            output.write(render(value,args.lang,title))
+    except workflow.WorkflowError as e:
+        print(json.dumps({'error':e.code,'message':e.message,'details':e.details},ensure_ascii=False));return 1
+    except (OSError,ValueError) as e:
+        print(json.dumps({'error':'OUTPUT_OR_INPUT_ERROR','message':str(e),'retry':'Do not repeat a submitted paid operation; preserve the emitted JSON result.'}),file=sys.stderr if result_emitted else sys.stdout);return 1
+    finally:
+        if output:
+            output.close()
+            if not result_emitted: args.html.unlink(missing_ok=True)
+    return 0
+
+if __name__=='__main__':sys.exit(main())

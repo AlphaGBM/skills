@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-social",
+  "name": {
+    "zh": "科技与投资社媒讨论",
+    "en": "Social discussions"
+  },
+  "description": "Find technology and investing social discussion data; no continuous collection service is released.",
+  "purpose": "Find technology and investing social discussion data; no continuous collection service is released.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+  "instructions": ""
+}

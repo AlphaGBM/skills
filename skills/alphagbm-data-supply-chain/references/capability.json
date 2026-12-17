@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-supply-chain",
+  "name": {
+    "zh": "全球供应链关系",
+    "en": "Supply chain relationships"
+  },
+  "description": "Query customer and supplier relationships when a licensed external dataset is available.",
+  "purpose": "Query customer and supplier relationships when a licensed external dataset is available.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+  "instructions": ""
+}

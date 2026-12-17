@@ -1,0 +1,14 @@
+{
+  "id": "alphagbm-stocks-course",
+  "name": {
+    "zh": "股票课程",
+    "en": "Stock course"
+  },
+  "description": "Navigate the stock course and authorized chapters; do not reproduce locked lessons.",
+  "purpose": "Navigate the stock course and authorized chapters; do not reproduce locked lessons.",
+  "mode": "course",
+  "status": "navigation",
+  "boundary": "Public introductions, sign-in and membership chapters follow the website’s existing access. Original lessons are Chinese; English landing pages are not full translations.",
+  "instructions": "Use the official course directory, identify the learning objective and recommend a short sequence from actual chapter titles. Do not invent lessons or unlock full content through source repository files.",
+  "course": "stocks"
+}

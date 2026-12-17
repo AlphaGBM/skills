@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-options-chain",
+  "name": {
+    "zh": "期权链与波动率",
+    "en": "Options chain data"
+  },
+  "description": "Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
+  "purpose": "Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+  "instructions": ""
+}

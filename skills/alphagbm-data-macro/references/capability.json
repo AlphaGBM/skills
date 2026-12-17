@@ -1,0 +1,14 @@
+{
+  "id": "alphagbm-data-macro",
+  "name": {
+    "zh": "宏观与政策资讯",
+    "en": "Macro and policy news"
+  },
+  "description": "Read macro, energy and policy event records; not a complete economic time-series database.",
+  "purpose": "Read macro, energy and policy event records; not a complete economic time-series database.",
+  "mode": "macro",
+  "status": "public_read",
+  "boundary": "Preserve event time, publication time, data period, demo flags and original sources.",
+  "instructions": "",
+  "endpoint": "/api/macro-news"
+}

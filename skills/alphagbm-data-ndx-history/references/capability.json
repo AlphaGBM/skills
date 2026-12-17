@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-ndx-history",
+  "name": {
+    "zh": "纳指100历史成分与估值",
+    "en": "Nasdaq-100 history"
+  },
+  "description": "Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
+  "purpose": "Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+  "instructions": ""
+}

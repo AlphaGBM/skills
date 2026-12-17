@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-stocks",
+  "name": {
+    "zh": "股票行情与基本面",
+    "en": "Stock market data"
+  },
+  "description": "Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
+  "purpose": "Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+  "instructions": ""
+}

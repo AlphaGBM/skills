@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-hk-filings",
+  "name": {
+    "zh": "港股公司公告",
+    "en": "Hong Kong filings"
+  },
+  "description": "Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
+  "purpose": "Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+  "instructions": ""
+}

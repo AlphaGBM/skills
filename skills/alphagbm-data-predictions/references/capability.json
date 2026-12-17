@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-predictions",
+  "name": {
+    "zh": "预测市场数据",
+    "en": "Prediction market data"
+  },
+  "description": "Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
+  "purpose": "Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+  "instructions": ""
+}
