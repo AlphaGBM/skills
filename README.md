@@ -24,13 +24,14 @@
 Install the news package into your chosen client, then ask: “Use AlphaGBM to show a few published news items, with dates and sources. Give me a concise HTML preview.”
 
 ```sh
-git clone --branch feature/product-skills-v4 --single-branch https://github.com/xichenruanjian/skills.git alphagbm-skills-v4
+git clone https://github.com/AlphaGBM/skills.git alphagbm-skills-v4
 cd alphagbm-skills-v4
-npx skills@1.9.0 add . --skill alphagbm-data-news --agent codex --copy -y
+git checkout --detach 72d61dd6f08f8f1c71109261b2f740085979093d
+test ! -e .agents/skills/alphagbm-data-news && test ! -L .agents/skills/alphagbm-data-news && npx skills@1.9.0 add . --skill alphagbm-data-news --agent codex --copy -y
 python3 .agents/skills/alphagbm-data-news/scripts/run.py run alphagbm-data-news --lang en --limit 3 --html news.html
 ```
 
-This command installs the v4 review branch from the contributor fork. The official default branch remains v3 until the release PR is merged. Inspect the checkout revision before installing; existing installations are never silently migrated. For Claude Code/Cursor and WorkBuddy see the host-specific installation guide. Do not install all packages by default. The Python runner needs Python 3.9+ and no additional package dependencies.
+This command installs the verified v4 package revision from the official repository after this release PR is merged. Before merge, reviewers use the contributor checkout linked in PR #37. The existing-directory guard stops instead of overwriting an installed package; upgrade instructions preserve customizations. For Claude Code/Cursor and WorkBuddy see the host-specific installation guide. Do not install all packages by default. The Python runner needs Python 3.9+ and no additional package dependencies.
 
 Results start with a short introduction and task contents, then concise evidence. HTML is delivered as a real artifact when the host supports it; JSON data remains available. No synthetic fallback, fabricated dates, prices or subscription discounts.
 

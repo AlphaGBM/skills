@@ -4,7 +4,7 @@
 
 - 25 generated, self-contained packages; installer discovery found exactly25 and no archived v3 Skill.
 - skill-creator frontmatter validator:25 passed using isolated PyYAML environment (system Python lacks PyYAML).
-- 91 offline tests passed on Python3.9.6: retained HTTP/auth/usage, stock, option, news/report and review regression tests plus product pending-capability rejection, public-only reads, pagination, HTML escaping, output preflight and preservation, language, archive discovery and isolated execution.
+- 93 offline tests passed on Python3.9.6: retained HTTP/auth/usage, stock, option, news/report and review regression tests plus product pending-capability rejection, public-only reads, pagination, HTML escaping, output preflight and preservation, language, archive discovery and isolated execution.
 - Public terminal reads without credentials succeeded for news, public reports, macro, compute, sentiment, Hynix and stock opportunities. Returned records retain their actual dates, empty/partial flags and source limitations. Success is not a general freshness or coverage guarantee.
 - skills@1.9.0 installed the selected news package in three isolated projects for Codex, Claude Code and Cursor. This verifies installation, not model execution within those native clients. WorkBuddy v4 native discovery/execution is not verified.
 - Chrome inspected Chinese mobile news and English dark guide. News preview now uses short cards and clickable sources; full evidence collapses. Mobile width390 has no horizontal page overflow. HTML uses no external scripts or image services.
@@ -19,3 +19,7 @@ Seven public-read tasks, one existing account stock workflow, one local guide, t
 ## Archive and tests
 
 Complete v3 source and all28 old packages/tests/demos remain in Git at6328bd974b801ed9d101b4bf95b40dfc9f663c86. Demo/old generated-layout tests are archived with their implementation. Retained transport and workflow behavior tests are still exercised; packaging assertions now target v4. No history rewrite, changes to installed user copies or automatic website catalogue migration.
+
+## Release preparation
+
+The README pins package revision 72d61dd6f08f8f1c71109261b2f740085979093d and protects an existing install. Public-fork installs at this revision succeeded for Codex, Claude Code and Cursor. WorkBuddy complete-package installation and the installed news runner succeeded in an isolated directory; native host activation remains unverified. Website staging uses this same package revision.
