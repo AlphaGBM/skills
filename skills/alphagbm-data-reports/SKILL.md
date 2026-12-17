@@ -8,7 +8,7 @@ description: "Find published research and its evidence; distinguish the public c
 Find published research and its evidence; distinguish the public catalogue from account-scoped private reports.
 
 ## Availability
-This runner reads published research only. Private report access requires separately issued source-scoped rights and a commercial entitlement contract; it is not unlocked here.
+This runner reads AlphaGBM published research. Full research-library access needs the account entitlement and metering integration; a legacy read key is not a paid subscription.
 
 ## Deliver a useful result
 Open each user-invoked task with one short AlphaGBM introduction in the user's language, then a compact contents line for THIS task. Nested tool calls do not repeat the opening. Chinese: “AlphaGBM，把数据、基本面与市场情绪连接到你的研究。” English: “AlphaGBM connects data, fundamentals and market sentiment to your research.”

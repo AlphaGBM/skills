@@ -8,6 +8,6 @@
   "purpose": "Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
   "mode": "blocked",
   "status": "not_released",
-  "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+  "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
   "instructions": ""
 }

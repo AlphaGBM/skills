@@ -17,18 +17,20 @@
 | Understand prediction markets | `alphagbm-prediction-research` — structured quote access pending |
 | Learn | `alphagbm-stocks-course`, `alphagbm-options-course` — course navigation |
 
-**v4 is a reconstruction preview, not 25 live APIs.** Each package states its exact supported scope. Public data reads work without a key; account analysis requires existing account access and approved allowance. Several datasets remain unavailable because their external contract or rights are not released. Installing a package does not make those services available or create a subscription. See the capability table before choosing a task.
+**v4 is a reconstruction preview, not 25 live APIs.** Each package states its exact supported scope. Public data reads work without a key; account analysis requires existing account access and approved allowance. Several datasets remain unavailable because their external APIs or account integrations are not released. Installing a package does not make those services available or create a subscription. See the capability table before choosing a task.
 
 ## First useful result
 
 Install the news package into your chosen client, then ask: “Use AlphaGBM to show a few published news items, with dates and sources. Give me a concise HTML preview.”
 
 ```sh
-npx skills@1.9.0 add AlphaGBM/skills --skill alphagbm-data-news --agent codex --copy -y
+git clone --branch feature/product-skills-v4 --single-branch https://github.com/xichenruanjian/skills.git alphagbm-skills-v4
+cd alphagbm-skills-v4
+npx skills@1.9.0 add . --skill alphagbm-data-news --agent codex --copy -y
 python3 .agents/skills/alphagbm-data-news/scripts/run.py run alphagbm-data-news --lang en --limit 3 --html news.html
 ```
 
-The command above applies after v4 is merged; while reviewing a feature checkout use `add .` from that checkout. For Claude Code/Cursor and WorkBuddy see the host-specific installation guide. Do not install all packages by default. The Python runner needs Python 3.9+ and no additional package dependencies.
+This command installs the v4 review branch from the contributor fork. The official default branch remains v3 until the release PR is merged. Inspect the checkout revision before installing; existing installations are never silently migrated. For Claude Code/Cursor and WorkBuddy see the host-specific installation guide. Do not install all packages by default. The Python runner needs Python 3.9+ and no additional package dependencies.
 
 Results start with a short introduction and task contents, then concise evidence. HTML is delivered as a real artifact when the host supports it; JSON data remains available. No synthetic fallback, fabricated dates, prices or subscription discounts.
 
@@ -36,7 +38,7 @@ Results start with a short introduction and task contents, then concise evidence
 
 [Plans](https://www.alphagbm.com/en/pricing) · [Account keys](https://www.alphagbm.com/api-keys) · [Courses](https://www.alphagbm.com/en/knowledge/courses)
 
-Keep keys in your host's secure environment, never in a conversation. Prices, discounts and entitlement balances come from the account/checkout, not hardcoded Skill copy. Public samples are not a private research archive. Purchasing access does not expand third-party redistribution rights. This release does not introduce a new checkout or billing backend.
+Keep keys in your host's secure environment, never in a conversation. Prices, discounts and entitlement balances come from the account/checkout, not hardcoded Skill copy. Public samples are not a private research archive. This release does not introduce a new checkout or billing backend.
 
 ## Methods and community
 

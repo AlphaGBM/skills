@@ -27,7 +27,7 @@
       "purpose": "Find published research and its evidence; distinguish the public catalogue from account-scoped private reports.",
       "mode": "editorial",
       "status": "public_preview",
-      "boundary": "This runner reads published research only. Private report access requires separately issued source-scoped rights and a commercial entitlement contract; it is not unlocked here.",
+      "boundary": "This runner reads AlphaGBM published research. Full research-library access needs the account entitlement and metering integration; a legacy read key is not a paid subscription.",
       "instructions": "",
       "collection": "research"
     },
@@ -41,7 +41,7 @@
       "purpose": "Query customer and supplier relationships when a licensed external dataset is available.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -54,7 +54,7 @@
       "purpose": "Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -67,7 +67,7 @@
       "purpose": "Find technology and investing social discussion data; no continuous collection service is released.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -80,7 +80,7 @@
       "purpose": "Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -93,7 +93,7 @@
       "purpose": "Retrieve issuer filings and financial-report references within source-approved access.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -106,7 +106,7 @@
       "purpose": "Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -119,7 +119,7 @@
       "purpose": "Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -146,7 +146,7 @@
       "purpose": "Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -201,7 +201,7 @@
       "purpose": "Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -214,7 +214,7 @@
       "purpose": "Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {
@@ -227,7 +227,7 @@
       "purpose": "Retrieve supported commodity quotes and historical contract data; external dataset contract pending.",
       "mode": "blocked",
       "status": "not_released",
-      "boundary": "No supported external commercial data contract is released for this dataset. Do not request a key or payment for it, scrape a protected source, or substitute generated data. Explain the missing access and offer the relevant official website only.",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
       "instructions": ""
     },
     {

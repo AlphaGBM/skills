@@ -8,7 +8,7 @@
   "purpose": "Find published research and its evidence; distinguish the public catalogue from account-scoped private reports.",
   "mode": "editorial",
   "status": "public_preview",
-  "boundary": "This runner reads published research only. Private report access requires separately issued source-scoped rights and a commercial entitlement contract; it is not unlocked here.",
+  "boundary": "This runner reads AlphaGBM published research. Full research-library access needs the account entitlement and metering integration; a legacy read key is not a paid subscription.",
   "instructions": "",
   "collection": "research"
 }

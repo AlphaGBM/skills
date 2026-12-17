@@ -4,10 +4,10 @@ The v4 capability register is `catalog/product.json`. Public reads currently exp
 
 Stock research uses the existing account stock workflow, approval flag and server preflight. Existing shared subscription/allowance rules apply. This reconstruction has not performed a real paid end-to-end task or changed backend billing.
 
-Private research, supply-chain exports and other restricted datasets need both source permission and a released commercial entitlement contract. Existing dedicated research keys have source/expiry/rate controls; those controls alone are not proof of payment. This runner does not accept internal research keys to bypass the pending commercial interface.
+Full research-library access, supply-chain exports and other account datasets need a released external API, account entitlement checks and usage metering. Data services and structured results are presented as AlphaGBM products; retain record dates, definitions and factual provenance. Existing dedicated research keys have source/expiry/rate controls; those controls alone are not proof of payment. This runner does not accept internal research keys to bypass the pending commercial interface.
 
 Unavailable datasets and exact-option/multi-leg services stop with CAPABILITY_NOT_RELEASED before any HTTP request. Course packages navigate the existing public/sign-in/member chapter access; they do not extract locked source files.
 
 For pricing use https://www.alphagbm.com/zh/pricing or /en/pricing. No price, discount, balance, direct Stripe session or automatic payment confirmation is fabricated. A future task-linked checkout requires backend support; a pricing-page link does not implement it. Do not sell a pending capability.
 
-Current verification records belong in VERIFICATION.md. A successful terminal public read does not establish native host activation, paid success, universal freshness or commercial redistribution permission.
+Current verification records belong in VERIFICATION.md. A successful terminal public read does not establish native host activation, paid success, universal freshness or complete account integration.

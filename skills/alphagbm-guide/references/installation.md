@@ -14,7 +14,7 @@ Choose `claude-code` or `cursor` instead of `codex` for that client. This instal
 
 ## WorkBuddy
 
-The prior user-tested host used `~/.codebuddy/skills/`; verify the current host uses it. Copy the complete selected `skills/alphagbm-data-news` directory into that directory, only if the destination does not exist (including dangling symlinks). Do not overwrite or merge copies. Use the host's actual Skill loading mechanism; refresh discovery/start a new session only if needed. Reading a file manually is not proof of native activation.
+The prior user-tested host used `~/.codebuddy/skills/`; verify the current host uses it. From the reviewed checkout run `python3 scripts/install_workbuddy.py --skill alphagbm-data-news`. It copies the complete selected package into that directory, refuses existing destinations (including dangling symlinks), and never merges or overwrites copies. Use `--skills-dir /verified/host/skills` only if your host uses a different directory. Use the host's actual Skill loading mechanism; refresh discovery/start a new session only if needed. Reading a file manually is not proof of native activation.
 
 Ask: “显式加载 alphagbm-data-news，查询3条公开新闻，保留日期与来源，交付简洁HTML。不使用付费额度。” The equivalent English prompt asks for three published news items with dates, sources and an HTML artifact, without paid allowance. This is a real public read, not an offline demo. v4 native WorkBuddy execution is not yet verified.
 
