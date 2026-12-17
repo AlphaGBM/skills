@@ -69,3 +69,12 @@ class ProductTests(unittest.TestCase):
             self.assertEqual(product.main(),1);call.assert_called_once()
         self.assertEqual(json.loads(stdout.getvalue())['resultId'],'original')
         self.assertEqual(json.loads(stderr.getvalue())['error'],'OUTPUT_OR_INPUT_ERROR')
+
+    def test_report_slug_rejects_news(self):
+        with patch.object(product.workflow,'fetch_json',return_value={'slug':'news-item','editorial':{'collection':'news','category':'industry-news'}}):
+            with self.assertRaises(product.workflow.WorkflowError) as e:
+                product.run(self.args('run','alphagbm-data-reports','--slug','news-item'))
+            self.assertEqual(e.exception.code,'CONTENT_SCOPE_MISMATCH')
+    def test_preview_discloses_five_row_limit(self):
+        r=product.render({'data':{'articles':[{'title':str(i)} for i in range(7)]}},'en')
+        self.assertIn('7 records',r);self.assertIn('first 5 records',r)

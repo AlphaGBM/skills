@@ -4,7 +4,7 @@
     "zh": "预测市场研究",
     "en": "Prediction market research"
   },
-  "description": "Interpret a specified prediction event and its settlement rules using verified source data.",
+  "description": "Availability guide (external service not released): Interpret a specified prediction event and its settlement rules using verified source data.",
   "purpose": "Interpret a specified prediction event and its settlement rules using verified source data.",
   "mode": "blocked",
   "status": "not_released",

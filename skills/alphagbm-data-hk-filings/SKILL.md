@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-hk-filings
-description: "Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API."
+description: "Availability guide (external service not released): Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API."
 ---
 
 # Hong Kong filings / 港股公司公告

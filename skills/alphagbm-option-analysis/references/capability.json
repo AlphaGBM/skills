@@ -4,7 +4,7 @@
     "zh": "单只期权分析",
     "en": "Single option analysis"
   },
-  "description": "Analyze an exact option contract, not an entire ticker scan.",
+  "description": "Availability guide (external service not released): Analyze an exact option contract, not an entire ticker scan.",
   "purpose": "Analyze an exact option contract, not an entire ticker scan.",
   "mode": "blocked",
   "status": "not_released",

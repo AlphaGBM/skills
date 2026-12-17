@@ -4,7 +4,7 @@
     "zh": "美股期权成交与持仓",
     "en": "Options activity"
   },
-  "description": "Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
+  "description": "Availability guide (external service not released): Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
   "purpose": "Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
   "mode": "blocked",
   "status": "not_released",

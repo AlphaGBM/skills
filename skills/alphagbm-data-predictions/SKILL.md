@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-predictions
-description: "Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes."
+description: "Availability guide (external service not released): Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes."
 ---
 
 # Prediction market data / 预测市场数据

@@ -4,7 +4,7 @@
     "zh": "全球供应链关系",
     "en": "Supply chain relationships"
   },
-  "description": "Query customer and supplier relationships when a licensed external dataset is available.",
+  "description": "Availability guide (external service not released): Query customer and supplier relationships when a licensed external dataset is available.",
   "purpose": "Query customer and supplier relationships when a licensed external dataset is available.",
   "mode": "blocked",
   "status": "not_released",

@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-options-chain
-description: "Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending."
+description: "Availability guide (external service not released): Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending."
 ---
 
 # Options chain data / 期权链与波动率

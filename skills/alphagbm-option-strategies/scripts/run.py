@@ -1,3 +1,4 @@
+# coding: utf-8
 """Product task runner. Standard library only; public reads never attach a key."""
 import argparse
 import html
@@ -57,6 +58,13 @@ def run(args):
             if not isinstance(result.get('articles'),list):
                 raise workflow.WorkflowError('INVALID_RESPONSE','Published article records are unavailable.')
             workflow.validate_catalogue_workflows(result['articles'],args.lang)
+        records=[result] if args.slug else result['articles']
+        for record in records:
+            editorial=record.get('editorial') if isinstance(record,dict) else None
+            if not isinstance(editorial,dict) or editorial.get('collection') != item['collection']:
+                raise workflow.WorkflowError('CONTENT_SCOPE_MISMATCH','This article does not belong to the requested data collection.')
+            if item.get('view')=='news' and editorial.get('category') in ('research-note','institutional-note'):
+                raise workflow.WorkflowError('CONTENT_SCOPE_MISMATCH','This is an institutional view, not the requested news scope.')
         return {'scope':'published_content_only','data':result,'boundary':item['boundary']}
     path = item['endpoint']
     if mode == 'macro':
@@ -96,6 +104,8 @@ def render(value, language='en', title='AlphaGBM'):
         articles=body['articles']
         preview_html='<p>'+str(len(articles))+(' 条记录' if zh else ' records')+'</p>'
         if not articles:preview_html+='<p>'+('没有匹配的公开内容。' if zh else 'No matching published records.')+'</p>'
+        if len(articles)>5:
+            preview_html+='<p>'+('下方预览前5条；完整记录见数据与依据及JSON。' if zh else 'Previewing the first 5 records; all records are in evidence and JSON.')+'</p>'
         for article in articles[:5]:
             description=str(article.get('description',''))
             excerpt=description[:120 if zh else 240]

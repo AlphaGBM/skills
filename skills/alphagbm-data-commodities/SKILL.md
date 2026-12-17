@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-commodities
-description: "Retrieve supported commodity quotes and historical contract data; external dataset contract pending."
+description: "Availability guide (external service not released): Retrieve supported commodity quotes and historical contract data; external dataset contract pending."
 ---
 
 # Commodity market data / 商品行情

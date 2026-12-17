@@ -4,7 +4,7 @@
     "zh": "股票行情与基本面",
     "en": "Stock market data"
   },
-  "description": "Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
+  "description": "Availability guide (external service not released): Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
   "purpose": "Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
   "mode": "blocked",
   "status": "not_released",

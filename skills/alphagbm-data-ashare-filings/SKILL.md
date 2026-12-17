@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-ashare-filings
-description: "Retrieve issuer filings and financial-report references within source-approved access."
+description: "Availability guide (external service not released): Retrieve issuer filings and financial-report references within source-approved access."
 ---
 
 # A-share filings / A股公告与财报

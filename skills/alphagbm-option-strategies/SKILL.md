@@ -1,6 +1,6 @@
 ---
 name: alphagbm-option-strategies
-description: "Compare cash-backed, covered and protected option strategies according to holdings and cash."
+description: "Availability guide (external service not released): Compare cash-backed, covered and protected option strategies according to holdings and cash."
 ---
 
 # Options strategy comparison / 期权策略推荐

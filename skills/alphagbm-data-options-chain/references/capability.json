@@ -4,7 +4,7 @@
     "zh": "期权链与波动率",
     "en": "Options chain data"
   },
-  "description": "Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
+  "description": "Availability guide (external service not released): Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
   "purpose": "Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
   "mode": "blocked",
   "status": "not_released",

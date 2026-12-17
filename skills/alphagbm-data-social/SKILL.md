@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-social
-description: "Find technology and investing social discussion data; no continuous collection service is released."
+description: "Availability guide (external service not released): Find technology and investing social discussion data; no continuous collection service is released."
 ---
 
 # Social discussions / 科技与投资社媒讨论

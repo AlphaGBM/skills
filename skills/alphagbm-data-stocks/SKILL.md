@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-stocks
-description: "Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending."
+description: "Availability guide (external service not released): Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending."
 ---
 
 # Stock market data / 股票行情与基本面

@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-options-activity
-description: "Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio."
+description: "Availability guide (external service not released): Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio."
 ---
 
 # Options activity / 美股期权成交与持仓

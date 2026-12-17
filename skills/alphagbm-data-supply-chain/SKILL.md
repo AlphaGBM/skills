@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-supply-chain
-description: "Query customer and supplier relationships when a licensed external dataset is available."
+description: "Availability guide (external service not released): Query customer and supplier relationships when a licensed external dataset is available."
 ---
 
 # Supply chain relationships / 全球供应链关系

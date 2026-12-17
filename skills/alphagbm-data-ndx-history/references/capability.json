@@ -4,7 +4,7 @@
     "zh": "纳指100历史成分与估值",
     "en": "Nasdaq-100 history"
   },
-  "description": "Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
+  "description": "Availability guide (external service not released): Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
   "purpose": "Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
   "mode": "blocked",
   "status": "not_released",

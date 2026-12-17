@@ -4,11 +4,11 @@
 
 - 25 generated, self-contained packages; installer discovery found exactly25 and no archived v3 Skill.
 - skill-creator frontmatter validator:25 passed using isolated PyYAML environment (system Python lacks PyYAML).
-- 89 offline tests passed on Python3.9.6: retained HTTP/auth/usage, stock, option, news/report and review regression tests plus product pending-capability rejection, public-only reads, pagination, HTML escaping, output preflight and preservation, language, archive discovery and isolated execution.
+- 91 offline tests passed on Python3.9.6: retained HTTP/auth/usage, stock, option, news/report and review regression tests plus product pending-capability rejection, public-only reads, pagination, HTML escaping, output preflight and preservation, language, archive discovery and isolated execution.
 - Public terminal reads without credentials succeeded for news, public reports, macro, compute, sentiment, Hynix and stock opportunities. Returned records retain their actual dates, empty/partial flags and source limitations. Success is not a general freshness or coverage guarantee.
 - skills@1.9.0 installed the selected news package in three isolated projects for Codex, Claude Code and Cursor. This verifies installation, not model execution within those native clients. WorkBuddy v4 native discovery/execution is not verified.
 - Chrome inspected Chinese mobile news and English dark guide. News preview now uses short cards and clickable sources; full evidence collapses. Mobile width390 has no horizontal page overflow. HTML uses no external scripts or image services.
-- Independent five-scenario forward review caught a Python3.9 direct-execution issue, JSON loss on rendering failure, ignored pagination, verbose raw tables and mixed-language guide. Those findings led to targeted fixes and regression tests. The direct CLI now runs without a runpy workaround.
+- Independent five-scenario forward review caught a Python3.9 direct-execution issue, JSON loss on rendering failure, ignored pagination, verbose raw tables and mixed-language guide. Those findings led to targeted fixes and regression tests. The direct CLI now runs without a runpy workaround. Final independent retest confirmed those fixes and identified three additional issues: article collection mismatch, undisclosed five-row preview truncation, and an overclaiming pending-option discovery description. All three were corrected, with collection and truncation regressions added.
 
 ## Not verified / not implemented by this repository
 

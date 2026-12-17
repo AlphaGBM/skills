@@ -1,6 +1,6 @@
 ---
 name: alphagbm-option-analysis
-description: "Analyze an exact option contract, not an entire ticker scan."
+description: "Availability guide (external service not released): Analyze an exact option contract, not an entire ticker scan."
 ---
 
 # Single option analysis / 单只期权分析

@@ -4,7 +4,7 @@
     "zh": "美股财报日历",
     "en": "US earnings calendar"
   },
-  "description": "Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
+  "description": "Availability guide (external service not released): Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
   "purpose": "Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
   "mode": "blocked",
   "status": "not_released",

@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-earnings-calendar
-description: "Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar."
+description: "Availability guide (external service not released): Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar."
 ---
 
 # US earnings calendar / 美股财报日历

@@ -1,6 +1,6 @@
 ---
 name: alphagbm-prediction-research
-description: "Interpret a specified prediction event and its settlement rules using verified source data."
+description: "Availability guide (external service not released): Interpret a specified prediction event and its settlement rules using verified source data."
 ---
 
 # Prediction market research / 预测市场研究

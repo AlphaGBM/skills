@@ -4,7 +4,7 @@
     "zh": "A股公告与财报",
     "en": "A-share filings"
   },
-  "description": "Retrieve issuer filings and financial-report references within source-approved access.",
+  "description": "Availability guide (external service not released): Retrieve issuer filings and financial-report references within source-approved access.",
   "purpose": "Retrieve issuer filings and financial-report references within source-approved access.",
   "mode": "blocked",
   "status": "not_released",

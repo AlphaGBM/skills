@@ -1,6 +1,6 @@
 ---
 name: alphagbm-data-ndx-history
-description: "Study historical membership and valuation; existing internal source is not licensed for commercial redistribution."
+description: "Availability guide (external service not released): Study historical membership and valuation; existing internal source is not licensed for commercial redistribution."
 ---
 
 # Nasdaq-100 history / 纳指100历史成分与估值
