@@ -25,6 +25,13 @@ def run(args):
     if args.command == 'guide':
         return {'catalogue': {'version': cat['version'], 'skills': [{k:x[k] for k in ('id','name','status','boundary')} for x in cat['skills']]}, 'access': access(args.lang)}
     if args.command == 'access':
+        item = next((x for x in cat['skills'] if x['id'] == args.skill), None)
+        if item and item['mode'] == 'dataset':
+            allowance = workflow.fetch_json('GET', '/api/v1/datasets/allowance', authenticated=True)
+            if allowance.get('queryCost') != 1 or not all(isinstance(allowance.get(k), int) and not isinstance(allowance.get(k), bool) and allowance[k] >= 0 for k in ('freeRemaining', 'creditsRemaining')):
+                raise workflow.WorkflowError('INVALID_RESPONSE', 'Account allowance could not be verified.')
+            return {**access(args.lang, args.skill), 'status': 'account_allowance', 'queryUnits': 1,
+                    'remainingAllowance': {'daily': allowance['freeRemaining'], 'credits': allowance['creditsRemaining']}}
         return access(args.lang, args.skill)
     item = next((x for x in cat['skills'] if x['id'] == args.skill), None)
     if item is None:

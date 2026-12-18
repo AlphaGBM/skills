@@ -37,6 +37,15 @@ class ProductTests(unittest.TestCase):
     def test_no_fake_prices(self):
         with patch.object(product.workflow,'fetch_json') as fetch:
             r=product.run(self.args('access'));self.assertIsNone(r['price']);self.assertIsNone(r['discount']);self.assertIsNone(r['remainingAllowance']);fetch.assert_not_called()
+    def test_dataset_access_reads_real_allowance_without_spending(self):
+        with patch.object(product.workflow,'fetch_json',return_value={'queryCost':1,'freeRemaining':2,'creditsRemaining':9}) as fetch:
+            result=product.run(self.args('access','alphagbm-data-reports'))
+            self.assertEqual(result['remainingAllowance'],{'daily':2,'credits':9})
+            fetch.assert_called_once_with('GET','/api/v1/datasets/allowance',authenticated=True)
+    def test_invalid_allowance_is_not_advertised(self):
+        with patch.object(product.workflow,'fetch_json',return_value={'queryCost':1,'freeRemaining':True,'creditsRemaining':9}):
+            with self.assertRaises(product.workflow.WorkflowError):
+                product.run(self.args('access','alphagbm-data-sentiment'))
     def test_isolated_package_and_existing_output(self):
         runner=ROOT/'skills/alphagbm-guide/scripts/run.py'
         with tempfile.TemporaryDirectory() as tmp:
