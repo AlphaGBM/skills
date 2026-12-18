@@ -25,16 +25,27 @@ class ProductTests(unittest.TestCase):
         with patch.object(product.workflow,'fetch_json',return_value={'articles':[]}) as fetch:
             r=product.run(self.args('run','alphagbm-data-news','--query','AI','--lang','zh'))
             self.assertEqual(r['scope'],'published_content_only');self.assertIn('view=news',fetch.call_args.args[1]);self.assertNotIn('authenticated',fetch.call_args.kwargs)
-    def test_reports_not_private(self):
-        with patch.object(product.workflow,'fetch_json',return_value={'articles':[]}) as fetch:
-            r=product.run(self.args('run','alphagbm-data-reports'))
-            self.assertIn('/api/insights/catalogue?',fetch.call_args.args[1]);self.assertEqual(r['scope'],'published_content_only')
+    def test_reports_do_not_fall_back_to_free_catalogue(self):
+        with patch.object(product.workflow,'fetch_json',side_effect=product.workflow.WorkflowError('INSUFFICIENT_CREDITS','No allowance')) as fetch:
+            with self.assertRaises(product.workflow.WorkflowError):
+                product.run(self.args('run','alphagbm-data-reports','--confirm-usage','--request-id','report-request-1'))
+            fetch.assert_called_once()
+            self.assertEqual(fetch.call_args.args[1],'/api/v1/datasets/query')
     def test_render_injection(self):
         r=product.render({'<script>alert(1)</script>':'<img src=x onerror=alert(1)>','url':'javascript:alert(1)'},'en')
         self.assertNotIn('<script>',r);self.assertNotIn('<img',r);self.assertIn('&lt;script&gt;',r);self.assertNotIn('href="javascript:',r);self.assertIn('default-src',r)
     def test_no_fake_prices(self):
         with patch.object(product.workflow,'fetch_json') as fetch:
             r=product.run(self.args('access'));self.assertIsNone(r['price']);self.assertIsNone(r['discount']);self.assertIsNone(r['remainingAllowance']);fetch.assert_not_called()
+    def test_dataset_access_reads_real_allowance_without_spending(self):
+        with patch.object(product.workflow,'fetch_json',return_value={'queryCost':1,'freeRemaining':2,'creditsRemaining':9}) as fetch:
+            result=product.run(self.args('access','alphagbm-data-reports'))
+            self.assertEqual(result['remainingAllowance'],{'daily':2,'credits':9})
+            fetch.assert_called_once_with('GET','/api/v1/datasets/allowance',authenticated=True)
+    def test_invalid_allowance_is_not_advertised(self):
+        with patch.object(product.workflow,'fetch_json',return_value={'queryCost':1,'freeRemaining':True,'creditsRemaining':9}):
+            with self.assertRaises(product.workflow.WorkflowError):
+                product.run(self.args('access','alphagbm-data-sentiment'))
     def test_isolated_package_and_existing_output(self):
         runner=ROOT/'skills/alphagbm-guide/scripts/run.py'
         with tempfile.TemporaryDirectory() as tmp:
@@ -80,11 +91,28 @@ class ProductTests(unittest.TestCase):
         self.assertEqual(json.loads(stdout.getvalue())['resultId'],'original')
         self.assertEqual(json.loads(stderr.getvalue())['error'],'OUTPUT_OR_INPUT_ERROR')
 
-    def test_report_slug_rejects_news(self):
-        with patch.object(product.workflow,'fetch_json',return_value={'slug':'news-item','editorial':{'collection':'news','category':'industry-news'}}):
+    def test_dataset_requires_consent_and_stable_id(self):
+        with patch.object(product.workflow,'fetch_json') as fetch:
+            for extra, code in [([], 'CONFIRM_USAGE'), (['--confirm-usage'], 'REQUEST_ID_REQUIRED')]:
+                with self.assertRaises(product.workflow.WorkflowError) as e:
+                    product.run(self.args('run','alphagbm-data-reports',*extra))
+                self.assertEqual(e.exception.code,code)
+            fetch.assert_not_called()
+    def test_dataset_query_is_authenticated_and_idempotent(self):
+        receipt={'contractVersion':'dataset-query.v1','data':{'items':[]},'usage':{'units':0}}
+        with patch.object(product.workflow,'fetch_json',return_value=receipt) as fetch:
+            value=product.run(self.args('run','alphagbm-data-reports','--confirm-usage','--request-id','research-request-1','--query','NVDA'))
+            self.assertEqual(value,receipt)
+            self.assertEqual(fetch.call_args.args,('POST','/api/v1/datasets/query'))
+            self.assertTrue(fetch.call_args.kwargs['authenticated'])
+            self.assertEqual(fetch.call_args.kwargs['idempotency_key'],'research-request-1')
+            self.assertEqual(fetch.call_args.kwargs['body']['query']['query'],'NVDA')
+    def test_sentiment_rejects_article_filters_before_call(self):
+        with patch.object(product.workflow,'fetch_json') as fetch:
             with self.assertRaises(product.workflow.WorkflowError) as e:
-                product.run(self.args('run','alphagbm-data-reports','--slug','news-item'))
-            self.assertEqual(e.exception.code,'CONTENT_SCOPE_MISMATCH')
+                product.run(self.args('run','alphagbm-data-sentiment','--confirm-usage','--request-id','sentiment-query-1','--slug','news-item'))
+            self.assertEqual(e.exception.code,'INVALID_FILTER')
+            fetch.assert_not_called()
     def test_preview_discloses_five_row_limit(self):
         r=product.render({'data':{'articles':[{'title':str(i)} for i in range(7)]}},'en')
         self.assertIn('7 records',r);self.assertIn('first 5 records',r)

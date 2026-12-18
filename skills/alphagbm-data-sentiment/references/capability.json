@@ -4,11 +4,12 @@
     "zh": "市场情绪与热度",
     "en": "Market sentiment data"
   },
-  "description": "Read VIX, VHSI and China technology-growth RSI/MACD background indicators.",
-  "purpose": "Read VIX, VHSI and China technology-growth RSI/MACD background indicators.",
-  "mode": "public",
-  "status": "public_read",
-  "boundary": "VIX/VHSI are daily close observations, not intraday sentiment. China proxy is not the whole A-share market. Missing and expired observations remain unavailable.",
-  "instructions": "",
-  "endpoint": "/api/market-temperature/markets"
+  "description": "Retrieve dated VIX, VHSI and China technology-growth indicators using shared account allowance.",
+  "purpose": "Retrieve dated VIX, VHSI and China technology-growth indicators using shared account allowance.",
+  "mode": "dataset",
+  "status": "account_dataset",
+  "boundary": "Requires an AlphaGBM account key and explicit allowance approval. One successful query uses one shared account unit; research pages contain at most 20 records. Empty results cost zero. Keep the same request ID when retrying. No internal keys or private endpoints.",
+  "instructions": "Explain usage before calling. Configure ALPHAGBM_API_KEY securely. Use --request-id with a stable identifier, --confirm-usage only after approval. On 402 show the official pricing link. Never silently fall back to public data and label it a paid result.",
+  "endpoint": "/api/v1/datasets/query",
+  "dataset": "market-sentiment"
 }

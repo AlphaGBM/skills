@@ -5,7 +5,7 @@ Status describes scope, not a subscription promise. Unreleased packages explain 
 | Skill | 任务 / Dataset | Status |
 |---|---|---|
 | alphagbm-data-news | 新闻数据 | public_preview |
-| alphagbm-data-reports | 研报数据 | public_preview |
+| alphagbm-data-reports | 研报数据 | account_dataset |
 | alphagbm-data-supply-chain | 全球供应链关系 | not_released |
 | alphagbm-data-ndx-history | 纳指100历史成分与估值 | not_released |
 | alphagbm-data-social | 科技与投资社媒讨论 | not_released |
@@ -16,7 +16,7 @@ Status describes scope, not a subscription promise. Unreleased packages explain 
 | alphagbm-data-macro | 宏观与政策资讯 | public_read |
 | alphagbm-data-predictions | 预测市场数据 | not_released |
 | alphagbm-data-compute | GPU算力合约行情 | public_read |
-| alphagbm-data-sentiment | 市场情绪与热度 | public_read |
+| alphagbm-data-sentiment | 市场情绪与热度 | account_dataset |
 | alphagbm-data-hynix | 海力士跨市场与回购 | public_read |
 | alphagbm-data-stocks | 股票行情与基本面 | not_released |
 | alphagbm-data-options-chain | 期权链与波动率 | not_released |

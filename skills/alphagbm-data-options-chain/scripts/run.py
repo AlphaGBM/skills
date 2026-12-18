@@ -3,6 +3,7 @@
 import argparse
 import html
 import json
+import re
 from pathlib import Path
 import sys
 from urllib.parse import urlencode, urlparse
@@ -24,6 +25,13 @@ def run(args):
     if args.command == 'guide':
         return {'catalogue': {'version': cat['version'], 'skills': [{k:x[k] for k in ('id','name','status','boundary')} for x in cat['skills']]}, 'access': access(args.lang)}
     if args.command == 'access':
+        item = next((x for x in cat['skills'] if x['id'] == args.skill), None)
+        if item and item['mode'] == 'dataset':
+            allowance = workflow.fetch_json('GET', '/api/v1/datasets/allowance', authenticated=True)
+            if allowance.get('queryCost') != 1 or not all(isinstance(allowance.get(k), int) and not isinstance(allowance.get(k), bool) and allowance[k] >= 0 for k in ('freeRemaining', 'creditsRemaining')):
+                raise workflow.WorkflowError('INVALID_RESPONSE', 'Account allowance could not be verified.')
+            return {**access(args.lang, args.skill), 'status': 'account_allowance', 'queryUnits': 1,
+                    'remainingAllowance': {'daily': allowance['freeRemaining'], 'credits': allowance['creditsRemaining']}}
         return access(args.lang, args.skill)
     item = next((x for x in cat['skills'] if x['id'] == args.skill), None)
     if item is None:
@@ -43,6 +51,30 @@ def run(args):
         if args.confirm_usage:
             command.append('--confirm-usage')
         return workflow.execute(workflow.parser().parse_args(command))
+    if mode == 'dataset':
+        workflow.paid(args)
+        if not args.request_id or not re.fullmatch(r'[A-Za-z0-9:_-]{8,128}', args.request_id):
+            raise workflow.WorkflowError('REQUEST_ID_REQUIRED', 'Supply --request-id (8-128 letters, digits, colon, underscore or dash). Reuse it only for an identical retry.')
+        if args.slug or args.page != 1:
+            raise workflow.WorkflowError('INVALID_FILTER', 'Use --report-id or cursor pagination, not published-article slugs/page numbers.')
+        body = {'dataset': item['dataset']}
+        if item['dataset'] == 'research-reports':
+            if args.report_id:
+                if args.query or args.cursor:
+                    raise workflow.WorkflowError('INVALID_FILTER', 'A report ID cannot be combined with search or cursor.')
+                body['reportId'] = args.report_id
+            else:
+                if args.limit > 20:
+                    raise workflow.WorkflowError('INVALID_LIMIT', 'Research pages contain at most 20 records.')
+                body['query'] = {'limit': str(args.limit)}
+                if args.query: body['query']['query'] = args.query
+                if args.cursor: body['query']['cursor'] = args.cursor
+        elif args.query or args.cursor or args.report_id:
+            raise workflow.WorkflowError('INVALID_FILTER', 'Market sentiment returns the three dated market backgrounds.')
+        result = workflow.fetch_json('POST', '/api/v1/datasets/query', authenticated=True, body=body, idempotency_key=args.request_id)
+        if result.get('contractVersion') != 'dataset-query.v1' or not isinstance(result.get('usage'), dict) or 'data' not in result:
+            raise workflow.WorkflowError('INVALID_RESPONSE', 'Dataset receipt is missing. Do not retry with a new request ID.')
+        return result
     if mode == 'opportunities':
         return workflow.execute(workflow.parser().parse_args(['radar', '--market', args.market, '--limit', str(args.limit)]))
     if mode == 'editorial':
@@ -159,6 +191,7 @@ def parser():
     p.add_argument('--limit',type=workflow.limit,default=5)
     p.add_argument('--page',type=int,default=1)
     p.add_argument('--query');p.add_argument('--slug')
+    p.add_argument('--request-id');p.add_argument('--report-id');p.add_argument('--cursor')
     p.add_argument('--confirm-usage',action='store_true')
     p.add_argument('--html',type=Path,help='Write an HTML preview to a new file; JSON remains on stdout.')
     return p

@@ -26,12 +26,12 @@ Install the news package into your chosen client, then ask: “Use AlphaGBM to s
 ```sh
 git clone https://github.com/AlphaGBM/skills.git alphagbm-skills-v4
 cd alphagbm-skills-v4
-git checkout --detach 72d61dd6f08f8f1c71109261b2f740085979093d
+git checkout --detach 0ef9df469ce06321d4409a58f3e8bf97c980d0ac
 test ! -e .agents/skills/alphagbm-data-news && test ! -L .agents/skills/alphagbm-data-news && npx skills@1.9.0 add . --skill alphagbm-data-news --agent codex --copy -y
 python3 .agents/skills/alphagbm-data-news/scripts/run.py run alphagbm-data-news --lang en --limit 3 --html news.html
 ```
 
-This command installs the verified v4 package revision from the official repository after this release PR is merged. Before merge, reviewers use the contributor checkout linked in PR #37. The existing-directory guard stops instead of overwriting an installed package; upgrade instructions preserve customizations. For Claude Code/Cursor and WorkBuddy see the host-specific installation guide. Do not install all packages by default. The Python runner needs Python 3.9+ and no additional package dependencies.
+This command installs the verified v4 package revision from the official repository after this release PR is merged. Before merge, reviewers use the contributor checkout linked in PR #39. The existing-directory guard stops instead of overwriting an installed package; upgrade instructions preserve customizations. For Claude Code/Cursor and WorkBuddy see the host-specific installation guide. Do not install all packages by default. The Python runner needs Python 3.9+ and no additional package dependencies.
 
 Results start with a short introduction and task contents, then concise evidence. HTML is delivered as a real artifact when the host supports it; JSON data remains available. No synthetic fallback, fabricated dates, prices or subscription discounts.
 
@@ -43,7 +43,7 @@ The repository also distributes three plugins: published news, free research and
 
 [Plans](https://www.alphagbm.com/en/pricing) · [Account keys](https://www.alphagbm.com/api-keys) · [Courses](https://www.alphagbm.com/en/knowledge/courses)
 
-Keep keys in your host's secure environment, never in a conversation. Prices, discounts and entitlement balances come from the account/checkout, not hardcoded Skill copy. Public samples are not a private research archive. This release does not introduce a new checkout or billing backend.
+Keep keys in your host's secure environment, never in a conversation. Prices, discounts and entitlement balances come from the account/checkout, not hardcoded Skill copy. Public samples are not a private research archive. Account dataset queries use the existing shared allowance and credits; this release does not add a checkout.
 
 ## Methods and community
 
@@ -60,3 +60,7 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 [Contributing](CONTRIBUTING.md) · [Immutable v3 archive](archive/README.md) · [MIT license](LICENSE)
+
+## Account data queries
+
+Research reports and market sentiment use the same account allowance as the website. Each successful query costs one unit (up to 20 research records per page); empty results cost zero. Obtain usage approval, configure `ALPHAGBM_API_KEY` securely, and use a stable `--request-id` with `--confirm-usage`. Retry an identical request with the same ID within 24 hours; never generate a new ID automatically after a network error. Public news, free methods and course navigation keep their existing access rules. See [plans](https://www.alphagbm.com/pricing) and [account keys](https://www.alphagbm.com/api-keys).
