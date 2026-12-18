@@ -1,0 +1,14 @@
+{
+  "id": "alphagbm-data-hynix",
+  "name": {
+    "zh": "海力士跨市场与回购",
+    "en": "SK hynix market pulse"
+  },
+  "description": "Read published cross-listing, premium and buyback context.",
+  "purpose": "Read published cross-listing, premium and buyback context.",
+  "mode": "public",
+  "status": "public_read",
+  "boundary": "Publication readiness does not guarantee every source is fresh; preserve buyback/source warnings and dates.",
+  "instructions": "",
+  "endpoint": "/api/public/market-pulse/sk-hynix"
+}

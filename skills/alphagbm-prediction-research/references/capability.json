@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-prediction-research",
+  "name": {
+    "zh": "预测市场研究",
+    "en": "Prediction market research"
+  },
+  "description": "Availability guide (external service not released): Interpret a specified prediction event and its settlement rules using verified source data.",
+  "purpose": "Interpret a specified prediction event and its settlement rules using verified source data.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "Structured live probability/history retrieval is not released in this runner. The homepage has real provider embeds, but do not read probabilities from the old market-derived analytics endpoint.",
+  "instructions": "Offer https://www.alphagbm.com for current provider embeds. If the user supplies dated contract evidence, distinguish market-implied prices from objective likelihood and AlphaGBM forecasts. No automatic trade."
+}

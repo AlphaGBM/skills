@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-option-analysis",
+  "name": {
+    "zh": "单只期权分析",
+    "en": "Single option analysis"
+  },
+  "description": "Availability guide (external service not released): Analyze an exact option contract, not an entire ticker scan.",
+  "purpose": "Analyze an exact option contract, not an entire ticker scan.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "Exact-contract external analysis is not released in this runner. Do not substitute top-ranked ticker candidates for the requested expiry/strike/right.",
+  "instructions": "Collect underlying, expiry, strike, call/put and market; explain the existing website route https://www.alphagbm.com/zh/options (English /en/options). Do not charge or fabricate a contract result."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "alphagbm-data-reports",
+  "name": {
+    "zh": "研报数据",
+    "en": "Research report data"
+  },
+  "description": "Find published research and its evidence; distinguish the public catalogue from account-scoped private reports.",
+  "purpose": "Find published research and its evidence; distinguish the public catalogue from account-scoped private reports.",
+  "mode": "editorial",
+  "status": "public_preview",
+  "boundary": "This runner reads AlphaGBM published research. Full research-library access needs the account entitlement and metering integration; a legacy read key is not a paid subscription.",
+  "instructions": "",
+  "collection": "research"
+}

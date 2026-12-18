@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-social",
+  "name": {
+    "zh": "科技与投资社媒讨论",
+    "en": "Social discussions"
+  },
+  "description": "Availability guide (external service not released): Find technology and investing social discussion data; no continuous collection service is released.",
+  "purpose": "Find technology and investing social discussion data; no continuous collection service is released.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+  "instructions": ""
+}

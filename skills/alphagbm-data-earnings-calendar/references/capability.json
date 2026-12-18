@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-earnings-calendar",
+  "name": {
+    "zh": "美股财报日历",
+    "en": "US earnings calendar"
+  },
+  "description": "Availability guide (external service not released): Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
+  "purpose": "Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+  "instructions": ""
+}

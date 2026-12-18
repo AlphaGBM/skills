@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-data-commodities",
+  "name": {
+    "zh": "商品行情",
+    "en": "Commodity market data"
+  },
+  "description": "Availability guide (external service not released): Retrieve supported commodity quotes and historical contract data; external dataset contract pending.",
+  "purpose": "Retrieve supported commodity quotes and historical contract data; external dataset contract pending.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+  "instructions": ""
+}

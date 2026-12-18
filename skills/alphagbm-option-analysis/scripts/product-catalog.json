@@ -1,0 +1,340 @@
+{
+  "version": "4.0.0-preview",
+  "archiveRevision": "6328bd974b801ed9d101b4bf95b40dfc9f663c86",
+  "skills": [
+    {
+      "id": "alphagbm-data-news",
+      "name": {
+        "zh": "新闻数据",
+        "en": "News data"
+      },
+      "description": "Retrieve published financial news by topic or company; not research reports.",
+      "purpose": "Retrieve published financial news by topic or company; not research reports.",
+      "mode": "editorial",
+      "status": "public_preview",
+      "boundary": "Published editorial news only, not the entire upstream news feed or licensed full-text archive.",
+      "instructions": "",
+      "collection": "news",
+      "view": "news"
+    },
+    {
+      "id": "alphagbm-data-reports",
+      "name": {
+        "zh": "研报数据",
+        "en": "Research report data"
+      },
+      "description": "Find published research and its evidence; distinguish the public catalogue from account-scoped private reports.",
+      "purpose": "Find published research and its evidence; distinguish the public catalogue from account-scoped private reports.",
+      "mode": "editorial",
+      "status": "public_preview",
+      "boundary": "This runner reads AlphaGBM published research. Full research-library access needs the account entitlement and metering integration; a legacy read key is not a paid subscription.",
+      "instructions": "",
+      "collection": "research"
+    },
+    {
+      "id": "alphagbm-data-supply-chain",
+      "name": {
+        "zh": "全球供应链关系",
+        "en": "Supply chain relationships"
+      },
+      "description": "Availability guide (external service not released): Query customer and supplier relationships when a licensed external dataset is available.",
+      "purpose": "Query customer and supplier relationships when a licensed external dataset is available.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-ndx-history",
+      "name": {
+        "zh": "纳指100历史成分与估值",
+        "en": "Nasdaq-100 history"
+      },
+      "description": "Availability guide (external service not released): Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
+      "purpose": "Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-social",
+      "name": {
+        "zh": "科技与投资社媒讨论",
+        "en": "Social discussions"
+      },
+      "description": "Availability guide (external service not released): Find technology and investing social discussion data; no continuous collection service is released.",
+      "purpose": "Find technology and investing social discussion data; no continuous collection service is released.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-options-activity",
+      "name": {
+        "zh": "美股期权成交与持仓",
+        "en": "Options activity"
+      },
+      "description": "Availability guide (external service not released): Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
+      "purpose": "Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-ashare-filings",
+      "name": {
+        "zh": "A股公告与财报",
+        "en": "A-share filings"
+      },
+      "description": "Availability guide (external service not released): Retrieve issuer filings and financial-report references within source-approved access.",
+      "purpose": "Retrieve issuer filings and financial-report references within source-approved access.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-hk-filings",
+      "name": {
+        "zh": "港股公司公告",
+        "en": "Hong Kong filings"
+      },
+      "description": "Availability guide (external service not released): Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
+      "purpose": "Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-earnings-calendar",
+      "name": {
+        "zh": "美股财报日历",
+        "en": "US earnings calendar"
+      },
+      "description": "Availability guide (external service not released): Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
+      "purpose": "Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-macro",
+      "name": {
+        "zh": "宏观与政策资讯",
+        "en": "Macro and policy news"
+      },
+      "description": "Read macro, energy and policy event records; not a complete economic time-series database.",
+      "purpose": "Read macro, energy and policy event records; not a complete economic time-series database.",
+      "mode": "macro",
+      "status": "public_read",
+      "boundary": "Preserve event time, publication time, data period, demo flags and original sources.",
+      "instructions": "",
+      "endpoint": "/api/macro-news"
+    },
+    {
+      "id": "alphagbm-data-predictions",
+      "name": {
+        "zh": "预测市场数据",
+        "en": "Prediction market data"
+      },
+      "description": "Availability guide (external service not released): Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
+      "purpose": "Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-compute",
+      "name": {
+        "zh": "GPU算力合约行情",
+        "en": "Compute contract data"
+      },
+      "description": "Read H100/B200 perpetual contract data, not physical GPU rental prices.",
+      "purpose": "Read H100/B200 perpetual contract data, not physical GPU rental prices.",
+      "mode": "public",
+      "status": "public_read",
+      "boundary": "Preserve contract currency, quote time and history completeness; this is not a rental-price index.",
+      "instructions": "",
+      "endpoint": "/api/homepage/compute-market"
+    },
+    {
+      "id": "alphagbm-data-sentiment",
+      "name": {
+        "zh": "市场情绪与热度",
+        "en": "Market sentiment data"
+      },
+      "description": "Read VIX, VHSI and China technology-growth RSI/MACD background indicators.",
+      "purpose": "Read VIX, VHSI and China technology-growth RSI/MACD background indicators.",
+      "mode": "public",
+      "status": "public_read",
+      "boundary": "VIX/VHSI are daily close observations, not intraday sentiment. China proxy is not the whole A-share market. Missing and expired observations remain unavailable.",
+      "instructions": "",
+      "endpoint": "/api/market-temperature/markets"
+    },
+    {
+      "id": "alphagbm-data-hynix",
+      "name": {
+        "zh": "海力士跨市场与回购",
+        "en": "SK hynix market pulse"
+      },
+      "description": "Read published cross-listing, premium and buyback context.",
+      "purpose": "Read published cross-listing, premium and buyback context.",
+      "mode": "public",
+      "status": "public_read",
+      "boundary": "Publication readiness does not guarantee every source is fresh; preserve buyback/source warnings and dates.",
+      "instructions": "",
+      "endpoint": "/api/public/market-pulse/sk-hynix"
+    },
+    {
+      "id": "alphagbm-data-stocks",
+      "name": {
+        "zh": "股票行情与基本面",
+        "en": "Stock market data"
+      },
+      "description": "Availability guide (external service not released): Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
+      "purpose": "Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-options-chain",
+      "name": {
+        "zh": "期权链与波动率",
+        "en": "Options chain data"
+      },
+      "description": "Availability guide (external service not released): Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
+      "purpose": "Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-data-commodities",
+      "name": {
+        "zh": "商品行情",
+        "en": "Commodity market data"
+      },
+      "description": "Availability guide (external service not released): Retrieve supported commodity quotes and historical contract data; external dataset contract pending.",
+      "purpose": "Retrieve supported commodity quotes and historical contract data; external dataset contract pending.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
+      "instructions": ""
+    },
+    {
+      "id": "alphagbm-guide",
+      "name": {
+        "zh": "使用指南",
+        "en": "Getting started"
+      },
+      "description": "Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to install everything.",
+      "purpose": "Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to install everything.",
+      "mode": "guide",
+      "status": "local",
+      "boundary": "No account is needed to inspect capabilities. A listed capability may be pending.",
+      "instructions": "Use the catalogue to show short task groups. Select only the requested package and preserve existing installations. Read references/installation.md in this package for host-specific setup; do not invent a WorkBuddy installer flag."
+    },
+    {
+      "id": "alphagbm-stock-research",
+      "name": {
+        "zh": "单只股票分析",
+        "en": "Stock research"
+      },
+      "description": "Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research.",
+      "purpose": "Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research.",
+      "mode": "stock",
+      "status": "account_workflow",
+      "boundary": "Uses the existing account analysis endpoint with an approved allowance. Paid end-to-end host verification is pending. Structured output may lack independent sentiment/homepage-selection fields.",
+      "instructions": "Confirm ticker and market. Show the returned score basis, quote dates, fundamentals and risks. Read the public sentiment dataset only as separate dated context; do not claim it was an input to a cached model report. Never invent a homepage selection snapshot or profit probability."
+    },
+    {
+      "id": "alphagbm-option-analysis",
+      "name": {
+        "zh": "单只期权分析",
+        "en": "Single option analysis"
+      },
+      "description": "Availability guide (external service not released): Analyze an exact option contract, not an entire ticker scan.",
+      "purpose": "Analyze an exact option contract, not an entire ticker scan.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "Exact-contract external analysis is not released in this runner. Do not substitute top-ranked ticker candidates for the requested expiry/strike/right.",
+      "instructions": "Collect underlying, expiry, strike, call/put and market; explain the existing website route https://www.alphagbm.com/zh/options (English /en/options). Do not charge or fabricate a contract result."
+    },
+    {
+      "id": "alphagbm-opportunities",
+      "name": {
+        "zh": "今日机会",
+        "en": "Today’s opportunities"
+      },
+      "description": "Read dated, eligible stock opportunities from the published opportunity feed.",
+      "purpose": "Read dated, eligible stock opportunities from the published opportunity feed.",
+      "mode": "opportunities",
+      "status": "public_read",
+      "boundary": "Currently returns eligible stock candidates only. This is a read, not a new analysis or all-market trade recommendation.",
+      "instructions": "Preserve each score/price date, expiry and market. If no eligible rows exist say so. Do not retimestamp old observations as today. Option opportunities require a separate supported contract."
+    },
+    {
+      "id": "alphagbm-prediction-research",
+      "name": {
+        "zh": "预测市场研究",
+        "en": "Prediction market research"
+      },
+      "description": "Availability guide (external service not released): Interpret a specified prediction event and its settlement rules using verified source data.",
+      "purpose": "Interpret a specified prediction event and its settlement rules using verified source data.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "Structured live probability/history retrieval is not released in this runner. The homepage has real provider embeds, but do not read probabilities from the old market-derived analytics endpoint.",
+      "instructions": "Offer https://www.alphagbm.com for current provider embeds. If the user supplies dated contract evidence, distinguish market-implied prices from objective likelihood and AlphaGBM forecasts. No automatic trade."
+    },
+    {
+      "id": "alphagbm-option-strategies",
+      "name": {
+        "zh": "期权策略推荐",
+        "en": "Options strategy comparison"
+      },
+      "description": "Availability guide (external service not released): Compare cash-backed, covered and protected option strategies according to holdings and cash.",
+      "purpose": "Compare cash-backed, covered and protected option strategies according to holdings and cash.",
+      "mode": "blocked",
+      "status": "not_released",
+      "boundary": "Full multi-leg external strategy service is not released. Single-leg score lists cannot establish covered positions, executable spreads or guaranteed maximum loss.",
+      "instructions": "Ask for cash, underlying holdings, expiry preferences and protection need. Explain cash-secured put, covered call, put credit spread and collar only when applicable; verify leg ratios, multipliers, expiry, prices and costs before numerical payoff claims. Do not call legacy strategy all and present it as a complete combination."
+    },
+    {
+      "id": "alphagbm-stocks-course",
+      "name": {
+        "zh": "股票课程",
+        "en": "Stock course"
+      },
+      "description": "Navigate the stock course and authorized chapters; do not reproduce locked lessons.",
+      "purpose": "Navigate the stock course and authorized chapters; do not reproduce locked lessons.",
+      "mode": "course",
+      "status": "navigation",
+      "boundary": "Public introductions, sign-in and membership chapters follow the website’s existing access. Original lessons are Chinese; English landing pages are not full translations.",
+      "instructions": "Use the official course directory, identify the learning objective and recommend a short sequence from actual chapter titles. Do not invent lessons or unlock full content through source repository files.",
+      "course": "stocks"
+    },
+    {
+      "id": "alphagbm-options-course",
+      "name": {
+        "zh": "期权课程",
+        "en": "Options course"
+      },
+      "description": "Navigate the options course and authorized chapters; do not reproduce locked lessons.",
+      "purpose": "Navigate the options course and authorized chapters; do not reproduce locked lessons.",
+      "mode": "course",
+      "status": "navigation",
+      "boundary": "Public introductions, sign-in and membership chapters follow the website’s existing access. Original lessons are Chinese; English landing pages are not full translations.",
+      "instructions": "Use the official course directory, identify the learning objective and recommend a short sequence from actual chapter titles. Do not invent lessons or unlock full content through source repository files.",
+      "course": "options"
+    }
+  ]
+}

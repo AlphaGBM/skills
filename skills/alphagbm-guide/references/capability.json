@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-guide",
+  "name": {
+    "zh": "使用指南",
+    "en": "Getting started"
+  },
+  "description": "Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to install everything.",
+  "purpose": "Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to install everything.",
+  "mode": "guide",
+  "status": "local",
+  "boundary": "No account is needed to inspect capabilities. A listed capability may be pending.",
+  "instructions": "Use the catalogue to show short task groups. Select only the requested package and preserve existing installations. Read references/installation.md in this package for host-specific setup; do not invent a WorkBuddy installer flag."
+}

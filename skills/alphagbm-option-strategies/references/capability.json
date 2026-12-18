@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-option-strategies",
+  "name": {
+    "zh": "期权策略推荐",
+    "en": "Options strategy comparison"
+  },
+  "description": "Availability guide (external service not released): Compare cash-backed, covered and protected option strategies according to holdings and cash.",
+  "purpose": "Compare cash-backed, covered and protected option strategies according to holdings and cash.",
+  "mode": "blocked",
+  "status": "not_released",
+  "boundary": "Full multi-leg external strategy service is not released. Single-leg score lists cannot establish covered positions, executable spreads or guaranteed maximum loss.",
+  "instructions": "Ask for cash, underlying holdings, expiry preferences and protection need. Explain cash-secured put, covered call, put credit spread and collar only when applicable; verify leg ratios, multipliers, expiry, prices and costs before numerical payoff claims. Do not call legacy strategy all and present it as a complete combination."
+}

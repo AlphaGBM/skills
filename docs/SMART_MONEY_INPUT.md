@@ -1,3 +1,5 @@
+> Historical v3 reference. For current installation and capabilities use [v4 installation](INSTALLATION.md) and [catalogue](CATALOG.md). Commands here are not the default v4 product surface.
+
 # Smart Money transaction input
 
 The file contains a non-empty JSON array, not an object wrapping `transactions`.

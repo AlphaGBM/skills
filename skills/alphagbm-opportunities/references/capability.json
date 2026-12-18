@@ -1,0 +1,13 @@
+{
+  "id": "alphagbm-opportunities",
+  "name": {
+    "zh": "今日机会",
+    "en": "Today’s opportunities"
+  },
+  "description": "Read dated, eligible stock opportunities from the published opportunity feed.",
+  "purpose": "Read dated, eligible stock opportunities from the published opportunity feed.",
+  "mode": "opportunities",
+  "status": "public_read",
+  "boundary": "Currently returns eligible stock candidates only. This is a read, not a new analysis or all-market trade recommendation.",
+  "instructions": "Preserve each score/price date, expiry and market. If no eligible rows exist say so. Do not retimestamp old observations as today. Option opportunities require a separate supported contract."
+}
