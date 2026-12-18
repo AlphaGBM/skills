@@ -23,7 +23,7 @@ Status describes scope, not a subscription promise. Unreleased packages explain 
 | alphagbm-data-commodities | 商品行情 | not_released |
 | alphagbm-guide | 使用指南 | local |
 | alphagbm-stock-research | 单只股票分析 | account_workflow |
-| alphagbm-option-analysis | 单只期权分析 | not_released |
+| alphagbm-option-analysis | 单只期权分析 | account_workflow |
 | alphagbm-opportunities | 今日机会 | public_read |
 | alphagbm-prediction-research | 预测市场研究 | not_released |
 | alphagbm-option-strategies | 期权策略推荐 | not_released |

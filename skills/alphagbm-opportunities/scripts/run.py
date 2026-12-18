@@ -3,6 +3,8 @@
 import argparse
 import html
 import json
+import math
+from datetime import date, datetime, timezone, timedelta
 import re
 from pathlib import Path
 import sys
@@ -44,6 +46,8 @@ def run(args):
     if mode == 'course':
         return {'status': 'navigation_only', 'url': 'https://www.alphagbm.com/' + args.lang + '/knowledge/courses/' + item['course'],
                 'language': 'zh_original', 'boundary': item['boundary']}
+    if mode == 'exact_option':
+        return exact_option(args)
     if mode == 'stock':
         if not args.ticker:
             raise workflow.WorkflowError('INPUT_REQUIRED', 'Provide an explicit stock ticker and market suffix if needed.')
@@ -75,6 +79,8 @@ def run(args):
         if result.get('contractVersion') != 'dataset-query.v1' or not isinstance(result.get('usage'), dict) or 'data' not in result:
             raise workflow.WorkflowError('INVALID_RESPONSE', 'Dataset receipt is missing. Do not retry with a new request ID.')
         return result
+    if mode == 'opportunities' and args.asset == 'options':
+        return option_opportunities(args)
     if mode == 'opportunities':
         return workflow.execute(workflow.parser().parse_args(['radar', '--market', args.market, '--limit', str(args.limit)]))
     if mode == 'editorial':
@@ -103,6 +109,86 @@ def run(args):
         path += '?' + urlencode({'page_size': args.limit, 'page': args.page, 'q': args.query or ''})
     data = workflow.fetch_json('GET', path)
     return {'scope': item['status'], 'data': data, 'boundary': item['boundary']}
+
+def option_opportunities(args):
+    if args.market not in ('ALL', 'US'):
+        raise workflow.WorkflowError('MARKET_NOT_SUPPORTED', 'The published option opportunity feed currently covers US contracts.')
+    source = workflow.fetch_json('GET', '/api/homepage/scheduled-market').get('data')
+    if not isinstance(source, dict) or source.get('version') != 'scheduled-market.v1':
+        raise workflow.WorkflowError('INVALID_RESPONSE', 'Scheduled homepage feed unavailable.')
+    group = source.get('groups', {}).get('OPTIONS')
+    if not isinstance(group, dict) or group.get('kind') != 'option' or not isinstance(group.get('items'), list):
+        raise workflow.WorkflowError('INVALID_RESPONSE', 'Homepage option group unavailable.')
+    def stamp(value):
+        parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        if parsed.tzinfo is None: raise ValueError('Timestamp needs timezone')
+        return parsed
+    now = datetime.now(timezone.utc)
+    try:
+        current = (source.get('enabled') is True and group.get('state') == 'ready'
+                   and stamp(source['generatedAt']) <= stamp(source['serverTime']) <= now + timedelta(seconds=60)
+                   and now < stamp(source['validUntil'])
+                   and (group.get('nextUpdateAt') is None or now < stamp(group['nextUpdateAt']))
+                   and stamp(group['asOf']) <= now)
+    except (KeyError, ValueError, TypeError, AttributeError):
+        current = False
+    items=[]
+    for row in group['items']:
+        if not isinstance(row,dict): continue
+        score,quote = row.get('currentScore'),row.get('scoreQuote')
+        if not isinstance(score,dict) or not isinstance(quote,dict): continue
+        if (score.get('method') != 'option-strategy-opportunity-v1'
+                or score.get('model') != ('SPRV' if row.get('optionType') == 'put' else 'SCRV')
+                or score.get('strategy') != ('cash_secured_put' if row.get('optionType') == 'put' else 'covered_call')
+                or row.get('optionType') not in ('put','call')
+                or row.get('scoreState') != 'complete' or row.get('scoreVerification') != 'matched_contract_session.v1'
+                or score.get('availability') != 'complete' or score.get('contractId') != row.get('id')
+                or not re.fullmatch('[a-f0-9]{64}', str(score.get('snapshotId','')))
+                or any(quote.get(k) != row.get(k) for k in ('id','symbol','expiry','strike','optionType','tradingDate'))
+                or type(score.get('score')) not in (int,float) or not math.isfinite(score['score']) or not 0 <= score['score'] <= 100): continue
+        try:
+            valid = current and stamp(quote['asOf']) <= stamp(quote['snapshotAt']) <= stamp(score['asOf']) <= now
+            valid = valid and row['bidAskAsOf'] == quote['asOf'] and date.fromisoformat(row['expiry']) >= now.date()
+        except (KeyError, ValueError, TypeError, AttributeError): valid=False
+        if valid: items.append(row)
+    items.sort(key=lambda row:(-row['currentScore']['score'],row['id']))
+    return {'scope':'homepage_scheduled_option_candidates','state':group.get('state'),
+            'status':'ready' if current else 'refresh_required','asOf':group.get('asOf'),
+            'validUntil':source.get('validUntil'),'availableCandidates':len(items),
+            'items':items[:args.limit], 'scoreBasis':'original_strategy_score_not_probability'}
+
+
+def exact_option(args):
+    if (not args.ticker or not args.expiry or args.right not in ('CALL', 'PUT')
+            or args.strike is None or not math.isfinite(args.strike) or args.strike <= 0
+            or args.strategy is None or not args.strategy.endswith(args.right.lower())):
+        raise workflow.WorkflowError('INPUT_REQUIRED', 'Supply ticker, expiry, positive strike, CALL/PUT and a matching buy/sell strategy.')
+    try:
+        date.fromisoformat(args.expiry)
+    except ValueError:
+        raise workflow.WorkflowError('INVALID_EXPIRY', 'Use YYYY-MM-DD.') from None
+    workflow.paid(args)
+    contract = workflow.fetch_json('GET', '/api/v1/options/workflow-contract?' + urlencode({'ticker': args.ticker}))
+    instrument = contract.get('instrument')
+    if (contract.get('exactContract') is not True or contract.get('contractVersion') != 'option-strategies.v1'
+            or not isinstance(instrument, dict) or instrument.get('market') not in ('US', 'HK', 'CN')
+            or not workflow.TICKER.fullmatch(str(instrument.get('symbol', '')))):
+        raise workflow.WorkflowError('WORKFLOW_UNAVAILABLE', 'Exact-contract analysis is not available on this server. No paid request was sent.')
+    result = workflow.fetch_json('POST', '/api/v1/options/score?format=workflow&lang=' + args.lang,
+        authenticated=True, timeout=90, body={'ticker': args.ticker, 'expiry_date': args.expiry,
+        'strategy': args.strategy, 'top_n': 1, 'contract': {'strike': args.strike, 'right': args.right}})
+    data = result.get('data') or {}
+    groups = data.get('strategies') or {}
+    rows = groups.get(args.strategy)
+    if (result.get('success') is not True or data.get('contractVersion') != 'option-strategies.v1'
+            or data.get('instrument') != instrument or data.get('expiry') != args.expiry
+            or not workflow.REVISION.fullmatch(str(data.get('resultId', '')))
+            or set(groups) != {args.strategy} or not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict)
+            or rows[0].get('strike') != args.strike or rows[0].get('put_call') != args.right
+            or rows[0].get('expiry') != args.expiry or rows[0].get('symbol') != instrument['symbol']):
+        raise workflow.WorkflowError('INVALID_WORKFLOW_RESPONSE', 'Returned contract does not match. Preserve this result and do not automatically repeat the paid request.')
+    return result
+
 
 def render(value, language='en', title='AlphaGBM'):
     zh = language == 'zh'
@@ -186,6 +272,10 @@ def parser():
     p.add_argument('skill',nargs='?')
     p.add_argument('--lang',choices=['zh','en'],default='en')
     p.add_argument('--ticker',type=workflow.symbol)
+    p.add_argument('--expiry');p.add_argument('--strike',type=float)
+    p.add_argument('--right',choices=['CALL','PUT'])
+    p.add_argument('--strategy',choices=['sell_put','sell_call','buy_put','buy_call'])
+    p.add_argument('--asset',choices=['stocks','options'],default='stocks')
     p.add_argument('--market',choices=['US','HK','CN','ALL'],default='ALL')
     p.add_argument('--style',choices=['quality','value','growth','momentum','balanced'],default='quality')
     p.add_argument('--limit',type=workflow.limit,default=5)

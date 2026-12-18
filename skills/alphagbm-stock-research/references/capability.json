@@ -8,6 +8,6 @@
   "purpose": "Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research.",
   "mode": "stock",
   "status": "account_workflow",
-  "boundary": "Uses the existing account analysis endpoint with an approved allowance. Paid end-to-end host verification is pending. Structured output may lack independent sentiment/homepage-selection fields.",
-  "instructions": "Confirm ticker and market. Show the returned score basis, quote dates, fundamentals and risks. Read the public sentiment dataset only as separate dated context; do not claim it was an input to a cached model report. Never invent a homepage selection snapshot or profit probability."
+  "boundary": "Uses the website stock analysis with approved account allowance. Preserve executionPlan and dated sentimentContext, including saved homepage selection evidence. Older results may omit these fields. Native AI host paid end-to-end verification remains pending.",
+  "instructions": "Confirm ticker and market. Show valuation, risk, executionPlan and the saved sentimentContext together. Preserve missing/stale indicators and the date of saved homepage selection; never claim a cached result uses current sentiment. A separate updated sentiment query requires separate allowance approval. Do not invent missing selection evidence or profit probability."
 }

@@ -256,8 +256,8 @@
       "purpose": "Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research.",
       "mode": "stock",
       "status": "account_workflow",
-      "boundary": "Uses the existing account analysis endpoint with an approved allowance. Paid end-to-end host verification is pending. Structured output may lack independent sentiment/homepage-selection fields.",
-      "instructions": "Confirm ticker and market. Show the returned score basis, quote dates, fundamentals and risks. Read the public sentiment dataset only as separate dated context; do not claim it was an input to a cached model report. Never invent a homepage selection snapshot or profit probability."
+      "boundary": "Uses the website stock analysis with approved account allowance. Preserve executionPlan and dated sentimentContext, including saved homepage selection evidence. Older results may omit these fields. Native AI host paid end-to-end verification remains pending.",
+      "instructions": "Confirm ticker and market. Show valuation, risk, executionPlan and the saved sentimentContext together. Preserve missing/stale indicators and the date of saved homepage selection; never claim a cached result uses current sentiment. A separate updated sentiment query requires separate allowance approval. Do not invent missing selection evidence or profit probability."
     },
     {
       "id": "alphagbm-option-analysis",
@@ -265,12 +265,12 @@
         "zh": "单只期权分析",
         "en": "Single option analysis"
       },
-      "description": "Availability guide (external service not released): Analyze an exact option contract, not an entire ticker scan.",
+      "description": "Analyze one exact option contract using AlphaGBM website scores.",
       "purpose": "Analyze an exact option contract, not an entire ticker scan.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "Exact-contract external analysis is not released in this runner. Do not substitute top-ranked ticker candidates for the requested expiry/strike/right.",
-      "instructions": "Collect underlying, expiry, strike, call/put and market; explain the existing website route https://www.alphagbm.com/zh/options (English /en/options). Do not charge or fabricate a contract result."
+      "mode": "exact_option",
+      "status": "account_workflow",
+      "boundary": "Requires an account key, explicit allowance approval and exact expiry/strike/right. Quotes and scores retain missing-data flags. No automatic paid retries. Requires server exactContract capability.",
+      "instructions": "Confirm the underlying, expiry, strike, CALL/PUT and buy/sell direction. Preserve contract identity and quote time. Scores are strategy references, not probabilities. A missing contract must never be replaced with a higher-ranked candidate."
     },
     {
       "id": "alphagbm-opportunities",
@@ -278,12 +278,12 @@
         "zh": "今日机会",
         "en": "Today’s opportunities"
       },
-      "description": "Read dated, eligible stock opportunities from the published opportunity feed.",
-      "purpose": "Read dated, eligible stock opportunities from the published opportunity feed.",
+      "description": "Read dated stock or option opportunities from the same published feeds as the website.",
+      "purpose": "Read dated stock or option opportunities from the same published feeds as the website.",
       "mode": "opportunities",
       "status": "public_read",
-      "boundary": "Currently returns eligible stock candidates only. This is a read, not a new analysis or all-market trade recommendation.",
-      "instructions": "Preserve each score/price date, expiry and market. If no eligible rows exist say so. Do not retimestamp old observations as today. Option opportunities require a separate supported contract."
+      "boundary": "Use --asset stocks or --asset options. This reads existing snapshots without creating or charging a new analysis. Unverified, future-dated or expired option candidates are excluded.",
+      "instructions": "Ask whether the user wants stocks or options. Preserve the original score model, contract identity, source snapshot and quote time. Empty or refresh-required results are not evidence of no opportunities. Scores are not win probabilities."
     },
     {
       "id": "alphagbm-prediction-research",
