@@ -1,0 +1,11 @@
+{
+  "name": "alphagbm-research-review",
+  "version": "0.1.0",
+  "description": "Free public-evidence event research and decision review. No internal data or trading integration.",
+  "author": {
+    "name": "AlphaGBM",
+    "url": "https://www.alphagbm.com"
+  },
+  "homepage": "https://www.alphagbm.com/skills",
+  "license": "MIT"
+}

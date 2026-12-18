@@ -43,7 +43,17 @@ class ProductTests(unittest.TestCase):
             self.assertEqual(len(json.loads(first.stdout)['catalogue']['skills']),25);original=out.read_bytes()
             second=subprocess.run(args,cwd=tmp,env=env,capture_output=True,text=True);self.assertNotEqual(second.returncode,0);self.assertEqual(out.read_bytes(),original)
     def test_no_legacy_discovery(self):
-        ids={x['id'] for x in product.catalogue()['skills']};self.assertEqual({f.parent.name for f in ROOT.rglob('SKILL.md')},ids);self.assertEqual(len(ids),25)
+        ids = {x['id'] for x in product.catalogue()['skills']}
+        self.assertEqual(len(ids), 25)
+        product_skills = {ROOT / 'skills' / name / 'SKILL.md' for name in ids}
+        # Allow only the four packaged copies, keeping discovery checks repo-wide.
+        plugin_skills = {
+            ROOT / 'plugins/alphagbm-published-news/skills/alphagbm-data-news/SKILL.md',
+            ROOT / 'plugins/alphagbm-research-review/skills/gbm-event-attribution/SKILL.md',
+            ROOT / 'plugins/alphagbm-research-review/skills/gbm-trade/SKILL.md',
+            ROOT / 'plugins/alphagbm-investing-methods/skills/investment-masters/SKILL.md',
+        }
+        self.assertEqual(set(ROOT.rglob('SKILL.md')), product_skills | plugin_skills)
 
     def test_news_page_is_forwarded(self):
         with patch.object(product.workflow,'fetch_json',return_value={'articles':[]}) as fetch:

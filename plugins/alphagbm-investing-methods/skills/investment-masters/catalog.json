@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "alphagbm-masters-catalog.v1",
+  "repository": "https://github.com/AlphaGBM/investment-masters",
+  "skill": "investment-masters",
+  "defaultCount": 4,
+  "masters": [
+    {
+      "id": "buffett",
+      "name": {
+        "zh": "巴菲特",
+        "en": "Warren Buffett"
+      },
+      "focus": {
+        "zh": "价值投资",
+        "en": "Value investing"
+      },
+      "path": "masters/buffett.md",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1989.html",
+      "sourceScope": "1989 shareholder letter: business quality and purchase price.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "druckenmiller",
+      "name": {
+        "zh": "德鲁肯米勒",
+        "en": "Stanley Druckenmiller"
+      },
+      "focus": {
+        "zh": "宏观交易",
+        "en": "Macro trading"
+      },
+      "path": "masters/druckenmiller.md",
+      "sourceUrl": "https://www.sec.gov/edgar/search/",
+      "sourceScope": "Public filing lookup only; holdings filings are delayed and do not establish a macro trading method.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "lynch",
+      "name": {
+        "zh": "彼得·林奇",
+        "en": "Peter Lynch"
+      },
+      "focus": {
+        "zh": "成长选股",
+        "en": "Growth investing"
+      },
+      "path": "masters/lynch.md",
+      "sourceUrl": "https://www.fidelity.com/viewpoints/active-investor/trading-guide-managing-investment-risks-and-opportunities",
+      "sourceScope": "Fidelity guidance includes Lynch on researching familiar businesses.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "bridgewater",
+      "name": {
+        "zh": "达利欧",
+        "en": "Ray Dalio"
+      },
+      "focus": {
+        "zh": "资产配置",
+        "en": "Asset allocation"
+      },
+      "path": "masters/bridgewater.md",
+      "sourceUrl": "https://www.bridgewater.com/research-and-insights/the-all-weather-story",
+      "sourceScope": "Public All Weather explanation; no proprietary portfolio replication.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "duan_yongping",
+      "name": {
+        "zh": "段永平",
+        "en": "Duan Yongping"
+      },
+      "focus": {
+        "zh": "能力圈",
+        "en": "Circle of competence"
+      },
+      "path": "masters/duan_yongping.md",
+      "sourceUrl": "https://edp.zju.edu.cn/news/252",
+      "sourceScope": "University event record establishes an appearance, not the investment principles in this worksheet.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "howard_marks",
+      "name": {
+        "zh": "霍华德·马克斯",
+        "en": "Howard Marks"
+      },
+      "focus": {
+        "zh": "周期与风险",
+        "en": "Cycles and risk"
+      },
+      "path": "masters/howard_marks.md",
+      "sourceUrl": "https://www.oaktreecapital.com/insights/memo/the-best-of",
+      "sourceScope": "Marks retrospective on second-level thinking, risk and cycles.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "tepper",
+      "name": {
+        "zh": "大卫·泰珀",
+        "en": "David Tepper"
+      },
+      "focus": {
+        "zh": "逆向投资",
+        "en": "Contrarian investing"
+      },
+      "path": "masters/tepper.md",
+      "sourceUrl": "https://www.cmu.edu/leadership/board/bot-bios/bio-tepper-david.pdf",
+      "sourceScope": "University biography establishes affiliation only; source a dated original presentation for personal attribution.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "raschke",
+      "name": {
+        "zh": "琳达·拉施克",
+        "en": "Linda Raschke"
+      },
+      "focus": {
+        "zh": "短线交易",
+        "en": "Short-term trading"
+      },
+      "path": "masters/raschke.md",
+      "sourceUrl": "https://lindaraschke.net/",
+      "sourceScope": "Author’s public education starting point; retrieve a specific lesson before attribution.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "ark",
+      "name": {
+        "zh": "凯西·伍德",
+        "en": "Cathie Wood"
+      },
+      "focus": {
+        "zh": "颠覆式创新",
+        "en": "Disruptive innovation"
+      },
+      "path": "masters/ark.md",
+      "sourceUrl": "https://www.ark-invest.com/big-ideas",
+      "sourceScope": "Official research starting point; retrieve the specific dated report before attribution.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "soros",
+      "name": {
+        "zh": "乔治·索罗斯",
+        "en": "George Soros"
+      },
+      "focus": {
+        "zh": "反身性",
+        "en": "Reflexivity"
+      },
+      "path": "masters/soros.md",
+      "sourceUrl": "https://www.georgesoros.com/2014/01/13/fallibility-reflexivity-and-the-human-uncertainty-principle-2/",
+      "sourceScope": "Primary essay starting point on fallibility and reflexivity; verify text before quoting.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "ackman",
+      "name": {
+        "zh": "比尔·阿克曼",
+        "en": "Bill Ackman"
+      },
+      "focus": {
+        "zh": "集中与事件驱动",
+        "en": "Concentrated, event-driven investing"
+      },
+      "path": "masters/ackman.md",
+      "sourceUrl": "https://pershingsquareholdings.com/company-reports/letters-to-shareholders/",
+      "sourceScope": "Official letters starting point; open the dated letter relevant to the task.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "renaissance",
+      "name": {
+        "zh": "吉姆·西蒙斯",
+        "en": "Jim Simons"
+      },
+      "focus": {
+        "zh": "量化研究",
+        "en": "Quantitative research"
+      },
+      "path": "masters/renaissance.md",
+      "sourceUrl": "https://www.simonsfoundation.org/2024/05/10/jim-simons/",
+      "sourceScope": "Biographical source starting point only; public biography does not establish proprietary trading mechanics.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "aqr",
+      "name": {
+        "zh": "克利夫·阿斯内斯",
+        "en": "Cliff Asness"
+      },
+      "focus": {
+        "zh": "因子投资",
+        "en": "Factor investing"
+      },
+      "path": "masters/aqr.md",
+      "sourceUrl": "https://www.aqr.com/Insights/Research/Journal-Article/Understanding-Expected-Returns",
+      "sourceScope": "AQR research on expected returns and style diversification.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "hillhouse",
+      "name": {
+        "zh": "张磊",
+        "en": "Zhang Lei"
+      },
+      "focus": {
+        "zh": "长期价值",
+        "en": "Long-term value"
+      },
+      "path": "masters/hillhouse.md",
+      "sourceUrl": "https://www.hillhouseinvestment.com/",
+      "sourceScope": "Official description of long-term business quality and management alignment.",
+      "profileKind": "educational_lens"
+    },
+    {
+      "id": "liang_wenfeng",
+      "name": {
+        "zh": "梁文锋",
+        "en": "Liang Wenfeng"
+      },
+      "focus": {
+        "zh": "人工智能与量化",
+        "en": "AI and quantitative research"
+      },
+      "path": "masters/liang_wenfeng.md",
+      "sourceUrl": "https://www.high-flyer.cn/fund/",
+      "sourceScope": "Official high-level AI/quantitative description, not a strategy specification.",
+      "profileKind": "educational_lens"
+    }
+  ],
+  "version": "2.0.0",
+  "access": "free_public_sources_only"
+}
