@@ -1,0 +1,12 @@
+{
+  "name": "alphagbm-published-news",
+  "version": "0.1.0",
+  "description": "Published financial news with dates, sources and concise HTML results.",
+  "author": {
+    "name": "AlphaGBM",
+    "url": "https://www.alphagbm.com"
+  },
+  "homepage": "https://www.alphagbm.com/skills",
+  "license": "MIT",
+  "displayName": "AlphaGBM Published News"
+}

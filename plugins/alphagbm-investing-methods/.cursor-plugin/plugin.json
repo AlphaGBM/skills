@@ -1,0 +1,12 @@
+{
+  "name": "alphagbm-investing-methods",
+  "version": "0.1.0",
+  "description": "Free investing-method comparisons across fifteen lenses. No live data feed or investor endorsement.",
+  "author": {
+    "name": "AlphaGBM",
+    "url": "https://www.alphagbm.com"
+  },
+  "homepage": "https://www.alphagbm.com/skills",
+  "license": "MIT",
+  "displayName": "AlphaGBM Investing Methods"
+}

@@ -35,6 +35,10 @@ This command installs the verified v4 package revision from the official reposit
 
 Results start with a short introduction and task contents, then concise evidence. HTML is delivered as a real artifact when the host supports it; JSON data remains available. No synthetic fallback, fabricated dates, prices or subscription discounts.
 
+## Plugins for Cursor and compatible clients
+
+The repository also distributes three plugins: published news, free research and decision review, and free investing methods. See [Cursor marketplace configuration](.cursor-plugin/marketplace.json) and the [plugin installation guides](plugins/README.md). GitHub installation and official store listing are separate; Claude Code compatibility is retained without a Claude directory submission.
+
 ## Accounts and payment
 
 [Plans](https://www.alphagbm.com/en/pricing) · [Account keys](https://www.alphagbm.com/api-keys) · [Courses](https://www.alphagbm.com/en/knowledge/courses)

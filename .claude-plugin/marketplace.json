@@ -1,0 +1,27 @@
+{
+  "name": "alphagbm",
+  "owner": {
+    "name": "AlphaGBM"
+  },
+  "metadata": {
+    "version": "0.1.0",
+    "description": "AlphaGBM public news and free research methods."
+  },
+  "plugins": [
+    {
+      "name": "alphagbm-published-news",
+      "source": "./plugins/alphagbm-published-news",
+      "description": "Published financial news with dates, sources and concise HTML results."
+    },
+    {
+      "name": "alphagbm-research-review",
+      "source": "./plugins/alphagbm-research-review",
+      "description": "Free public-evidence event research and decision review. No internal data or trading integration."
+    },
+    {
+      "name": "alphagbm-investing-methods",
+      "source": "./plugins/alphagbm-investing-methods",
+      "description": "Free investing-method comparisons across fifteen lenses. No live data feed or investor endorsement."
+    }
+  ]
+}

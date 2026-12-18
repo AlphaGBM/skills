@@ -1,0 +1,15 @@
+{
+  "id": "alphagbm-data-news",
+  "name": {
+    "zh": "新闻数据",
+    "en": "News data"
+  },
+  "description": "Retrieve published financial news by topic or company; not research reports.",
+  "purpose": "Retrieve published financial news by topic or company; not research reports.",
+  "mode": "editorial",
+  "status": "public_preview",
+  "boundary": "Published editorial news only, not the entire upstream news feed or licensed full-text archive.",
+  "instructions": "",
+  "collection": "news",
+  "view": "news"
+}
