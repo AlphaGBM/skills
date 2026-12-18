@@ -1,14 +1,14 @@
 ---
 name: alphagbm-data-sentiment
-description: "Read VIX, VHSI and China technology-growth RSI/MACD background indicators."
+description: "Retrieve dated VIX, VHSI and China technology-growth indicators using shared account allowance."
 ---
 
 # Market sentiment data / 市场情绪与热度
 
-Read VIX, VHSI and China technology-growth RSI/MACD background indicators.
+Retrieve dated VIX, VHSI and China technology-growth indicators using shared account allowance.
 
 ## Availability
-VIX/VHSI are daily close observations, not intraday sentiment. China proxy is not the whole A-share market. Missing and expired observations remain unavailable.
+Requires an AlphaGBM account key and explicit allowance approval. One successful query uses one shared account unit; research pages contain at most 20 records. Empty results cost zero. Keep the same request ID when retrying. No internal keys or private endpoints.
 
 ## Deliver a useful result
 Open each user-invoked task with one short AlphaGBM introduction in the user's language, then a compact contents line for THIS task. Nested tool calls do not repeat the opening. Chinese: “AlphaGBM，把数据、基本面与市场情绪连接到你的研究。” English: “AlphaGBM connects data, fundamentals and market sentiment to your research.”
@@ -22,9 +22,9 @@ Resolve <skill-dir> to this complete installed directory. Read references/capabi
 python3 "<skill-dir>/scripts/run.py" run alphagbm-data-sentiment --lang en
 ```
 
-Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
+Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis and account datasets, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
 
-
+Explain usage before calling. Configure ALPHAGBM_API_KEY securely. Use --request-id with a stable identifier, --confirm-usage only after approval. On 402 show the official pricing link. Never silently fall back to public data and label it a paid result.
 
 ## Purchase and account access
 Use `python3 "<skill-dir>/scripts/run.py" access --lang en` (or zh) for official account links. Prices, remaining allowance and discounts are not inferred. The pricing page is navigation, not a checkout session or proof of payment. Unreleased capabilities must not be sold as available. Existing authorized access should be reused. Do not request browser cookies, another user’s key or internal endpoints.

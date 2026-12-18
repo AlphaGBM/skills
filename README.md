@@ -60,3 +60,7 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 [Contributing](CONTRIBUTING.md) · [Immutable v3 archive](archive/README.md) · [MIT license](LICENSE)
+
+## Account data queries
+
+Research reports and market sentiment use the same account allowance as the website. Each successful query costs one unit (up to 20 research records per page); empty results cost zero. Obtain usage approval, configure `ALPHAGBM_API_KEY` securely, and use a stable `--request-id` with `--confirm-usage`. Retry an identical request with the same ID within 24 hours; never generate a new ID automatically after a network error. Public news, free methods and course navigation keep their existing access rules. See [plans](https://www.alphagbm.com/pricing) and [account keys](https://www.alphagbm.com/api-keys).

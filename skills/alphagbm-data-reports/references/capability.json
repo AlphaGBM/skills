@@ -4,11 +4,13 @@
     "zh": "研报数据",
     "en": "Research report data"
   },
-  "description": "Find published research and its evidence; distinguish the public catalogue from account-scoped private reports.",
-  "purpose": "Find published research and its evidence; distinguish the public catalogue from account-scoped private reports.",
-  "mode": "editorial",
-  "status": "public_preview",
-  "boundary": "This runner reads AlphaGBM published research. Full research-library access needs the account entitlement and metering integration; a legacy read key is not a paid subscription.",
-  "instructions": "",
-  "collection": "research"
+  "description": "Retrieve AlphaGBM research records using shared account allowance.",
+  "purpose": "Retrieve AlphaGBM research records using shared account allowance.",
+  "mode": "dataset",
+  "status": "account_dataset",
+  "boundary": "Requires an AlphaGBM account key and explicit allowance approval. One successful query uses one shared account unit; research pages contain at most 20 records. Empty results cost zero. Keep the same request ID when retrying. No internal keys or private endpoints.",
+  "instructions": "Explain usage before calling. Configure ALPHAGBM_API_KEY securely. Use --request-id with a stable identifier, --confirm-usage only after approval. On 402 show the official pricing link. Never silently fall back to public data and label it a paid result.",
+  "collection": "research",
+  "dataset": "research-reports",
+  "endpoint": "/api/v1/datasets/query"
 }

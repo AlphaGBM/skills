@@ -22,7 +22,7 @@ Resolve <skill-dir> to this complete installed directory. Read references/capabi
 python3 "<skill-dir>/scripts/run.py" run alphagbm-option-strategies --lang en
 ```
 
-Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
+Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis and account datasets, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
 
 Ask for cash, underlying holdings, expiry preferences and protection need. Explain cash-secured put, covered call, put credit spread and collar only when applicable; verify leg ratios, multipliers, expiry, prices and costs before numerical payoff claims. Do not call legacy strategy all and present it as a complete combination.
 

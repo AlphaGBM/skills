@@ -22,7 +22,7 @@ Resolve <skill-dir> to this complete installed directory. Read references/capabi
 python3 "<skill-dir>/scripts/run.py" run alphagbm-stocks-course --lang en
 ```
 
-Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
+Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis and account datasets, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
 
 Use the official course directory, identify the learning objective and recommend a short sequence from actual chapter titles. Do not invent lessons or unlock full content through source repository files.
 
