@@ -262,7 +262,7 @@ def render(value, language='en', title='AlphaGBM'):
     if isinstance(value,dict) and value.get('strategy') in ('cash_secured_put','covered_call','put_credit_spread','collar'):
         fields=[('netPremium','净权利金','Net premium'),('requiredCash','所需现金','Required cash'),('requiredShares','所需正股','Required shares'),('maxLoss','到期最大损失','Maximum expiry loss'),('maxProfit','到期最大收益','Maximum expiry profit'),('breakEven','盈亏平衡','Break-even')]
         overview=('到期情景测算 · 买卖价仅作参考' if zh else 'Expiry scenarios · indicative bid/ask only')
-        preview_html='<p>'+esc(value['symbol'])+' · '+esc(value['expiry'])+' · '+esc(value['status'])+'</p><div class="cards">'
+        preview_html='<p>'+esc(value['symbol'])+' · '+esc(value['expiry'])+' · '+esc(value['status'])+' · '+esc(value.get('currency') or ('货币待核实' if zh else 'Currency unverified'))+'</p><div class="cards metrics">'
         for key,cn,en in fields:
             preview_html+='<article><small>'+esc(cn if zh else en)+'</small><h2>'+node(value.get(key))+'</h2></article>'
         preview_html+='</div>'
@@ -274,7 +274,7 @@ def render(value, language='en', title='AlphaGBM'):
             coords=' '.join(str(round(40+720*p['expiryPrice']/max_x,2))+','+str(round(230-190*(p['profitLoss']-lo)/span,2)) for p in points)
             zero=round(230-190*(0-lo)/span,2)
             chart_label='到期股价与盈亏' if zh else 'Expiry share price and profit/loss'
-            preview_html+='<svg role="img" aria-label="'+chart_label+'" viewBox="0 0 800 270" style="width:100%;height:auto"><line x1="40" x2="760" y1="'+str(zero)+'" y2="'+str(zero)+'" stroke="currentColor" opacity=".3"/><polyline points="'+coords+'" fill="none" stroke="#169c98" stroke-width="4"/><text x="40" y="260" fill="currentColor">'+chart_label+'</text></svg>'+node(points)
+            preview_html+='<svg role="img" aria-label="'+chart_label+'" viewBox="0 0 800 270" style="width:100%;height:auto"><line x1="40" x2="760" y1="'+str(zero)+'" y2="'+str(zero)+'" stroke="currentColor" opacity=".3"/><polyline points="'+coords+'" fill="none" stroke="#169c98" stroke-width="4"/><text x="40" y="260" fill="currentColor">'+chart_label+'</text></svg>'+node([points[0],min(points,key=lambda p:abs(p['profitLoss'])),points[-1]])
         if value.get('missing'):preview_html+=node(value['missing'])
     elif isinstance(value,dict) and value.get('status')=='learning_guide':
         overview=value['nextStep']
@@ -309,7 +309,7 @@ def render(value, language='en', title='AlphaGBM'):
         if isinstance(body,dict) and isinstance(body.get('items'),list):
             preview=[{k:v for k,v in row.items() if k in ('title','summary','symbol','code','right','strike','bid','ask','volume','openInterest','date','publishedAt','documentUrl','market','asOf','published_at','status','score','source_name')} if isinstance(row,dict) else row for row in body['items'][:5]]
         preview_html=node(preview)
-    purchase_note=('套餐链接仅供了解现有权益，不表示本次数据已开放购买。' if zh else 'The plan link describes existing access; it does not mean this dataset is available to purchase.')
+    purchase_note=('查看账户额度与当前套餐。' if zh else 'Check account allowance and current plans.')
     css = """
 :root{color-scheme:light dark;--bg:#f5f8f8;--fg:#152c2e;--card:white;--line:#c8d9d9}
 @media(prefers-color-scheme:dark){:root{--bg:#101b1d;--fg:#e2eeee;--card:#18282b;--line:#395355}}
@@ -319,7 +319,7 @@ h1{font-size:clamp(24px,5vw,38px)}nav{display:flex;gap:18px;flex-wrap:wrap}a{col
 section{background:var(--card);padding:22px;border:1px solid var(--line);border-radius:14px;margin:22px 0}
 dt{font-weight:650}dd{margin:0 0 12px;overflow-wrap:anywhere}.scroll{overflow:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);min-width:100px;vertical-align:top}
-article{padding:16px 0;border-bottom:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}ul{padding-left:22px}.pill{display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:20px}summary{cursor:pointer}
+article{padding:16px 0;border-bottom:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}ul{padding-left:22px}.pill{display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:20px}summary{cursor:pointer}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metrics h2{margin:6px 0}.metrics article{padding:10px 0}@media(min-width:700px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 """
     return f'''<!doctype html><html lang="{language}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

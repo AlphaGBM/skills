@@ -45,7 +45,7 @@ def inputs(args):
 def evaluate(args, receipt, legs):
     chain = receipt.get('data', {})
     result = {'strategy': args.portfolio_strategy, 'symbol': args.ticker, 'expiry': args.expiry,
-              'contracts': args.contracts, 'multiplier': args.multiplier, 'legs': [],
+              'contracts': args.contracts, 'multiplier': args.multiplier, 'currency': chain.get('currency'), 'legs': [],
               'receipt': receipt, 'status': 'incomplete', 'missing': [],
               'valuationBasis': 'indicative_bid_for_sales_ask_for_purchases_not_execution_prices',
               'quoteAsOf': chain.get('quoteAsOf'), 'retrievedAt': chain.get('retrievedAt'),
