@@ -26,7 +26,7 @@ Install the news package into your chosen client, then ask: “Use AlphaGBM to s
 ```sh
 git clone https://github.com/AlphaGBM/skills.git alphagbm-skills-v4
 cd alphagbm-skills-v4
-git checkout --detach 0ef9df469ce06321d4409a58f3e8bf97c980d0ac
+git checkout --detach 09891e29a720c91fff8797561a56231fd4f73327
 test ! -e .agents/skills/alphagbm-data-news && test ! -L .agents/skills/alphagbm-data-news && npx skills@1.9.0 add . --skill alphagbm-data-news --agent codex --copy -y
 python3 .agents/skills/alphagbm-data-news/scripts/run.py run alphagbm-data-news --lang en --limit 3 --html news.html
 ```
