@@ -4,10 +4,12 @@
     "zh": "A股公告与财报",
     "en": "A-share filings"
   },
-  "description": "Availability guide (external service not released): Retrieve issuer filings and financial-report references within source-approved access.",
-  "purpose": "Retrieve issuer filings and financial-report references within source-approved access.",
-  "mode": "blocked",
-  "status": "not_released",
-  "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-  "instructions": ""
+  "description": "Retrieve A-share announcement metadata and original document links by company.",
+  "purpose": "Retrieve A-share announcement metadata and original document links by company.",
+  "mode": "dataset",
+  "status": "account_dataset",
+  "boundary": "Six-digit code, optional category and page; at most 12 records per query within the past 364 days. Original document links, not a full financial statement extraction service.",
+  "instructions": "Use --ticker 600519, --category all/reports/guidance and --page. Each nonempty approved page is one shared unit; do not auto-page without approval. Use a stable --request-id and --confirm-usage after approval; retries of the same request reuse the receipt.",
+  "dataset": "ashare-filings",
+  "endpoint": "/api/v1/datasets/query"
 }

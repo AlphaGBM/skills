@@ -9,6 +9,6 @@
   "mode": "public",
   "status": "public_read",
   "boundary": "Publication readiness does not guarantee every source is fresh; preserve buyback/source warnings and dates.",
-  "instructions": "",
+  "instructions": "Separate the cross-listing price comparison, FX/conversion assumptions and buyback observations. Preserve each source date and missing rate; never mix dates into an apparent executable premium. Distinguish announced repurchases from executed repurchases. Summarize the cross-market relationship and the main unverified assumption without issuing a trading instruction.",
   "endpoint": "/api/public/market-pulse/sk-hynix"
 }

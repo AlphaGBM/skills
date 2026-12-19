@@ -9,7 +9,7 @@
   "mode": "editorial",
   "status": "public_preview",
   "boundary": "Published editorial news only, not the entire upstream news feed or licensed full-text archive.",
-  "instructions": "",
+  "instructions": "Ask for a company or topic if absent. Search with --query and a small --limit; show headline, publication date, concise summary and original sources. Identify this as published AlphaGBM news coverage, not a complete real-time wire. Separate reported facts from your impact interpretation. Pagination and opening an article are explicit follow-up tasks; never assume news proves a price move.",
   "collection": "news",
   "view": "news"
 }

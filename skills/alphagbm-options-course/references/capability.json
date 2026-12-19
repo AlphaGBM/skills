@@ -4,11 +4,11 @@
     "zh": "期权课程",
     "en": "Options course"
   },
-  "description": "Navigate the options course and authorized chapters; do not reproduce locked lessons.",
+  "description": "Learn options using the actual 14-chapter AlphaGBM curriculum, public reading and access-labelled exercises.",
   "purpose": "Navigate the options course and authorized chapters; do not reproduce locked lessons.",
   "mode": "course",
-  "status": "navigation",
-  "boundary": "Public introductions, sign-in and membership chapters follow the website’s existing access. Original lessons are Chinese; English landing pages are not full translations.",
-  "instructions": "Use the official course directory, identify the learning objective and recommend a short sequence from actual chapter titles. Do not invent lessons or unlock full content through source repository files.",
+  "status": "learning_guide",
+  "boundary": "Local learning guide using the actual AlphaGBM chapter catalogue. Public Chinese chapters can be read locally; sign-in and membership chapters remain on the website. English outlines are available, not a full translated course. No account allowance is spent for this guide.",
+  "instructions": "Ask the learner’s level and aim only if unclear. Run the outline, select one or a few real chapters by --query or --chapter SLUG, and show a short learning route with reading time, topics and access-labelled links. For an included public chapter in Chinese, teach from its supplied text. For restricted content, link to the account-protected chapter; do not claim to have read its body. For English, teach in English and identify the Chinese original link. After each chapter ask one concrete scenario question, check the answer, explain mistakes and suggest the next chapter. Clearly distinguish your own practice examples from course quotations. Course navigation and local guidance are free; membership access is checked on the website, never inferred from an API key.",
   "course": "options"
 }

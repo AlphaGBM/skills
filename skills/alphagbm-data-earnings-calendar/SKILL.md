@@ -1,14 +1,14 @@
 ---
 name: alphagbm-data-earnings-calendar
-description: "Availability guide (external service not released): Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar."
+description: "Retrieve provider-reported US earnings dates within a bounded date window."
 ---
 
 # US earnings calendar / 美股财报日历
 
-Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.
+Retrieve provider-reported US earnings dates within a bounded date window.
 
 ## Availability
-The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.
+One US ticker and a window of at most 31 days. Dates are provider-reported, not issuer-confirmed; missing time/session remains unknown. Source subscription availability is enforced server-side.
 
 ## Deliver a useful result
 Open each user-invoked task with one short AlphaGBM introduction in the user's language, then a compact contents line for THIS task. Nested tool calls do not repeat the opening. Chinese: “AlphaGBM，把数据、基本面与市场情绪连接到你的研究。” English: “AlphaGBM connects data, fundamentals and market sentiment to your research.”
@@ -19,12 +19,12 @@ Default to concise HTML: conclusion or data overview, key metrics, a supported c
 Resolve <skill-dir> to this complete installed directory. Read references/capability.json for exact scope.
 
 ```bash
-python3 "<skill-dir>/scripts/run.py" run alphagbm-data-earnings-calendar --lang en
+python3 "<skill-dir>/scripts/run.py" run alphagbm-data-earnings-calendar --ticker AAPL --from-date YYYY-MM-DD --to-date YYYY-MM-DD --lang en
 ```
 
-Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis and account datasets, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
+Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For account analysis, option combinations and account datasets, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
 
-
+Use --ticker and --from-date/--to-date. Distinguish upcoming calendar entries from historical earnings results; never infer confirmed status or session. Use a stable --request-id and --confirm-usage after approval; retries of the same request reuse the receipt.
 
 ## Purchase and account access
-Use `python3 "<skill-dir>/scripts/run.py" access --lang en` (or zh) for official account links. Prices, remaining allowance and discounts are not inferred. The pricing page is navigation, not a checkout session or proof of payment. Unreleased capabilities must not be sold as available. Existing authorized access should be reused. Do not request browser cookies, another user’s key or internal endpoints.
+Use `python3 "<skill-dir>/scripts/run.py" access alphagbm-data-earnings-calendar --lang en` (or zh) for official account links. Prices, remaining allowance and discounts are not inferred. The pricing page is navigation, not a checkout session or proof of payment. Unreleased capabilities must not be sold as available. Existing authorized access should be reused. Do not request browser cookies, another user’s key or internal endpoints.

@@ -1,0 +1,553 @@
+{
+  "sourceCommit": "310516493461dec93ca86cb8f3d7b9b1e7d9cc1f",
+  "source": "AlphaGBM public course curriculum",
+  "courses": [
+    {
+      "slug": "stocks",
+      "titleZh": "股票分析课程",
+      "titleEn": "Stock Analysis Course",
+      "chapters": [
+        {
+          "slug": "buffett-coca-cola",
+          "titleZh": "1.1 前言：巴菲特买可口可乐的故事",
+          "titleEn": "1.1 Why Learn Stock Analysis",
+          "accessLevel": "guest",
+          "readTimeMin": 3,
+          "updatedAt": "2026-04-09",
+          "sections": [],
+          "publicChineseText": "## 1988年，巴菲特做了一个\"显而易见\"的决定\n\n1988年秋天，沃伦·巴菲特开始大量买入可口可乐的股票。到1989年底，他总共投入了约10.2亿美元，成为可口可乐最大的股东之一。\n\n这笔投资后来的回报有多好？截至今天，仅每年的股息收入就已经超过了他当初的本金好几倍。但真正值得我们关注的，不是结果，而是**他做决定的过程**。\n\n### 巴菲特看到了什么？\n\n当时的可口可乐并不是什么\"新发现\"。它已经是全球最知名的品牌之一，股价也谈不上便宜——很多分析师觉得它被\"充分定价\"了。\n\n但巴菲特看到了几件事：\n\n- **品牌护城河极深**：全世界每天消费超过10亿份可口可乐产品，这种消费习惯几乎不可能被颠覆\n- **自由现金流强劲**：可口可乐不需要大量资本支出，卖糖水的生意本质上是一台印钞机\n- **管理层正在做对的事**：新任CEO郭思达（Roberto Goizueta）正在砍掉非核心业务，把资源集中在饮料主业上\n- **估值并没有那么贵**：虽然市盈率看起来不低，但考虑到未来可预见的增长，实际上是合理的\n\n这不是一个\"灵感闪现\"的故事。这是一个**系统分析**的故事。\n\n### \"会分析\"比\"会选股\"重要一万倍\n\n很多人问：\"能不能直接告诉我买什么？\"\n\n说实话，就算有人告诉你1988年应该买可口可乐，你大概率也拿不住。因为买入之后的几年里，可口可乐的股价并不是一路飙升的，中间有过不少回调。如果你不理解**为什么**买它，你就没有信心在下跌时继续持有。\n\n巴菲特能拿住，不是因为他胆子大，而是因为他**真的算过账**。他知道这家公司值多少钱，所以市场的短期波动对他来说只是噪音。\n\n> 这就是分析能力的价值：它不是帮你找到下一只牛股，而是帮你在持有的过程中**不犯错**。\n\n### 投资是概率游戏，不是赌博\n\n赌博是什么？是你把钱推到桌上，然后祈祷好运。\n\n投资是什么？是你花时间研究，找到**赔率对你有利**的机会，然后下注。\n\n两者最大的区别在于：赌博的期望值是负的（赌场永远赢），而好的投资的期望值是正的。但前提是——你得会算这个\"期望值\"。\n\n这就是为什么我们要学股票分析。不是为了变成华尔街的量化交易员，而是为了让自己在每一次投资决策中，都能多一分理性、少一分冲动。\n\n### 这门课会教你什么？\n\n接下来的内容，我们会从最基础的概念开始，一步步带你建立起一套**实用的分析框架**：\n\n- 先破除一些常见的投资迷思\n- 然后学会看懂关键财务指标\n- 接着掌握估值的基本方法\n- 最后形成你自己的分析清单\n\n不需要金融背景，不需要数学天赋。你只需要一点好奇心，和愿意花时间思考的耐心。\n\n就像巴菲特说的：**\"投资很简单，但并不容易。\"** 简单是因为道理不复杂，不容易是因为你需要纪律去执行。\n\n准备好了吗？我们从打破几个\"常识\"开始。\n"
+        },
+        {
+          "slug": "three-myths",
+          "titleZh": "1.2 破除三大迷思：散户真的打不过机构吗？",
+          "titleEn": "1.2 Breaking Three Myths",
+          "accessLevel": "guest",
+          "readTimeMin": 5,
+          "updatedAt": "2026-04-09",
+          "sections": [],
+          "publicChineseText": "## 迷思一：散户没有信息优势\n\n这大概是最常听到的说法了：\"机构有研究团队、有Bloomberg终端、有内部渠道，散户凭什么跟他们比？\"\n\n听起来很有道理，但这里面有一个关键的逻辑漏洞。\n\n### 机构的\"优势\"也是它的\"诅咒\"\n\n大型基金经理管理着几十亿甚至上百亿的资金。这意味着：\n\n- **他们必须买大盘股**：一只日成交额只有几百万的小公司，基金根本买不了多少就把价格推上去了\n- **他们必须频繁交易**：每个季度要向投资者汇报业绩，短期表现压力巨大\n- **他们必须跟基准比**：跑输指数超过两个季度，资金就开始流出\n\n而你呢？你有一个机构没有的超级武器：**时间**。\n\n你可以买一只股票然后持有三年、五年甚至十年，不用向任何人交代。你不需要每个季度都跑赢沪深300或者标普500。你可以在市场恐慌的时候慢慢买入，因为没有人会因为你\"短期亏损\"而撤资。\n\n彼得·林奇曾经说过一句很精辟的话：\n\n> \"业余投资者有很多天然优势，只要他们不试图模仿专业人士。\"\n\n你的优势不在于信息，而在于**你可以等**。机构在信息上领先你24小时，但你可以比他们多持有24个月。在投资这个游戏里，后者远比前者重要。\n\n### 那散户的真正劣势是什么？\n\n不是信息，而是**纪律和情绪**。\n\n散户最常犯的错误不是\"买错了\"，而是\"拿不住\"。一只好股票跌了20%就恐慌卖出，涨了30%就贪婪加仓。这种追涨杀跌的行为，才是散户亏钱的真正原因。\n\n好消息是，这个劣势是**可以克服的**。我们后面会专门讲认知偏差和情绪管理。\n\n---\n\n## 迷思二：技术分析能预测未来\n\n先说清楚：技术分析不是骗术。它有它的价值。但很多人对它的期望是错的。\n\n### \"金叉买入，死叉卖出\"——真有这么简单？\n\n如果均线金叉就能稳定赚钱，那写一个程序自动交易就好了，为什么市场上还有那么多亏钱的人？\n\n事实是，所有技术指标都是**滞后的**。它们是对过去价格走势的数学描述，不是对未来的预言。MACD告诉你的是\"最近的趋势是什么方向\"，而不是\"接下来会往哪走\"。\n\n### 技术分析真正有用的地方\n\n技术分析的价值在于**概率描述**和**风险管理**：\n\n- **支撑位和阻力位**帮你判断在哪里买入风险较小\n- **成交量变化**帮你判断一个趋势是否有真实资金支撑\n- **波动率指标**帮你决定仓位大小\n\n换句话说，技术分析是一个**辅助工具**，不是一个决策系统。它回答的不是\"该不该买\"，而是\"如果要买，什么时候买比较好\"。\n\n> 把技术分析当成GPS导航：它能告诉你当前的路况，但目的地得你自己定。如果你的目的地选错了（基本面有问题的公司），再好的导航也救不了你。\n\n---\n\n## 迷思三：好公司就是好投资\n\n这个迷思可能是三个里面最危险的，因为它听起来**特别合理**。\n\n### 一个残酷的例子\n\n2021年初，某知名消费品龙头公司（你大概能猜到是哪家）被市场追捧到了超过70倍的市盈率。这是一家好公司吗？毫无疑问，品牌强、利润高、护城河深。\n\n但如果你在70倍PE的时候买入，到2022年底你会亏损超过30%。而同期，如果你在2018年它只有20多倍PE的时候买入，到2021年初你已经翻了好几倍。\n\n**同一家公司，不同的价格，完全不同的结果。**\n\n### 投资的本质是\"用合理的价格买好东西\"\n\n这跟你买任何东西的逻辑其实是一样的。一件质量很好的羽绒服，正价2000你可能觉得贵，打折到1200你觉得值，但如果有人标价5000，你肯定不会买——哪怕它质量确实好。\n\n股票也是一样。好公司+好价格=好投资。好公司+贵价格=平庸甚至亏损的投资。\n\n### 怎么判断\"贵不贵\"？\n\n这就涉及到**估值**的概念了。我们后面会详细讲，但先记住一个最简单的框架：\n\n- **看PE的历史分位**：这家公司目前的市盈率，在过去5年里处于什么位置？如果在80%分位以上，说明现在的价格比历史上大部分时间都贵\n- **跟同行比**：同一个行业里，类似规模和增速的公司，PE大概在什么范围？明显高出一截的就要谨慎\n- **算一笔账**：如果你今天以这个价格买入，假设公司未来5年利润每年增长15%，那5年后你的年化回报是多少？能不能跑赢指数基金？\n\n> 记住这句话：**买什么决定了你的上限，买多贵决定了你的下限。** 分析能力帮你提高上限，估值能力帮你守住下限。\n\n---\n\n## 小结：重新定义你的投资观\n\n打破这三个迷思之后，我们可以重新建立一些更靠谱的认知：\n\n1. **散户不需要比机构更聪明，只需要比机构更有耐心**\n2. **技术分析是辅助工具，不是水晶球**\n3. **好投资=好公司+合理价格，缺一不可**\n\n这三条看似简单，但如果你真的能在每次投资决策中贯彻它们，你已经比80%的散户做得更好了。\n\n下一篇，我们来学习那些\"行家一张口\"就会用到的20个关键词。别担心，不会很枯燥——每个词我们只用一句话定义，再配一个你能秒懂的例子。\n"
+        },
+        {
+          "slug": "twenty-key-terms",
+          "titleZh": "1.3 20个必会关键词：从PE到ROIC一次讲透",
+          "titleEn": "1.3 20 Must-Know Terms",
+          "accessLevel": "free",
+          "readTimeMin": 8,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "first-checklist",
+          "titleZh": "1.4 你的第一张分析清单：30分钟看懂一家公司",
+          "titleEn": "1.4 Your First Analysis Checklist",
+          "accessLevel": "free",
+          "readTimeMin": 6,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "financial-statements",
+          "titleZh": "2.1 读懂财报三表：资产负债表、利润表、现金流量表",
+          "titleEn": "2.1 Reading Financial Statements",
+          "accessLevel": "free",
+          "readTimeMin": 12,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "five-indicators",
+          "titleZh": "2.2 五大财务指标实战：ROE、FCF、毛利率、负债率、营收增速",
+          "titleEn": "2.2 Five Key Financial Indicators",
+          "accessLevel": "free",
+          "readTimeMin": 10,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "valuation-methods",
+          "titleZh": "2.3 给公司估值的三种方法：PE分位、DCF、EV/EBITDA",
+          "titleEn": "2.3 Three Valuation Methods",
+          "accessLevel": "free",
+          "readTimeMin": 10,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "industry-analysis",
+          "titleZh": "2.4 行业分析框架：从宏观到公司的四层漏斗",
+          "titleEn": "2.4 Industry Analysis Framework",
+          "accessLevel": "free",
+          "readTimeMin": 8,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "technical-signals",
+          "titleZh": "2.5 技术面不是玄学：三个真正有用的信号",
+          "titleEn": "2.5 Three Useful Technical Signals",
+          "accessLevel": "free",
+          "readTimeMin": 8,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "quant-intro",
+          "titleZh": "2.6 量化信号入门：用数据替代直觉",
+          "titleEn": "2.6 Intro to Quant Signals",
+          "accessLevel": "free",
+          "readTimeMin": 8,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "asset-allocation",
+          "titleZh": "3.1 资产配置：比选股更重要的事",
+          "titleEn": "3.1 Asset Allocation",
+          "accessLevel": "plus",
+          "readTimeMin": 10,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "risk-management",
+          "titleZh": "3.2 风控不是事后补救：仓位管理与止损体系",
+          "titleEn": "3.2 Risk Management & Stop-Loss",
+          "accessLevel": "plus",
+          "readTimeMin": 8,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "cognitive-biases",
+          "titleZh": "3.3 五个让你亏大钱的认知偏差",
+          "titleEn": "3.3 Five Costly Cognitive Biases",
+          "accessLevel": "plus",
+          "readTimeMin": 6,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "cross-market",
+          "titleZh": "3.4 跨市场投资：A股、港股、美股的异同",
+          "titleEn": "3.4 Cross-Market Investing",
+          "accessLevel": "plus",
+          "readTimeMin": 8,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "analysis-to-trade",
+          "titleZh": "3.5 从分析到交易：把结论变成可执行的计划",
+          "titleEn": "3.5 From Analysis to Execution",
+          "accessLevel": "plus",
+          "readTimeMin": 6,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "first-analysis",
+          "titleZh": "4.1 用AlphaGBM完成第一次股票分析",
+          "titleEn": "4.1 First Analysis with AlphaGBM",
+          "accessLevel": "free",
+          "readTimeMin": 6,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "first-portfolio",
+          "titleZh": "4.2 构建你的第一个投资组合：从5只股票开始",
+          "titleEn": "4.2 Build Your First Portfolio",
+          "accessLevel": "free",
+          "readTimeMin": 8,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "weekly-routine",
+          "titleZh": "4.3 每周30分钟的投资管理routine",
+          "titleEn": "4.3 Weekly 30-Min Routine",
+          "accessLevel": "free",
+          "readTimeMin": 5,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "ai-for-stocks",
+          "titleZh": "4.4 AI助手怎么用：让AlphaGBM帮你省80%的分析时间",
+          "titleEn": "4.4 AI-Powered Stock Analysis",
+          "accessLevel": "free",
+          "readTimeMin": 5,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "fourteen-day-plan",
+          "titleZh": "4.5 零基础14天实操路径",
+          "titleEn": "4.5 14-Day Beginner Path",
+          "accessLevel": "free",
+          "readTimeMin": 4,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        },
+        {
+          "slug": "infinite-game",
+          "titleZh": "5.1 投资是一场无限游戏：耐心比聪明更重要",
+          "titleEn": "5.1 Investing Is an Infinite Game",
+          "accessLevel": "free",
+          "readTimeMin": 3,
+          "updatedAt": "2026-04-09",
+          "sections": []
+        }
+      ]
+    },
+    {
+      "slug": "options",
+      "titleZh": "期权交易课程",
+      "titleEn": "Options Trading Course",
+      "chapters": [
+        {
+          "slug": "preface",
+          "titleZh": "前言：巴菲特的期权智慧与投资哲学",
+          "titleEn": "Preface: Buffett's Options Wisdom",
+          "accessLevel": "guest",
+          "readTimeMin": 3,
+          "updatedAt": "2026-02-26",
+          "sections": [
+            {
+              "id": "scenario-a",
+              "titleZh": "情景A与情景B",
+              "titleEn": "Scenario A & B"
+            },
+            {
+              "id": "options-charm",
+              "titleZh": "期权交易的独特魅力",
+              "titleEn": "The Charm of Options"
+            }
+          ],
+          "publicChineseText": "1993年，股神巴菲特面对一个经典的投资难题：他十分看好可口可乐的长期发展前景，并希望大幅增持股份。然而，当时可口可乐的股价维持在每股40美元左右，略高于他心目中的理想购入价位。\n\n他并未急于追高买入，而是采取了一种更为聪明的策略——卖出5万张（相当于500万股）行权价为35美元、同年12月到期的看跌期权（Sell Put），每股收取1.5美元的期权金。换言之，他向市场设定了一个极具优势的交易条件：\n\n- **情景A（股价跌至35美元以下）**：他将履行义务，以每股35美元的价格买入500万股。但因为提前收取了1.5美元的期权金，他的实际建仓成本被大幅降低至**33.5美元**（远低于当时的40美元市价）。\n- **情景B（到期未被行权）**：保留收取的权利金。按上述数值计算，毛权利金为**750万美元**，尚未扣除交易费用和资金机会成本，并不代表无风险利润。\n\n该案例用于解释策略机制，不代表未来结果。卖出Put需要预留接股现金；股价大跌时仍可能承担显著损失，权利金仅能部分抵消损失，也可能提前被行权。\n\n这正体现了期权交易的独特魅力：它并非单纯博弈方向、追求利润最大化，而是透过设定交易规则，在可控风险范围内，掌握投资的主动权。\n\n**AlphaGBM** 汇集了大量资深交易员与初学者的实战经验，旨在帮助你从零构建期权交易体系，将期权变为你投资组合中的\"瑞士军刀\"。\n"
+        },
+        {
+          "slug": "risk-myths",
+          "titleZh": "第一章 破除高风险迷思：认识期权的真正价值",
+          "titleEn": "Ch1: Breaking Risk Myths",
+          "accessLevel": "free",
+          "readTimeMin": 4,
+          "updatedAt": "2026-02-26",
+          "sections": [
+            {
+              "id": "house-deposit",
+              "titleZh": "房子\"定金\"就是期权金",
+              "titleEn": "House Deposit as Premium"
+            },
+            {
+              "id": "three-values",
+              "titleZh": "期权带来的三大核心价值",
+              "titleEn": "Three Core Values"
+            }
+          ]
+        },
+        {
+          "slug": "key-terms",
+          "titleZh": "第二章 22个关键词与定价逻辑完成期权入门",
+          "titleEn": "Ch2: 22 Key Terms & Pricing Logic",
+          "accessLevel": "free",
+          "readTimeMin": 6,
+          "updatedAt": "2026-02-26",
+          "sections": [
+            {
+              "id": "call-put",
+              "titleZh": "核心方向：Call 与 Put",
+              "titleEn": "Call vs Put"
+            },
+            {
+              "id": "pricing",
+              "titleZh": "期权价格的解剖学",
+              "titleEn": "Options Pricing Anatomy"
+            },
+            {
+              "id": "iv",
+              "titleZh": "波动率（IV）",
+              "titleEn": "Implied Volatility"
+            },
+            {
+              "id": "greeks",
+              "titleZh": "希腊字母",
+              "titleEn": "The Greeks"
+            }
+          ]
+        },
+        {
+          "slug": "beginner-strategies",
+          "titleZh": "第三章 五大新手友善策略（逻辑与实战）",
+          "titleEn": "Ch3: 5 Beginner-Friendly Strategies",
+          "accessLevel": "free",
+          "readTimeMin": 8,
+          "updatedAt": "2026-02-26",
+          "sections": [
+            {
+              "id": "buy-call",
+              "titleZh": "单边买入看涨（Buy Call）",
+              "titleEn": "Buy Call"
+            },
+            {
+              "id": "sell-put",
+              "titleZh": "卖出看跌期权（Sell Put）",
+              "titleEn": "Sell Put"
+            },
+            {
+              "id": "covered-call",
+              "titleZh": "卖出备兑看涨（Covered Call）",
+              "titleEn": "Covered Call"
+            },
+            {
+              "id": "protective-put",
+              "titleZh": "保护性看跌（Protective Put）",
+              "titleEn": "Protective Put"
+            },
+            {
+              "id": "short-strangle",
+              "titleZh": "卖空宽跨式（Short Strangle）",
+              "titleEn": "Short Strangle"
+            }
+          ]
+        },
+        {
+          "slug": "advanced-strategies",
+          "titleZh": "第五章 高手的回报率放大器：四大进阶玩法",
+          "titleEn": "Ch5: 4 Advanced Strategies",
+          "accessLevel": "plus",
+          "readTimeMin": 6,
+          "updatedAt": "2026-02-26",
+          "sections": [
+            {
+              "id": "0dte",
+              "titleZh": "末日期权（0DTE）卖方",
+              "titleEn": "0DTE Selling"
+            },
+            {
+              "id": "vertical-spread",
+              "titleZh": "垂直价差（Vertical Spread）",
+              "titleEn": "Vertical Spreads"
+            },
+            {
+              "id": "leaps",
+              "titleZh": "LEAPS Call（长期杠杆替身）",
+              "titleEn": "LEAPS Calls"
+            },
+            {
+              "id": "wheel",
+              "titleZh": "车轮策略（Wheel Strategy）",
+              "titleEn": "Wheel Strategy"
+            }
+          ]
+        },
+        {
+          "slug": "pitfalls",
+          "titleZh": "第八章 五个帮你节省学费的意外踩坑故事",
+          "titleEn": "Ch8: 5 Common Pitfalls",
+          "accessLevel": "plus",
+          "readTimeMin": 3,
+          "updatedAt": "2026-02-26",
+          "sections": [
+            {
+              "id": "trap-1",
+              "titleZh": "合约乘数陷阱",
+              "titleEn": "Contract Multiplier Trap"
+            },
+            {
+              "id": "trap-2",
+              "titleZh": "方向倒错",
+              "titleEn": "Wrong Direction"
+            },
+            {
+              "id": "trap-3",
+              "titleZh": "盘后暗杀",
+              "titleEn": "After-Hours Exercise"
+            },
+            {
+              "id": "trap-4",
+              "titleZh": "单腿被斩",
+              "titleEn": "Partial Assignment"
+            },
+            {
+              "id": "trap-5",
+              "titleZh": "被提前拆腿",
+              "titleEn": "Early Exercise Risk"
+            }
+          ]
+        },
+        {
+          "slug": "advanced-psychology",
+          "titleZh": "第九章 期权进阶高手的盈利策略与心法",
+          "titleEn": "Ch9: Advanced Mindset & Strategies",
+          "accessLevel": "plus",
+          "readTimeMin": 3,
+          "updatedAt": "2026-02-26",
+          "sections": [
+            {
+              "id": "ceo",
+              "titleZh": "平台CEO的坚守",
+              "titleEn": "CEO Conviction"
+            },
+            {
+              "id": "fundamentals",
+              "titleZh": "深耕基本面的定力",
+              "titleEn": "Fundamental Patience"
+            },
+            {
+              "id": "minimal",
+              "titleZh": "极简策略",
+              "titleEn": "Minimal Strategy"
+            },
+            {
+              "id": "hunter",
+              "titleZh": "猎手的耐心",
+              "titleEn": "Hunter Patience"
+            },
+            {
+              "id": "iron-condor",
+              "titleZh": "铁鹰策略的绝对理性",
+              "titleEn": "Iron Condor Rationality"
+            }
+          ]
+        },
+        {
+          "slug": "ev-guide",
+          "titleZh": "第十一章 用 EV（期望值）找到正 EV 期权机会",
+          "titleEn": "Ch11: Finding Positive EV Options",
+          "accessLevel": "free",
+          "readTimeMin": 8,
+          "updatedAt": "2026-04-11",
+          "sections": [
+            {
+              "id": "what-is-ev",
+              "titleZh": "什么是 EV（期望值）",
+              "titleEn": "What is EV"
+            },
+            {
+              "id": "how-ev-calculated",
+              "titleZh": "AlphaGBM 如何计算 EV",
+              "titleEn": "How EV is Calculated"
+            },
+            {
+              "id": "key-metrics",
+              "titleZh": "关键指标详解",
+              "titleEn": "Key Metrics Explained"
+            },
+            {
+              "id": "how-to-use",
+              "titleZh": "如何用 EV 选期权",
+              "titleEn": "How to Use EV"
+            },
+            {
+              "id": "limitations",
+              "titleZh": "EV 的局限性",
+              "titleEn": "EV Limitations"
+            },
+            {
+              "id": "ui-guide",
+              "titleZh": "AlphaGBM 界面指南",
+              "titleEn": "UI Guide"
+            },
+            {
+              "id": "glossary",
+              "titleZh": "核心术语速查表",
+              "titleEn": "Glossary"
+            }
+          ]
+        },
+        {
+          "slug": "simulation-trade",
+          "titleZh": "第四章 30分钟完成第一笔期权模拟全流程",
+          "titleEn": "Ch4: First Simulation Trade",
+          "accessLevel": "free",
+          "readTimeMin": 4,
+          "updatedAt": "2026-02-26",
+          "sections": [
+            {
+              "id": "liquidity",
+              "titleZh": "被忽视的隐形杀手：流动性",
+              "titleEn": "Liquidity"
+            },
+            {
+              "id": "three-outcomes",
+              "titleZh": "建仓后的三种命运结局",
+              "titleEn": "Three Outcomes"
+            }
+          ]
+        },
+        {
+          "slug": "pain-points",
+          "titleZh": "第六章 期权交易五大痛点及 AlphaGBM 智能解决方案",
+          "titleEn": "Ch6: 5 Pain Points & AlphaGBM Solutions",
+          "accessLevel": "free",
+          "readTimeMin": 7,
+          "updatedAt": "2026-02-26",
+          "sections": [
+            {
+              "id": "pain-1",
+              "titleZh": "Sell Put 行权价定在哪里",
+              "titleEn": "Strike Price Selection"
+            },
+            {
+              "id": "pain-2",
+              "titleZh": "期权贵还是便宜",
+              "titleEn": "IV Assessment"
+            },
+            {
+              "id": "pain-3",
+              "titleZh": "大盘见底了吗",
+              "titleEn": "Market Bottom"
+            },
+            {
+              "id": "pain-4",
+              "titleZh": "期权值多少钱",
+              "titleEn": "Option Calculator"
+            },
+            {
+              "id": "pain-5",
+              "titleZh": "寻找最高年化Sell Put",
+              "titleEn": "Best Sell Put"
+            }
+          ]
+        },
+        {
+          "slug": "ai-assistant",
+          "titleZh": "第七章 让投资事半功倍——AI智能助手的五大经典用法",
+          "titleEn": "Ch7: 5 AI Assistant Use Cases",
+          "accessLevel": "free",
+          "readTimeMin": 3,
+          "updatedAt": "2026-02-26",
+          "sections": []
+        },
+        {
+          "slug": "seven-day-plan",
+          "titleZh": "第十章 零基础学7天可以达到什么程度？",
+          "titleEn": "Ch10: 7-Day Learning Outcome",
+          "accessLevel": "free",
+          "readTimeMin": 3,
+          "updatedAt": "2026-02-26",
+          "sections": []
+        },
+        {
+          "slug": "appendix",
+          "titleZh": "附：新手7天破局实操路径指南",
+          "titleEn": "Appendix: 7-Day Action Plan",
+          "accessLevel": "free",
+          "readTimeMin": 3,
+          "updatedAt": "2026-02-26",
+          "sections": []
+        },
+        {
+          "slug": "conclusion",
+          "titleZh": "写于最后：实践出真知，财富始于行动",
+          "titleEn": "Practice Makes Perfect",
+          "accessLevel": "free",
+          "readTimeMin": 1,
+          "updatedAt": "2026-02-26",
+          "sections": []
+        }
+      ]
+    }
+  ]
+}

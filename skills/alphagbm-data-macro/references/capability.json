@@ -9,6 +9,6 @@
   "mode": "macro",
   "status": "public_read",
   "boundary": "Preserve event time, publication time, data period, demo flags and original sources.",
-  "instructions": "",
+  "instructions": "Use --query for the requested macro/policy theme and --limit for a bounded page. Separate the date the record was published from the event or data-release time. Show affected markets and sources only where present. This feed is event records, not an economic time-series terminal; do not invent consensus, actual-versus-estimate surprises or historical series.",
   "endpoint": "/api/macro-news"
 }

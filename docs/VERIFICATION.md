@@ -1,3 +1,16 @@
+# Completion candidate — 2026-12-19
+
+- 25 product packages: 23 implemented candidate tasks, two blocked datasets (customer-facing Nasdaq history and social discussion). This is not 25 live APIs.
+- 109 local client tests pass, including exact-option identity, one-query combination payoff and preserved partial receipts, holdings/cash checks, actual course access, bilingual HTML, installation and existing transport tests.
+- Matching backend candidate: 130 focused tests pass. Four additional source adapters cover A-share filings, HKEX filings, US earnings calendar and published supply-chain customer snapshots. PostgreSQL concurrency/session-isolation, dependency audit, security scan and the complete unit/integration suite passed in backend CI at0662397; image checks and the final revision are tracked on PR582. Local HTTP smoke verified catalogue, option/stock capability discovery and unauthenticated401 without provider calls.
+- Anonymous real-source reads confirmed CNINFO announcement metadata, HKEX issuer/date/document search, Gamma market fields and nine dated homepage option candidates. These reads did not charge an account.
+- Course guide packages the actual 21 stock and 14 option chapter outlines from the published website, plus only the three public Chinese chapters. Protected bodies are excluded. No full English translation is claimed.
+- Website candidate:1659 tests and full TypeScript/Vite/SSR/prerender/CSP build passed with non-secret test configuration. Chrome checked Chinese/English desktop/mobile without overflow or page errors. These are local UI checks, not deployed data acceptance.
+- Existing Trading repository:22 local tests pass; Masters:3 pass. Those method packages retain free public/user-provided data only, local HTML, source attribution and a short AlphaGBM introduction.
+- Not yet accepted: new authenticated datasets/option analysis against deployed backend, FMP calendar provider entitlement, supply-chain account configuration, native AI-host end-to-end execution, and production deployment. Do not merge the catalogue before the matching backend is verified.
+
+## Earlier verification (historical)
+
 # v4 reconstruction verification — 2026-12-18
 
 ## Verified

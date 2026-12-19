@@ -13,7 +13,7 @@
       "mode": "editorial",
       "status": "public_preview",
       "boundary": "Published editorial news only, not the entire upstream news feed or licensed full-text archive.",
-      "instructions": "",
+      "instructions": "Ask for a company or topic if absent. Search with --query and a small --limit; show headline, publication date, concise summary and original sources. Identify this as published AlphaGBM news coverage, not a complete real-time wire. Separate reported facts from your impact interpretation. Pagination and opening an article are explicit follow-up tasks; never assume news proves a price move.",
       "collection": "news",
       "view": "news"
     },
@@ -39,12 +39,14 @@
         "zh": "全球供应链关系",
         "en": "Supply chain relationships"
       },
-      "description": "Availability guide (external service not released): Query customer and supplier relationships when a licensed external dataset is available.",
-      "purpose": "Query customer and supplier relationships when a licensed external dataset is available.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Query company relationships from the published customer supply-chain snapshot.",
+      "purpose": "Query company relationships from the published customer supply-chain snapshot.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "Existing account audience permissions are required in addition to allowance. A subscription or installation does not grant unpublished dataset access. One bounded page per approved query.",
+      "instructions": "First search with --query; then use the returned company ID and snapshotVersion with --company-id/--snapshot. Preserve snapshot date, relationship direction and source caveats. Each successful search/page uses one shared unit; do not automatically fetch all pages or request internal reader keys. Use a stable --request-id and --confirm-usage after approval; retries of the same request reuse the receipt.",
+      "dataset": "supply-chain",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-ndx-history",
@@ -78,12 +80,14 @@
         "zh": "美股期权成交与持仓",
         "en": "Options activity"
       },
-      "description": "Availability guide (external service not released): Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
-      "purpose": "Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve volume and open interest for one underlying and expiry.",
+      "purpose": "Retrieve volume and open interest for one underlying and expiry.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "Requires explicit account allowance approval. One successful bounded query costs one shared unit; empty results cost zero. Current provider fields only, not a historical database. Preserve source timestamps and missing fields. Options are limited per side and report truncation.",
+      "instructions": "Confirm ticker and option expiry where applicable. Use a stable --request-id and --confirm-usage after approval. Retry only the identical request ID. Options-chain already includes volume and open interest: do not also charge for activity unless the user requests a separate query. A retrieval timestamp is not a quote observation time.",
+      "dataset": "options-activity",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-ashare-filings",
@@ -91,12 +95,14 @@
         "zh": "A股公告与财报",
         "en": "A-share filings"
       },
-      "description": "Availability guide (external service not released): Retrieve issuer filings and financial-report references within source-approved access.",
-      "purpose": "Retrieve issuer filings and financial-report references within source-approved access.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve A-share announcement metadata and original document links by company.",
+      "purpose": "Retrieve A-share announcement metadata and original document links by company.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "Six-digit code, optional category and page; at most 12 records per query within the past 364 days. Original document links, not a full financial statement extraction service.",
+      "instructions": "Use --ticker 600519, --category all/reports/guidance and --page. Each nonempty approved page is one shared unit; do not auto-page without approval. Use a stable --request-id and --confirm-usage after approval; retries of the same request reuse the receipt.",
+      "dataset": "ashare-filings",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-hk-filings",
@@ -104,12 +110,14 @@
         "zh": "港股公司公告",
         "en": "Hong Kong filings"
       },
-      "description": "Availability guide (external service not released): Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
-      "purpose": "Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve Hong Kong issuer announcement metadata and original links from official HKEX search.",
+      "purpose": "Retrieve Hong Kong issuer announcement metadata and original links from official HKEX search.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "Account allowance query. Official HKEX announcement metadata and source links for one issuer, up to 31 days and 100 records. No PDF extraction or automatic bulk download.",
+      "instructions": "Ask for the Hong Kong ticker and date window. Use --ticker 0700.HK --from-date YYYY-MM-DD --to-date YYYY-MM-DD --request-id UNIQUE-ID --confirm-usage. Keep publication timestamps and original document links. If truncated, narrow the window only after agreeing another query. A date/issuer query is not a full-history claim.",
+      "dataset": "hk-filings",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-earnings-calendar",
@@ -117,12 +125,14 @@
         "zh": "美股财报日历",
         "en": "US earnings calendar"
       },
-      "description": "Availability guide (external service not released): Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
-      "purpose": "Find earnings dates with estimated/confirmed status; supplier documentation alone is not a connected calendar.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve provider-reported US earnings dates within a bounded date window.",
+      "purpose": "Retrieve provider-reported US earnings dates within a bounded date window.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "One US ticker and a window of at most 31 days. Dates are provider-reported, not issuer-confirmed; missing time/session remains unknown. Source subscription availability is enforced server-side.",
+      "instructions": "Use --ticker and --from-date/--to-date. Distinguish upcoming calendar entries from historical earnings results; never infer confirmed status or session. Use a stable --request-id and --confirm-usage after approval; retries of the same request reuse the receipt.",
+      "dataset": "earnings-calendar",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-macro",
@@ -135,7 +145,7 @@
       "mode": "macro",
       "status": "public_read",
       "boundary": "Preserve event time, publication time, data period, demo flags and original sources.",
-      "instructions": "",
+      "instructions": "Use --query for the requested macro/policy theme and --limit for a bounded page. Separate the date the record was published from the event or data-release time. Show affected markets and sources only where present. This feed is event records, not an economic time-series terminal; do not invent consensus, actual-versus-estimate surprises or historical series.",
       "endpoint": "/api/macro-news"
     },
     {
@@ -144,12 +154,14 @@
         "zh": "预测市场数据",
         "en": "Prediction market data"
       },
-      "description": "Availability guide (external service not released): Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
-      "purpose": "Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve one prediction contract, its outcome prices and settlement rules.",
+      "purpose": "Retrieve one prediction contract, its outcome prices and settlement rules.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "One exact Polymarket market slug per approved account query. Preserves active/closed status, settlement rules, missing quote time and source metadata. Current outcome prices only; no price history or order execution. One successful query uses one shared unit; duplicate request IDs do not spend again.",
+      "instructions": "Confirm the exact market slug and use --slug plus a stable --request-id. Explain price versus objective probability, settlement conditions, deadlines, liquidity and evidence that could change the view. Do not infer the quote timestamp from updatedAt or retrievedAt. Reuse an already retrieved result when analyzing it; do not charge twice for the data and its explanation. Keep original settlement rules and cite the returned source.",
+      "dataset": "prediction-market",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-compute",
@@ -162,7 +174,7 @@
       "mode": "public",
       "status": "public_read",
       "boundary": "Preserve contract currency, quote time and history completeness; this is not a rental-price index.",
-      "instructions": "",
+      "instructions": "Present H100/B200 perpetual-contract prices with their actual observation times, venues and units. Distinguish perpetual contract marks from physical GPU rental costs and spot hardware prices. Chart only the history actually returned, preserving gaps; explain funding or settlement definitions only where supplied. No order placement, wallet access or inferred execution price.",
       "endpoint": "/api/homepage/compute-market"
     },
     {
@@ -191,7 +203,7 @@
       "mode": "public",
       "status": "public_read",
       "boundary": "Publication readiness does not guarantee every source is fresh; preserve buyback/source warnings and dates.",
-      "instructions": "",
+      "instructions": "Separate the cross-listing price comparison, FX/conversion assumptions and buyback observations. Preserve each source date and missing rate; never mix dates into an apparent executable premium. Distinguish announced repurchases from executed repurchases. Summarize the cross-market relationship and the main unverified assumption without issuing a trading instruction.",
       "endpoint": "/api/public/market-pulse/sk-hynix"
     },
     {
@@ -200,12 +212,14 @@
         "zh": "股票行情与基本面",
         "en": "Stock market data"
       },
-      "description": "Availability guide (external service not released): Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
-      "purpose": "Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve current provider stock quotes and fundamentals without generating analysis.",
+      "purpose": "Retrieve current provider stock quotes and fundamentals without generating analysis.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "Requires explicit account allowance approval. One successful bounded query costs one shared unit; empty results cost zero. Current provider fields only, not a historical database. Preserve source timestamps and missing fields. Options are limited per side and report truncation.",
+      "instructions": "Confirm ticker and option expiry where applicable. Use a stable --request-id and --confirm-usage after approval. Retry only the identical request ID. Options-chain already includes volume and open interest: do not also charge for activity unless the user requests a separate query. A retrieval timestamp is not a quote observation time.",
+      "dataset": "stock-market-data",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-options-chain",
@@ -213,12 +227,14 @@
         "zh": "期权链与波动率",
         "en": "Options chain data"
       },
-      "description": "Availability guide (external service not released): Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
-      "purpose": "Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve a single expiry option chain with available quotes, IV and Greeks.",
+      "purpose": "Retrieve a single expiry option chain with available quotes, IV and Greeks.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "Requires explicit account allowance approval. One successful bounded query costs one shared unit; empty results cost zero. Current provider fields only, not a historical database. Preserve source timestamps and missing fields. Options are limited per side and report truncation.",
+      "instructions": "Confirm ticker and option expiry where applicable. Use a stable --request-id and --confirm-usage after approval. Retry only the identical request ID. Options-chain already includes volume and open interest: do not also charge for activity unless the user requests a separate query. A retrieval timestamp is not a quote observation time.",
+      "dataset": "options-chain",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-commodities",
@@ -226,12 +242,14 @@
         "zh": "商品行情",
         "en": "Commodity market data"
       },
-      "description": "Availability guide (external service not released): Retrieve supported commodity quotes and historical contract data; external dataset contract pending.",
-      "purpose": "Retrieve supported commodity quotes and historical contract data; external dataset contract pending.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve a supported commodity’s published daily continuous-contract reference.",
+      "purpose": "Retrieve a supported commodity’s published daily continuous-contract reference.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "One approved account query retrieves one commodity from the existing daily snapshot. Preserve date, currency and price unit. This is a continuous-contract daily reference, not a live executable contract or official settlement. Missing or nonready snapshots cost zero.",
+      "instructions": "Use --commodity, a stable --request-id and --confirm-usage after approval. Explain USD versus US cents from priceUnit/currency. Never label a continuous-contract value an official settlement or infer verified causes from the price move.",
+      "dataset": "commodity-quotes",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-guide",
@@ -256,8 +274,8 @@
       "purpose": "Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research.",
       "mode": "stock",
       "status": "account_workflow",
-      "boundary": "Uses the existing account analysis endpoint with an approved allowance. Paid end-to-end host verification is pending. Structured output may lack independent sentiment/homepage-selection fields.",
-      "instructions": "Confirm ticker and market. Show the returned score basis, quote dates, fundamentals and risks. Read the public sentiment dataset only as separate dated context; do not claim it was an input to a cached model report. Never invent a homepage selection snapshot or profit probability."
+      "boundary": "Uses the website stock analysis with approved account allowance. Preserve executionPlan and dated sentimentContext, including saved homepage selection evidence. Older results may omit these fields. Native AI host paid end-to-end verification remains pending.",
+      "instructions": "Confirm ticker and market. Show valuation, risk, executionPlan and the saved sentimentContext together. Preserve missing/stale indicators and the date of saved homepage selection; never claim a cached result uses current sentiment. A separate updated sentiment query requires separate allowance approval. Do not invent missing selection evidence or profit probability."
     },
     {
       "id": "alphagbm-option-analysis",
@@ -265,12 +283,12 @@
         "zh": "单只期权分析",
         "en": "Single option analysis"
       },
-      "description": "Availability guide (external service not released): Analyze an exact option contract, not an entire ticker scan.",
+      "description": "Analyze one exact option contract using AlphaGBM website scores.",
       "purpose": "Analyze an exact option contract, not an entire ticker scan.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "Exact-contract external analysis is not released in this runner. Do not substitute top-ranked ticker candidates for the requested expiry/strike/right.",
-      "instructions": "Collect underlying, expiry, strike, call/put and market; explain the existing website route https://www.alphagbm.com/zh/options (English /en/options). Do not charge or fabricate a contract result."
+      "mode": "exact_option",
+      "status": "account_workflow",
+      "boundary": "Requires an account key, explicit allowance approval and exact expiry/strike/right. Quotes and scores retain missing-data flags. No automatic paid retries. Requires server exactContract capability.",
+      "instructions": "Confirm the underlying, expiry, strike, CALL/PUT and buy/sell direction. Preserve contract identity and quote time. Scores are strategy references, not probabilities. A missing contract must never be replaced with a higher-ranked candidate."
     },
     {
       "id": "alphagbm-opportunities",
@@ -278,12 +296,12 @@
         "zh": "今日机会",
         "en": "Today’s opportunities"
       },
-      "description": "Read dated, eligible stock opportunities from the published opportunity feed.",
-      "purpose": "Read dated, eligible stock opportunities from the published opportunity feed.",
+      "description": "Read dated stock or option opportunities from the same published feeds as the website.",
+      "purpose": "Read dated stock or option opportunities from the same published feeds as the website.",
       "mode": "opportunities",
       "status": "public_read",
-      "boundary": "Currently returns eligible stock candidates only. This is a read, not a new analysis or all-market trade recommendation.",
-      "instructions": "Preserve each score/price date, expiry and market. If no eligible rows exist say so. Do not retimestamp old observations as today. Option opportunities require a separate supported contract."
+      "boundary": "Use --asset stocks or --asset options. This reads existing snapshots without creating or charging a new analysis. Unverified, future-dated or expired option candidates are excluded.",
+      "instructions": "Ask whether the user wants stocks or options. Preserve the original score model, contract identity, source snapshot and quote time. Empty or refresh-required results are not evidence of no opportunities. Scores are not win probabilities."
     },
     {
       "id": "alphagbm-prediction-research",
@@ -291,12 +309,14 @@
         "zh": "预测市场研究",
         "en": "Prediction market research"
       },
-      "description": "Availability guide (external service not released): Interpret a specified prediction event and its settlement rules using verified source data.",
-      "purpose": "Interpret a specified prediction event and its settlement rules using verified source data.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "Structured live probability/history retrieval is not released in this runner. The homepage has real provider embeds, but do not read probabilities from the old market-derived analytics endpoint.",
-      "instructions": "Offer https://www.alphagbm.com for current provider embeds. If the user supplies dated contract evidence, distinguish market-implied prices from objective likelihood and AlphaGBM forecasts. No automatic trade."
+      "description": "Explain one prediction contract using its actual outcome prices and settlement rules.",
+      "purpose": "Explain one prediction contract using its actual outcome prices and settlement rules.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "One exact Polymarket market slug per approved account query. Preserves active/closed status, settlement rules, missing quote time and source metadata. Current outcome prices only; no price history or order execution. One successful query uses one shared unit; duplicate request IDs do not spend again.",
+      "instructions": "Confirm the exact market slug and use --slug plus a stable --request-id. Explain price versus objective probability, settlement conditions, deadlines, liquidity and evidence that could change the view. Do not infer the quote timestamp from updatedAt or retrievedAt. Reuse an already retrieved result when analyzing it; do not charge twice for the data and its explanation. Keep original settlement rules and cite the returned source.",
+      "dataset": "prediction-market",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-option-strategies",
@@ -304,12 +324,13 @@
         "zh": "期权策略推荐",
         "en": "Options strategy comparison"
       },
-      "description": "Availability guide (external service not released): Compare cash-backed, covered and protected option strategies according to holdings and cash.",
+      "description": "Evaluate cash-secured puts, covered calls, put credit spreads and collars with explicit holdings and expiry payoff.",
       "purpose": "Compare cash-backed, covered and protected option strategies according to holdings and cash.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "Full multi-leg external strategy service is not released. Single-leg score lists cannot establish covered positions, executable spreads or guaranteed maximum loss.",
-      "instructions": "Ask for cash, underlying holdings, expiry preferences and protection need. Explain cash-secured put, covered call, put credit spread and collar only when applicable; verify leg ratios, multipliers, expiry, prices and costs before numerical payoff claims. Do not call legacy strategy all and present it as a complete combination."
+      "mode": "portfolio",
+      "status": "account_workflow",
+      "boundary": "Four explicit positions: cash-secured put, covered call, put credit spread and collar. One approved chain query; local expiry payoff calculations. Indicative bid/ask, never an order or guaranteed fill.",
+      "instructions": "Ask which of the four positions the user wants, ticker, expiry, short strike, protective put strike where applicable, contracts, verified contract multiplier, available cash, owned shares and cost basis when covered, and total fees. Do not infer holdings or silently assume a 100-share deliverable. Run with --portfolio-strategy, --contracts, --multiplier, --fees-total, --cash, --shares and --cost-basis as applicable; --protective-strike for spread/collar. One --request-id and --confirm-usage authorize one chain dataset query. Present premium, cash/share coverage, break-even, maximum loss, capped upside and expiry payoff chart. Quote observation time may be unknown; show indicative results, not executable terms. Early assignment/dividends and adjusted deliverables require verification. Preserve a partial result and its receipt when a leg quote is missing; do not automatically spend another unit. Scores from the website are not invented for combinations.",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-stocks-course",
@@ -317,12 +338,12 @@
         "zh": "股票课程",
         "en": "Stock course"
       },
-      "description": "Navigate the stock course and authorized chapters; do not reproduce locked lessons.",
+      "description": "Learn stock research using the actual 21-chapter AlphaGBM curriculum, public reading and access-labelled exercises.",
       "purpose": "Navigate the stock course and authorized chapters; do not reproduce locked lessons.",
       "mode": "course",
-      "status": "navigation",
-      "boundary": "Public introductions, sign-in and membership chapters follow the website’s existing access. Original lessons are Chinese; English landing pages are not full translations.",
-      "instructions": "Use the official course directory, identify the learning objective and recommend a short sequence from actual chapter titles. Do not invent lessons or unlock full content through source repository files.",
+      "status": "learning_guide",
+      "boundary": "Local learning guide using the actual AlphaGBM chapter catalogue. Public Chinese chapters can be read locally; sign-in and membership chapters remain on the website. English outlines are available, not a full translated course. No account allowance is spent for this guide.",
+      "instructions": "Ask the learner’s level and aim only if unclear. Run the outline, select one or a few real chapters by --query or --chapter SLUG, and show a short learning route with reading time, topics and access-labelled links. For an included public chapter in Chinese, teach from its supplied text. For restricted content, link to the account-protected chapter; do not claim to have read its body. For English, teach in English and identify the Chinese original link. After each chapter ask one concrete scenario question, check the answer, explain mistakes and suggest the next chapter. Clearly distinguish your own practice examples from course quotations. Course navigation and local guidance are free; membership access is checked on the website, never inferred from an API key.",
       "course": "stocks"
     },
     {
@@ -331,12 +352,12 @@
         "zh": "期权课程",
         "en": "Options course"
       },
-      "description": "Navigate the options course and authorized chapters; do not reproduce locked lessons.",
+      "description": "Learn options using the actual 14-chapter AlphaGBM curriculum, public reading and access-labelled exercises.",
       "purpose": "Navigate the options course and authorized chapters; do not reproduce locked lessons.",
       "mode": "course",
-      "status": "navigation",
-      "boundary": "Public introductions, sign-in and membership chapters follow the website’s existing access. Original lessons are Chinese; English landing pages are not full translations.",
-      "instructions": "Use the official course directory, identify the learning objective and recommend a short sequence from actual chapter titles. Do not invent lessons or unlock full content through source repository files.",
+      "status": "learning_guide",
+      "boundary": "Local learning guide using the actual AlphaGBM chapter catalogue. Public Chinese chapters can be read locally; sign-in and membership chapters remain on the website. English outlines are available, not a full translated course. No account allowance is spent for this guide.",
+      "instructions": "Ask the learner’s level and aim only if unclear. Run the outline, select one or a few real chapters by --query or --chapter SLUG, and show a short learning route with reading time, topics and access-labelled links. For an included public chapter in Chinese, teach from its supplied text. For restricted content, link to the account-protected chapter; do not claim to have read its body. For English, teach in English and identify the Chinese original link. After each chapter ask one concrete scenario question, check the answer, explain mistakes and suggest the next chapter. Clearly distinguish your own practice examples from course quotations. Course navigation and local guidance are free; membership access is checked on the website, never inferred from an API key.",
       "course": "options"
     }
   ]

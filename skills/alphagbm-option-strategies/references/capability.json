@@ -4,10 +4,11 @@
     "zh": "期权策略推荐",
     "en": "Options strategy comparison"
   },
-  "description": "Availability guide (external service not released): Compare cash-backed, covered and protected option strategies according to holdings and cash.",
+  "description": "Evaluate cash-secured puts, covered calls, put credit spreads and collars with explicit holdings and expiry payoff.",
   "purpose": "Compare cash-backed, covered and protected option strategies according to holdings and cash.",
-  "mode": "blocked",
-  "status": "not_released",
-  "boundary": "Full multi-leg external strategy service is not released. Single-leg score lists cannot establish covered positions, executable spreads or guaranteed maximum loss.",
-  "instructions": "Ask for cash, underlying holdings, expiry preferences and protection need. Explain cash-secured put, covered call, put credit spread and collar only when applicable; verify leg ratios, multipliers, expiry, prices and costs before numerical payoff claims. Do not call legacy strategy all and present it as a complete combination."
+  "mode": "portfolio",
+  "status": "account_workflow",
+  "boundary": "Four explicit positions: cash-secured put, covered call, put credit spread and collar. One approved chain query; local expiry payoff calculations. Indicative bid/ask, never an order or guaranteed fill.",
+  "instructions": "Ask which of the four positions the user wants, ticker, expiry, short strike, protective put strike where applicable, contracts, verified contract multiplier, available cash, owned shares and cost basis when covered, and total fees. Do not infer holdings or silently assume a 100-share deliverable. Run with --portfolio-strategy, --contracts, --multiplier, --fees-total, --cash, --shares and --cost-basis as applicable; --protective-strike for spread/collar. One --request-id and --confirm-usage authorize one chain dataset query. Present premium, cash/share coverage, break-even, maximum loss, capped upside and expiry payoff chart. Quote observation time may be unknown; show indicative results, not executable terms. Early assignment/dividends and adjusted deliverables require verification. Preserve a partial result and its receipt when a leg quote is missing; do not automatically spend another unit. Scores from the website are not invented for combinations.",
+  "endpoint": "/api/v1/datasets/query"
 }

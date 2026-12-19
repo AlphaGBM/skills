@@ -21,6 +21,59 @@ class ProductTests(unittest.TestCase):
         with patch.object(product.workflow,'fetch_json') as fetch:
             with self.assertRaises(product.workflow.WorkflowError) as e:product.run(self.args('run','alphagbm-stock-research','--ticker','NVDA'))
             self.assertEqual(e.exception.code,'CONFIRM_USAGE');fetch.assert_not_called()
+    def option_args(self, *extra):
+        return self.args('run','alphagbm-option-analysis','--ticker','AAPL','--expiry','2027-01-15','--strike','100','--right','PUT','--strategy','sell_put',*extra)
+    def test_exact_option_confirmation_and_preflight_precede_charge(self):
+        with patch.object(product.workflow,'fetch_json') as fetch:
+            with self.assertRaises(product.workflow.WorkflowError) as error: product.run(self.option_args())
+            self.assertEqual(error.exception.code,'CONFIRM_USAGE');fetch.assert_not_called()
+        with patch.object(product.workflow,'fetch_json',return_value={}) as fetch:
+            with self.assertRaises(product.workflow.WorkflowError) as error: product.run(self.option_args('--confirm-usage'))
+            self.assertEqual(error.exception.code,'WORKFLOW_UNAVAILABLE')
+            fetch.assert_called_once();self.assertEqual(fetch.call_args.args[0],'GET')
+    def test_exact_option_response_identity(self):
+        instrument={'symbol':'AAPL','market':'US','currency':'USD'}
+        contract={'contractVersion':'option-strategies.v1','exactContract':True,'instrument':instrument}
+        row={'symbol':'AAPL','expiry':'2027-01-15','strike':100,'put_call':'PUT'}
+        data={'contractVersion':'option-strategies.v1','instrument':instrument,'expiry':'2027-01-15','resultId':'sha256:'+'a'*64,'strategies':{'sell_put':[row]}}
+        result={'success':True,'data':data}
+        with patch.object(product.workflow,'fetch_json',side_effect=[contract,result]) as fetch:
+            self.assertEqual(product.run(self.option_args('--confirm-usage')),result)
+            self.assertEqual(fetch.call_args.kwargs['body']['contract'],{'strike':100,'right':'PUT'})
+        for field,value in [('strike',110),('put_call','CALL'),('symbol','MSFT'),('expiry','2027-02-19')]:
+            with self.subTest(field=field):
+                bad=json.loads(json.dumps(result));bad['data']['strategies']['sell_put'][0][field]=value
+                with patch.object(product.workflow,'fetch_json',side_effect=[contract,bad]) as fetch:
+                    with self.assertRaises(product.workflow.WorkflowError) as error: product.run(self.option_args('--confirm-usage'))
+                    self.assertEqual(error.exception.code,'INVALID_WORKFLOW_RESPONSE');self.assertEqual(fetch.call_count,2)
+    def test_option_opportunities_preserve_identity_and_exclude_future_data(self):
+        from datetime import datetime,timedelta,timezone
+        now=datetime.now(timezone.utc);asof=(now-timedelta(minutes=10)).isoformat()
+        row={'id':'AAPL270115P00100000','symbol':'AAPL','expiry':(now+timedelta(days=20)).date().isoformat(),'strike':100,'optionType':'put','tradingDate':now.date().isoformat(),
+             'scoreState':'complete','scoreVerification':'matched_contract_session.v1','bidAskAsOf':asof}
+        row['scoreQuote']={**{k:row[k] for k in ('id','symbol','expiry','strike','optionType','tradingDate')},'asOf':asof,'snapshotAt':asof}
+        row['currentScore']={'method':'option-strategy-opportunity-v1','model':'SPRV','strategy':'cash_secured_put','availability':'complete','contractId':row['id'],'score':80,'snapshotId':'a'*64,'asOf':asof}
+        source={'version':'scheduled-market.v1','enabled':True,'generatedAt':asof,'serverTime':asof,'validUntil':(now+timedelta(hours=1)).isoformat(),
+                'groups':{'OPTIONS':{'kind':'option','state':'ready','asOf':asof,'items':[row]}}}
+        args=self.args('run','alphagbm-opportunities','--asset','options')
+        with patch.object(product.workflow,'fetch_json',return_value={'data':source}):
+            result=product.run(args);self.assertEqual(result['items'],[row])
+        source['serverTime']=(now+timedelta(hours=2)).isoformat()
+        with patch.object(product.workflow,'fetch_json',return_value={'data':source}):
+            result=product.run(args);self.assertEqual(result['status'],'refresh_required');self.assertEqual(result['items'],[])
+    def test_market_dataset_uses_one_bounded_query(self):
+        response={'contractVersion':'dataset-query.v1','usage':{'units':1},'data':{'items':[]}}
+        with patch.object(product.workflow,'fetch_json',return_value=response) as fetch:
+            product.run(self.args('run','alphagbm-data-options-chain','--ticker','AAPL','--expiry','2099-01-15','--limit','5','--request-id','chain-query-1','--confirm-usage'))
+            fetch.assert_called_once()
+            self.assertEqual(fetch.call_args.kwargs['body'],{'dataset':'options-chain','query':{'symbol':'AAPL','expiry':'2099-01-15','limit':'5'}})
+            self.assertEqual(fetch.call_args.kwargs['idempotency_key'],'chain-query-1')
+    def test_prediction_research_reuses_single_dataset_call(self):
+        response={'contractVersion':'dataset-query.v1','usage':{'units':1},'data':{'outcomes':[]}}
+        with patch.object(product.workflow,'fetch_json',return_value=response) as fetch:
+            product.run(self.args('run','alphagbm-prediction-research','--slug','example-contract','--request-id','prediction-query-1','--confirm-usage'))
+            fetch.assert_called_once()
+            self.assertEqual(fetch.call_args.kwargs['body'],{'dataset':'prediction-market','query':{'slug':'example-contract'}})
     def test_news_public_scope(self):
         with patch.object(product.workflow,'fetch_json',return_value={'articles':[]}) as fetch:
             r=product.run(self.args('run','alphagbm-data-news','--query','AI','--lang','zh'))
@@ -116,3 +169,19 @@ class ProductTests(unittest.TestCase):
     def test_preview_discloses_five_row_limit(self):
         r=product.render({'data':{'articles':[{'title':str(i)} for i in range(7)]}},'en')
         self.assertIn('7 records',r);self.assertIn('first 5 records',r)
+
+
+class SourceQueryTests(unittest.TestCase):
+    def test_source_specific_arguments_have_one_receipted_request(self):
+        cases=[
+            ('alphagbm-data-ashare-filings',['--ticker','600519','--category','reports'],{'code':'600519','category':'reports','page':'1'}),
+            ('alphagbm-data-hk-filings',['--ticker','0700.HK','--from-date','2026-11-01','--to-date','2026-11-20'],{'code':'00700','from':'2026-11-01','to':'2026-11-20'}),
+            ('alphagbm-data-earnings-calendar',['--ticker','AAPL','--from-date','2027-01-01','--to-date','2027-01-20'],{'symbol':'AAPL','from':'2027-01-01','to':'2027-01-20'}),
+            ('alphagbm-data-supply-chain',['--query','AAPL'],{'search':'AAPL'}),
+        ]
+        receipt={'contractVersion':'dataset-query.v1','usage':{'units':1},'data':{'items':[]}}
+        for skill,inputs,query in cases:
+            with self.subTest(skill=skill),patch.object(product.workflow,'fetch_json',return_value=receipt) as fetch:
+                args=product.parser().parse_args(['run',skill,'--request-id','source-query-1','--confirm-usage',*inputs])
+                self.assertEqual(product.run(args),receipt)
+                fetch.assert_called_once();self.assertEqual(fetch.call_args.kwargs['body']['query'],query)

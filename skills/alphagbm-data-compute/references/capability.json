@@ -9,6 +9,6 @@
   "mode": "public",
   "status": "public_read",
   "boundary": "Preserve contract currency, quote time and history completeness; this is not a rental-price index.",
-  "instructions": "",
+  "instructions": "Present H100/B200 perpetual-contract prices with their actual observation times, venues and units. Distinguish perpetual contract marks from physical GPU rental costs and spot hardware prices. Chart only the history actually returned, preserving gaps; explain funding or settlement definitions only where supplied. No order placement, wallet access or inferred execution price.",
   "endpoint": "/api/homepage/compute-market"
 }
