@@ -18,6 +18,7 @@ def main():
         command='guide' if x['mode']=='guide' else 'run '+x['id']
         if x['mode']=='stock' or x.get('dataset') in ('stock-market-data','options-chain','options-activity'): command+=' --ticker NVDA'
         if x.get('dataset') in ('options-chain','options-activity'): command+=' --expiry YYYY-MM-DD'
+        if x.get('dataset')=='ndx-supplement': command+=' --operation status --request-id NDX-STATUS-REQUEST-ID'
         if x.get('dataset')=='prediction-market': command+=' --slug MARKET-SLUG'
         if x.get('dataset')=='commodity-quotes': command+=' --commodity GC=F'
         if x.get('dataset')=='ashare-filings': command+=' --ticker 600519 --category reports'

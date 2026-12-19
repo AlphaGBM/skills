@@ -17,7 +17,7 @@
 | Understand prediction markets | `alphagbm-prediction-research` — outcome prices and settlement rules |
 | Learn | `alphagbm-stocks-course`, `alphagbm-options-course` — actual chapter learning paths |
 
-**This branch is the v4.1 completion candidate, not a production availability claim.** It implements 23 task packages; Nasdaq historical membership/valuation and social discussion datasets still stop because a customer-facing data source is not configured. New account endpoints require the matching backend release. See [verification](docs/VERIFICATION.md) for what has actually been exercised. Installation does not create a subscription or grant dataset access.
+**This branch is the v4.1 completion candidate, not a production availability claim.** It implements 24 task packages. NDX now connects to the deployed ndx-supplement API, beginning with a free authenticated snapshot status check. Social discussion remains blocked. Snapshot readiness is verified at query time; deployment is not proof of complete history. New account endpoints require the matching backend release. See [verification](docs/VERIFICATION.md) for what has actually been exercised. Installation does not create a subscription or grant dataset access.
 
 ## First useful result
 
@@ -26,7 +26,7 @@ Install the news package into your chosen client, then ask: “Use AlphaGBM to s
 ```sh
 git clone https://github.com/AlphaGBM/skills.git alphagbm-skills-v4
 cd alphagbm-skills-v4
-git checkout --detach 444d7282fbb9735bd23e16b984f96955fdcec982
+git checkout --detach 01b33bc1e46040689770a678e0b491205b510bda
 test ! -e .agents/skills/alphagbm-data-news && test ! -L .agents/skills/alphagbm-data-news && npx skills@1.9.0 add . --skill alphagbm-data-news --agent codex --copy -y
 python3 .agents/skills/alphagbm-data-news/scripts/run.py run alphagbm-data-news --lang en --limit 3 --html news.html
 ```

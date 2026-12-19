@@ -11,6 +11,39 @@ sys.path.insert(0,str(ROOT/'runtime'))
 import product
 class ProductTests(unittest.TestCase):
     def args(self,*args):return product.parser().parse_args(list(args))
+    def test_ndx_status_is_free_and_authenticated(self):
+        response={'contractVersion':'dataset-query.v1','usage':{'units':0},'data':{'snapshot':{'releaseId':'fixture'}}}
+        with patch.object(product.workflow,'fetch_json',return_value=response) as fetch:
+            result=product.run(self.args('run','alphagbm-data-ndx-history','--request-id','ndx-status-test'))
+            self.assertEqual(result,response)
+            self.assertEqual(fetch.call_args.kwargs['body'],{'dataset':'ndx-supplement','query':{'operation':'status'}})
+            self.assertTrue(fetch.call_args.kwargs['authenticated'])
+    def test_ndx_data_requires_approval_and_preserves_filters(self):
+        for operation,filters,expected in [
+            ('constituents',['--as-of','2026-12-14'],{'asOf':'2026-12-14'}),
+            ('membership',['--ticker','AAPL'],{'symbol':'AAPL'}),
+            ('changes',['--from-date','2026-01-01','--to-date','2026-12-14'],{'from':'2026-01-01','to':'2026-12-14'}),
+            ('observations',['--ticker','AAPL','--field','weight','--cursor','5'],{'symbol':'AAPL','field':'weight','cursor':'5'}),
+        ]:
+            args=['run','alphagbm-data-ndx-history','--operation',operation,'--request-id','ndx-data-test',*filters]
+            with self.subTest(operation=operation),patch.object(product.workflow,'fetch_json') as fetch:
+                with self.assertRaises(product.workflow.WorkflowError) as error: product.run(self.args(*args))
+                self.assertEqual(error.exception.code,'CONFIRM_USAGE');fetch.assert_not_called()
+            response={'contractVersion':'dataset-query.v1','usage':{'units':1},'data':{'items':[]}}
+            with patch.object(product.workflow,'fetch_json',return_value=response) as fetch:
+                product.run(self.args(*args,'--confirm-usage'))
+                self.assertEqual(fetch.call_count,1)
+                self.assertEqual(fetch.call_args.kwargs['body']['query'],{'operation':operation,'limit':'5',**expected})
+    def test_ndx_missing_snapshot_does_not_retry(self):
+        with patch.object(product.workflow,'fetch_json',side_effect=product.workflow.WorkflowError('NDX_DATASET_NOT_CONFIGURED','Unavailable')) as fetch:
+            with self.assertRaises(product.workflow.WorkflowError):
+                product.run(self.args('run','alphagbm-data-ndx-history','--request-id','ndx-status-test'))
+            self.assertEqual(fetch.call_count,1)
+    def test_ndx_rejects_filters_on_free_status(self):
+        with patch.object(product.workflow,'fetch_json') as fetch:
+            with self.assertRaises(product.workflow.WorkflowError):
+                product.run(self.args('run','alphagbm-data-ndx-history','--request-id','ndx-status-test','--ticker','AAPL'))
+            fetch.assert_not_called()
     def test_pending_never_calls_network(self):
         for x in product.catalogue()['skills']:
             if x['mode']!='blocked':continue
