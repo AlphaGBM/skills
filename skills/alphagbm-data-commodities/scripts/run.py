@@ -59,13 +59,30 @@ def run(args):
             command.append('--confirm-usage')
         return workflow.execute(workflow.parser().parse_args(command))
     if mode == 'dataset':
-        workflow.paid(args)
+        if not (item['dataset'] == 'ndx-supplement' and args.operation == 'status'):
+            workflow.paid(args)
         if not args.request_id or not re.fullmatch(r'[A-Za-z0-9:_-]{8,128}', args.request_id):
             raise workflow.WorkflowError('REQUEST_ID_REQUIRED', 'Supply --request-id (8-128 letters, digits, colon, underscore or dash). Reuse it only for an identical retry.')
         if (args.slug and item['dataset'] != 'prediction-market') or (args.page != 1 and item['dataset'] != 'ashare-filings'):
             raise workflow.WorkflowError('INVALID_FILTER', 'Use --report-id or cursor pagination, not published-article slugs/page numbers.')
         body = {'dataset': item['dataset']}
-        if item['dataset'] == 'research-reports':
+        if item['dataset'] == 'ndx-supplement':
+            if args.report_id or args.slug or args.expiry:
+                raise workflow.WorkflowError('INVALID_FILTER', 'Use NDX operation filters, not reports or options.')
+            fields = {'symbol': args.ticker, 'asOf': args.as_of, 'from': args.from_date,
+                      'to': args.to_date, 'field': args.field, 'q': args.query, 'cursor': args.cursor}
+            allowed = {'status': set(), 'constituents': {'asOf', 'q', 'cursor'},
+                       'membership': {'symbol', 'cursor'}, 'changes': {'from', 'to', 'cursor'},
+                       'observations': {'symbol', 'field', 'from', 'to', 'cursor'}}[args.operation]
+            if any(value is not None and key not in allowed for key, value in fields.items()):
+                raise workflow.WorkflowError('INVALID_FILTER', 'The filter does not apply to this NDX operation.')
+            if args.operation in ('membership', 'observations') and not args.ticker:
+                raise workflow.WorkflowError('INPUT_REQUIRED', 'Provide --ticker for membership or observations.')
+            body['query'] = {'operation': args.operation}
+            if args.operation != 'status':
+                body['query']['limit'] = str(args.limit)
+            body['query'].update({key: value for key, value in fields.items() if value is not None})
+        elif item['dataset'] == 'research-reports':
             if args.report_id:
                 if args.query or args.cursor:
                     raise workflow.WorkflowError('INVALID_FILTER', 'A report ID cannot be combined with search or cursor.')
@@ -344,6 +361,8 @@ def parser():
     p.add_argument('--protective-strike',type=float)
     p.add_argument('--cash',type=float);p.add_argument('--shares',type=float);p.add_argument('--cost-basis',type=float)
     p.add_argument('--contracts',type=int);p.add_argument('--multiplier',type=int);p.add_argument('--fees-total',type=float)
+    p.add_argument('--operation',choices=['status','constituents','membership','changes','observations'],default='status')
+    p.add_argument('--field')
     p.add_argument('--category',choices=['all','reports','guidance'],default='all')
     p.add_argument('--from-date');p.add_argument('--to-date');p.add_argument('--as-of')
     p.add_argument('--company-id');p.add_argument('--snapshot')

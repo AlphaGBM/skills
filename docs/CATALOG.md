@@ -7,7 +7,7 @@ Status describes scope, not a subscription promise. Unreleased packages explain 
 | alphagbm-data-news | 新闻数据 | public_preview |
 | alphagbm-data-reports | 研报数据 | account_dataset |
 | alphagbm-data-supply-chain | 全球供应链关系 | account_dataset |
-| alphagbm-data-ndx-history | 纳指100历史成分与估值 | not_released |
+| alphagbm-data-ndx-history | 纳指100历史数据 | account_dataset |
 | alphagbm-data-social | 科技与投资社媒讨论 | not_released |
 | alphagbm-data-options-activity | 美股期权成交与持仓 | account_dataset |
 | alphagbm-data-ashare-filings | A股公告与财报 | account_dataset |

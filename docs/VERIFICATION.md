@@ -1,6 +1,6 @@
 # Completion candidate — 2026-12-19
 
-- 25 product packages: 23 implemented candidate tasks, two blocked datasets (customer-facing Nasdaq history and social discussion). This is not 25 live APIs.
+- 25 product packages: 24 implemented tasks, one blocked dataset (social discussion); NDX connects to the deployed API but snapshot/data acceptance is not implied. This is not 25 live APIs.
 - 109 local client tests pass, including exact-option identity, one-query combination payoff and preserved partial receipts, holdings/cash checks, actual course access, bilingual HTML, installation and existing transport tests.
 - Matching backend candidate: 130 focused tests pass. Four additional source adapters cover A-share filings, HKEX filings, US earnings calendar and published supply-chain customer snapshots. PostgreSQL concurrency/session-isolation, dependency audit, security scan and the complete unit/integration suite passed in backend CI at0662397; image checks and the final revision are tracked on PR582. Local HTTP smoke verified catalogue, option/stock capability discovery and unauthenticated401 without provider calls.
 - Anonymous real-source reads confirmed CNINFO announcement metadata, HKEX issuer/date/document search, Gamma market fields and nine dated homepage option candidates. These reads did not charge an account.

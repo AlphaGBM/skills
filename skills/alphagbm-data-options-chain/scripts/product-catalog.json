@@ -51,15 +51,17 @@
     {
       "id": "alphagbm-data-ndx-history",
       "name": {
-        "zh": "纳指100历史成分与估值",
+        "zh": "纳指100历史数据",
         "en": "Nasdaq-100 history"
       },
-      "description": "Availability guide (external service not released): Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
-      "purpose": "Study historical membership and valuation; existing internal source is not licensed for commercial redistribution.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Query the published NDX snapshot: status, constituents, membership, changes and observations.",
+      "purpose": "Read versioned Nasdaq-100 reference data through the AlphaGBM account API.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "The API is deployed. Snapshot availability and fields must be checked using the free authenticated status operation. Data queries use account allowance; no claim of complete price or valuation history.",
+      "instructions": "Start with --operation status and a stable --request-id; this authenticated readiness check is free and needs no --confirm-usage. If the snapshot is unavailable, stop and report its returned status. After approval use --confirm-usage for constituents, membership, changes or observations. Use --ticker for membership/observations, --as-of for constituents, --from-date/--to-date for changes/observations, --field for observations, and --cursor for the next page. Each page is a separate query; identical retries reuse their request ID. Preserve release ID, source, dates, quality flags and missing fields; never infer full valuation coverage from deployment. On 402 link to official plans. On NDX_DATASET_NOT_CONFIGURED or NDX_DATASET_UNAVAILABLE report unavailable, without substituting current constituents or local data.",
+      "dataset": "ndx-supplement",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-social",
