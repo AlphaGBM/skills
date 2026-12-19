@@ -17,7 +17,7 @@
 | Understand prediction markets | `alphagbm-prediction-research` — outcome prices and settlement rules |
 | Learn | `alphagbm-stocks-course`, `alphagbm-options-course` — actual chapter learning paths |
 
-**This branch is the v4.1 completion candidate, not a production availability claim.** It implements 24 task packages. NDX now connects to the deployed ndx-supplement API, beginning with a free authenticated snapshot status check. Social discussion remains blocked. Snapshot readiness is verified at query time; deployment is not proof of complete history. New account endpoints require the matching backend release. See [verification](docs/VERIFICATION.md) for what has actually been exercised. Installation does not create a subscription or grant dataset access.
+**Capabilities and access:** It implements 24 task packages. NDX now connects to the deployed ndx-supplement API, beginning with a free authenticated snapshot status check. Social discussion remains blocked. Snapshot readiness is verified at query time; deployment is not proof of complete history. New account endpoints require the matching backend release. See [verification](docs/VERIFICATION.md) for what has actually been exercised. Installation does not create a subscription or grant dataset access.
 
 ## First useful result
 
