@@ -26,12 +26,12 @@ Install the news package into your chosen client, then ask: “Use AlphaGBM to s
 ```sh
 git clone https://github.com/AlphaGBM/skills.git alphagbm-skills-v4
 cd alphagbm-skills-v4
-git checkout --detach 46239f03725cf9c12cd971285dbf58529cfe8ceb
+git checkout --detach 444d7282fbb9735bd23e16b984f96955fdcec982
 test ! -e .agents/skills/alphagbm-data-news && test ! -L .agents/skills/alphagbm-data-news && npx skills@1.9.0 add . --skill alphagbm-data-news --agent codex --copy -y
 python3 .agents/skills/alphagbm-data-news/scripts/run.py run alphagbm-data-news --lang en --limit 3 --html news.html
 ```
 
-This command installs the verified v4 package revision from the official repository after this release PR is merged. Before merge, reviewers use the contributor checkout linked in PR #40. The existing-directory guard stops instead of overwriting an installed package; upgrade instructions preserve customizations. For Claude Code/Cursor and WorkBuddy see the host-specific installation guide. Do not install all packages by default. The Python runner needs Python 3.9+ and no additional package dependencies.
+This command installs the reviewed v4 package revision from the official repository. The existing-directory guard stops instead of overwriting an installed package; upgrade instructions preserve customizations. For Claude Code/Cursor and WorkBuddy see the host-specific installation guide. Do not install all packages by default. The Python runner needs Python 3.9+ and no additional package dependencies.
 
 Results start with a short introduction and task contents, then concise evidence. HTML is delivered as a real artifact when the host supports it; JSON data remains available. No synthetic fallback, fabricated dates, prices or subscription discounts.
 
