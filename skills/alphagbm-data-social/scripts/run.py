@@ -81,7 +81,7 @@ def run(args):
                 raise workflow.WorkflowError('INVALID_FILTER','Provide a six-digit issuer ticker and filing category/page.')
             body['query'] = {'code':args.ticker,'category':args.category,'page':str(args.page)}
         elif item['dataset'] == 'hk-filings':
-            if not args.ticker or not args.ticker.endswith('.HK') or not args.from_date or not args.to_date:
+            if not args.ticker or not args.ticker.endswith('.HK') or not args.from_date or not args.to_date or args.query or args.report_id or args.cursor:
                 raise workflow.WorkflowError('INPUT_REQUIRED','Provide an HK ticker and a date window of up to 31 days.')
             body['query'] = {'code':args.ticker[:-3].zfill(5),'from':args.from_date,'to':args.to_date}
         elif item['dataset'] == 'earnings-calendar':

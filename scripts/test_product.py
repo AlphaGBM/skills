@@ -169,3 +169,19 @@ class ProductTests(unittest.TestCase):
     def test_preview_discloses_five_row_limit(self):
         r=product.render({'data':{'articles':[{'title':str(i)} for i in range(7)]}},'en')
         self.assertIn('7 records',r);self.assertIn('first 5 records',r)
+
+
+class SourceQueryTests(unittest.TestCase):
+    def test_source_specific_arguments_have_one_receipted_request(self):
+        cases=[
+            ('alphagbm-data-ashare-filings',['--ticker','600519','--category','reports'],{'code':'600519','category':'reports','page':'1'}),
+            ('alphagbm-data-hk-filings',['--ticker','0700.HK','--from-date','2026-11-01','--to-date','2026-11-20'],{'code':'00700','from':'2026-11-01','to':'2026-11-20'}),
+            ('alphagbm-data-earnings-calendar',['--ticker','AAPL','--from-date','2027-01-01','--to-date','2027-01-20'],{'symbol':'AAPL','from':'2027-01-01','to':'2027-01-20'}),
+            ('alphagbm-data-supply-chain',['--query','AAPL'],{'search':'AAPL'}),
+        ]
+        receipt={'contractVersion':'dataset-query.v1','usage':{'units':1},'data':{'items':[]}}
+        for skill,inputs,query in cases:
+            with self.subTest(skill=skill),patch.object(product.workflow,'fetch_json',return_value=receipt) as fetch:
+                args=product.parser().parse_args(['run',skill,'--request-id','source-query-1','--confirm-usage',*inputs])
+                self.assertEqual(product.run(args),receipt)
+                fetch.assert_called_once();self.assertEqual(fetch.call_args.kwargs['body']['query'],query)

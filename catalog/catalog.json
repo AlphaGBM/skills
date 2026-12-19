@@ -13,7 +13,7 @@
       "mode": "editorial",
       "status": "public_preview",
       "boundary": "Published editorial news only, not the entire upstream news feed or licensed full-text archive.",
-      "instructions": "",
+      "instructions": "Ask for a company or topic if absent. Search with --query and a small --limit; show headline, publication date, concise summary and original sources. Identify this as published AlphaGBM news coverage, not a complete real-time wire. Separate reported facts from your impact interpretation. Pagination and opening an article are explicit follow-up tasks; never assume news proves a price move.",
       "collection": "news",
       "view": "news"
     },
@@ -145,7 +145,7 @@
       "mode": "macro",
       "status": "public_read",
       "boundary": "Preserve event time, publication time, data period, demo flags and original sources.",
-      "instructions": "",
+      "instructions": "Use --query for the requested macro/policy theme and --limit for a bounded page. Separate the date the record was published from the event or data-release time. Show affected markets and sources only where present. This feed is event records, not an economic time-series terminal; do not invent consensus, actual-versus-estimate surprises or historical series.",
       "endpoint": "/api/macro-news"
     },
     {
@@ -174,7 +174,7 @@
       "mode": "public",
       "status": "public_read",
       "boundary": "Preserve contract currency, quote time and history completeness; this is not a rental-price index.",
-      "instructions": "",
+      "instructions": "Present H100/B200 perpetual-contract prices with their actual observation times, venues and units. Distinguish perpetual contract marks from physical GPU rental costs and spot hardware prices. Chart only the history actually returned, preserving gaps; explain funding or settlement definitions only where supplied. No order placement, wallet access or inferred execution price.",
       "endpoint": "/api/homepage/compute-market"
     },
     {
@@ -203,7 +203,7 @@
       "mode": "public",
       "status": "public_read",
       "boundary": "Publication readiness does not guarantee every source is fresh; preserve buyback/source warnings and dates.",
-      "instructions": "",
+      "instructions": "Separate the cross-listing price comparison, FX/conversion assumptions and buyback observations. Preserve each source date and missing rate; never mix dates into an apparent executable premium. Distinguish announced repurchases from executed repurchases. Summarize the cross-market relationship and the main unverified assumption without issuing a trading instruction.",
       "endpoint": "/api/public/market-pulse/sk-hynix"
     },
     {
