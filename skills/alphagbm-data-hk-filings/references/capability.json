@@ -4,10 +4,12 @@
     "zh": "港股公司公告",
     "en": "Hong Kong filings"
   },
-  "description": "Availability guide (external service not released): Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
+  "description": "Retrieve Hong Kong issuer announcement metadata and original links from official HKEX search.",
   "purpose": "Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
-  "mode": "blocked",
-  "status": "not_released",
-  "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-  "instructions": ""
+  "mode": "dataset",
+  "status": "account_dataset",
+  "boundary": "Account allowance query. Official HKEX announcement metadata and source links for one issuer, up to 31 days and 100 records. No PDF extraction or automatic bulk download.",
+  "instructions": "Ask for the Hong Kong ticker and date window. Use --ticker 0700.HK --from-date YYYY-MM-DD --to-date YYYY-MM-DD --request-id UNIQUE-ID --confirm-usage. Keep publication timestamps and original document links. If truncated, narrow the window only after agreeing another query. A date/issuer query is not a full-history claim.",
+  "dataset": "hk-filings",
+  "endpoint": "/api/v1/datasets/query"
 }

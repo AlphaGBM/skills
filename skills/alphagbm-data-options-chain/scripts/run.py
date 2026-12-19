@@ -28,7 +28,7 @@ def run(args):
         return {'catalogue': {'version': cat['version'], 'skills': [{k:x[k] for k in ('id','name','status','boundary')} for x in cat['skills']]}, 'access': access(args.lang)}
     if args.command == 'access':
         item = next((x for x in cat['skills'] if x['id'] == args.skill), None)
-        if item and item['mode'] == 'dataset':
+        if item and item['mode'] in ('dataset','portfolio'):
             allowance = workflow.fetch_json('GET', '/api/v1/datasets/allowance', authenticated=True)
             if allowance.get('queryCost') != 1 or not all(isinstance(allowance.get(k), int) and not isinstance(allowance.get(k), bool) and allowance[k] >= 0 for k in ('freeRemaining', 'creditsRemaining')):
                 raise workflow.WorkflowError('INVALID_RESPONSE', 'Account allowance could not be verified.')
@@ -43,9 +43,12 @@ def run(args):
         return run(parser().parse_args(['guide','--lang',args.lang]))
     if mode == 'blocked':
         raise workflow.WorkflowError('CAPABILITY_NOT_RELEASED', item['boundary'], {'skill': item['id'], 'status': item['status']})
+    if mode == 'portfolio':
+        import portfolio
+        return portfolio.run(args)
     if mode == 'course':
-        return {'status': 'navigation_only', 'url': 'https://www.alphagbm.com/' + args.lang + '/knowledge/courses/' + item['course'],
-                'language': 'zh_original', 'boundary': item['boundary']}
+        import course
+        return course.run(args,item)
     if mode == 'exact_option':
         return exact_option(args)
     if mode == 'stock':
@@ -59,7 +62,7 @@ def run(args):
         workflow.paid(args)
         if not args.request_id or not re.fullmatch(r'[A-Za-z0-9:_-]{8,128}', args.request_id):
             raise workflow.WorkflowError('REQUEST_ID_REQUIRED', 'Supply --request-id (8-128 letters, digits, colon, underscore or dash). Reuse it only for an identical retry.')
-        if (args.slug and item['dataset'] != 'prediction-market') or args.page != 1:
+        if (args.slug and item['dataset'] != 'prediction-market') or (args.page != 1 and item['dataset'] != 'ashare-filings'):
             raise workflow.WorkflowError('INVALID_FILTER', 'Use --report-id or cursor pagination, not published-article slugs/page numbers.')
         body = {'dataset': item['dataset']}
         if item['dataset'] == 'research-reports':
@@ -73,6 +76,26 @@ def run(args):
                 body['query'] = {'limit': str(args.limit)}
                 if args.query: body['query']['query'] = args.query
                 if args.cursor: body['query']['cursor'] = args.cursor
+        elif item['dataset'] == 'ashare-filings':
+            if not args.ticker or args.query or args.report_id or args.cursor:
+                raise workflow.WorkflowError('INVALID_FILTER','Provide a six-digit issuer ticker and filing category/page.')
+            body['query'] = {'code':args.ticker,'category':args.category,'page':str(args.page)}
+        elif item['dataset'] == 'hk-filings':
+            if not args.ticker or not args.ticker.endswith('.HK') or not args.from_date or not args.to_date:
+                raise workflow.WorkflowError('INPUT_REQUIRED','Provide an HK ticker and a date window of up to 31 days.')
+            body['query'] = {'code':args.ticker[:-3].zfill(5),'from':args.from_date,'to':args.to_date}
+        elif item['dataset'] == 'earnings-calendar':
+            if not args.ticker or not args.from_date or not args.to_date or args.query or args.cursor or args.report_id:
+                raise workflow.WorkflowError('INVALID_FILTER','Provide one US ticker and --from-date/--to-date, up to 31 days.')
+            body['query'] = {'symbol':args.ticker,'from':args.from_date,'to':args.to_date}
+        elif item['dataset'] == 'supply-chain':
+            if args.report_id or bool(args.query) == bool(args.company_id):
+                raise workflow.WorkflowError('INVALID_FILTER','Use a company search or one company ID, not both.')
+            body['query'] = {'search':args.query} if args.query else {'companyId':args.company_id,'snapshot':args.snapshot or '', 'limit':str(args.limit),'direction':args.direction}
+            if args.as_of:body['query']['date']=args.as_of
+            if args.cursor:
+                if args.query:raise workflow.WorkflowError('INVALID_FILTER','Search has no cursor; refine the company search.')
+                body['query']['cursor']=args.cursor
         elif item['dataset'] == 'commodity-quotes':
             if not args.commodity or args.query or args.ticker or args.report_id or args.cursor:
                 raise workflow.WorkflowError('INVALID_FILTER','Provide a supported --commodity symbol.')
@@ -236,7 +259,31 @@ def render(value, language='en', title='AlphaGBM'):
         value={**value,'catalogue':{**value['catalogue'],'skills':[{**row,'name':row['name'][language]} for row in value['catalogue']['skills']]}}
     body=value.get('data',value) if isinstance(value,dict) else value
     preview_html=''
-    if isinstance(body,dict) and isinstance(body.get('articles'),list):
+    if isinstance(value,dict) and value.get('strategy') in ('cash_secured_put','covered_call','put_credit_spread','collar'):
+        fields=[('netPremium','净权利金','Net premium'),('requiredCash','所需现金','Required cash'),('requiredShares','所需正股','Required shares'),('maxLoss','到期最大损失','Maximum expiry loss'),('maxProfit','到期最大收益','Maximum expiry profit'),('breakEven','盈亏平衡','Break-even')]
+        overview=('到期情景测算 · 买卖价仅作参考' if zh else 'Expiry scenarios · indicative bid/ask only')
+        preview_html='<p>'+esc(value['symbol'])+' · '+esc(value['expiry'])+' · '+esc(value['status'])+'</p><div class="cards">'
+        for key,cn,en in fields:
+            preview_html+='<article><small>'+esc(cn if zh else en)+'</small><h2>'+node(value.get(key))+'</h2></article>'
+        preview_html+='</div>'
+        points=value.get('scenarios',[])
+        if points:
+            max_x=max(p['expiryPrice'] for p in points)
+            lo=min(0,min(p['profitLoss'] for p in points));hi=max(0,max(p['profitLoss'] for p in points))
+            span=hi-lo or 1
+            coords=' '.join(str(round(40+720*p['expiryPrice']/max_x,2))+','+str(round(230-190*(p['profitLoss']-lo)/span,2)) for p in points)
+            zero=round(230-190*(0-lo)/span,2)
+            chart_label='到期股价与盈亏' if zh else 'Expiry share price and profit/loss'
+            preview_html+='<svg role="img" aria-label="'+chart_label+'" viewBox="0 0 800 270" style="width:100%;height:auto"><line x1="40" x2="760" y1="'+str(zero)+'" y2="'+str(zero)+'" stroke="currentColor" opacity=".3"/><polyline points="'+coords+'" fill="none" stroke="#169c98" stroke-width="4"/><text x="40" y="260" fill="currentColor">'+chart_label+'</text></svg>'+node(points)
+        if value.get('missing'):preview_html+=node(value['missing'])
+    elif isinstance(value,dict) and value.get('status')=='learning_guide':
+        overview=value['nextStep']
+        preview_html='<ol>'
+        for chapter in value['chapters']:
+            label={'public':('公开阅读','Public reading'),'sign_in':('登录后阅读','Sign in to read'),'membership':('会员章节','Membership chapter')}[chapter['access']][0 if zh else 1]
+            preview_html+='<li><article><a href="'+esc(chapter['url'])+'">'+esc(chapter['title'])+'</a><p>'+str(chapter['minutes'])+(' 分钟 · ' if zh else ' min · ')+label+'</p></article></li>'
+        preview_html+='</ol>'
+    elif isinstance(body,dict) and isinstance(body.get('articles'),list):
         articles=body['articles']
         preview_html='<p>'+str(len(articles))+(' 条记录' if zh else ' records')+'</p>'
         if not articles:preview_html+='<p>'+('没有匹配的公开内容。' if zh else 'No matching published records.')+'</p>'
@@ -260,7 +307,7 @@ def render(value, language='en', title='AlphaGBM'):
     else:
         preview=body
         if isinstance(body,dict) and isinstance(body.get('items'),list):
-            preview=[{k:v for k,v in row.items() if k in ('title','summary','symbol','market','asOf','published_at','status','score','source_name')} if isinstance(row,dict) else row for row in body['items'][:5]]
+            preview=[{k:v for k,v in row.items() if k in ('title','summary','symbol','code','right','strike','bid','ask','volume','openInterest','date','publishedAt','documentUrl','market','asOf','published_at','status','score','source_name')} if isinstance(row,dict) else row for row in body['items'][:5]]
         preview_html=node(preview)
     purchase_note=('套餐链接仅供了解现有权益，不表示本次数据已开放购买。' if zh else 'The plan link describes existing access; it does not mean this dataset is available to purchase.')
     css = """
@@ -293,13 +340,21 @@ def parser():
     p.add_argument('--expiry');p.add_argument('--strike',type=float)
     p.add_argument('--right',choices=['CALL','PUT'])
     p.add_argument('--strategy',choices=['sell_put','sell_call','buy_put','buy_call'])
+    p.add_argument('--portfolio-strategy',choices=['cash_secured_put','covered_call','put_credit_spread','collar'])
+    p.add_argument('--protective-strike',type=float)
+    p.add_argument('--cash',type=float);p.add_argument('--shares',type=float);p.add_argument('--cost-basis',type=float)
+    p.add_argument('--contracts',type=int);p.add_argument('--multiplier',type=int);p.add_argument('--fees-total',type=float)
+    p.add_argument('--category',choices=['all','reports','guidance'],default='all')
+    p.add_argument('--from-date');p.add_argument('--to-date');p.add_argument('--as-of')
+    p.add_argument('--company-id');p.add_argument('--snapshot')
+    p.add_argument('--direction',choices=['both','inbound','outbound'],default='both')
     p.add_argument('--commodity',choices=['GC=F','SI=F','HG=F','PL=F','CL=F','BZ=F','NG=F','ZC=F','ZW=F','ZS=F','KC=F','SB=F','CC=F','CT=F'])
     p.add_argument('--asset',choices=['stocks','options'],default='stocks')
     p.add_argument('--market',choices=['US','HK','CN','ALL'],default='ALL')
     p.add_argument('--style',choices=['quality','value','growth','momentum','balanced'],default='quality')
     p.add_argument('--limit',type=workflow.limit,default=5)
     p.add_argument('--page',type=int,default=1)
-    p.add_argument('--query');p.add_argument('--slug')
+    p.add_argument('--chapter');p.add_argument('--query');p.add_argument('--slug')
     p.add_argument('--request-id');p.add_argument('--report-id');p.add_argument('--cursor')
     p.add_argument('--confirm-usage',action='store_true')
     p.add_argument('--html',type=Path,help='Write an HTML preview to a new file; JSON remains on stdout.')

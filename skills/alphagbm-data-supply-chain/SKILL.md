@@ -1,14 +1,14 @@
 ---
 name: alphagbm-data-supply-chain
-description: "Availability guide (external service not released): Query customer and supplier relationships when a licensed external dataset is available."
+description: "Query company relationships from the published customer supply-chain snapshot."
 ---
 
 # Supply chain relationships / 全球供应链关系
 
-Query customer and supplier relationships when a licensed external dataset is available.
+Query company relationships from the published customer supply-chain snapshot.
 
 ## Availability
-The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.
+Existing account audience permissions are required in addition to allowance. A subscription or installation does not grant unpublished dataset access. One bounded page per approved query.
 
 ## Deliver a useful result
 Open each user-invoked task with one short AlphaGBM introduction in the user's language, then a compact contents line for THIS task. Nested tool calls do not repeat the opening. Chinese: “AlphaGBM，把数据、基本面与市场情绪连接到你的研究。” English: “AlphaGBM connects data, fundamentals and market sentiment to your research.”
@@ -19,12 +19,12 @@ Default to concise HTML: conclusion or data overview, key metrics, a supported c
 Resolve <skill-dir> to this complete installed directory. Read references/capability.json for exact scope.
 
 ```bash
-python3 "<skill-dir>/scripts/run.py" run alphagbm-data-supply-chain --lang en
+python3 "<skill-dir>/scripts/run.py" run alphagbm-data-supply-chain --query AAPL --lang en
 ```
 
-Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis and account datasets, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
+Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For account analysis, option combinations and account datasets, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
 
-
+First search with --query; then use the returned company ID and snapshotVersion with --company-id/--snapshot. Preserve snapshot date, relationship direction and source caveats. Each successful search/page uses one shared unit; do not automatically fetch all pages or request internal reader keys. Use a stable --request-id and --confirm-usage after approval; retries of the same request reuse the receipt.
 
 ## Purchase and account access
-Use `python3 "<skill-dir>/scripts/run.py" access --lang en` (or zh) for official account links. Prices, remaining allowance and discounts are not inferred. The pricing page is navigation, not a checkout session or proof of payment. Unreleased capabilities must not be sold as available. Existing authorized access should be reused. Do not request browser cookies, another user’s key or internal endpoints.
+Use `python3 "<skill-dir>/scripts/run.py" access alphagbm-data-supply-chain --lang en` (or zh) for official account links. Prices, remaining allowance and discounts are not inferred. The pricing page is navigation, not a checkout session or proof of payment. Unreleased capabilities must not be sold as available. Existing authorized access should be reused. Do not request browser cookies, another user’s key or internal endpoints.
