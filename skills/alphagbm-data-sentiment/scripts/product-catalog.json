@@ -111,7 +111,7 @@
         "en": "Hong Kong filings"
       },
       "description": "Retrieve Hong Kong issuer announcement metadata and original links from official HKEX search.",
-      "purpose": "Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.",
+      "purpose": "Retrieve Hong Kong issuer announcement metadata and original links from official HKEX search.",
       "mode": "dataset",
       "status": "account_dataset",
       "boundary": "Account allowance query. Official HKEX announcement metadata and source links for one issuer, up to 31 days and 100 records. No PDF extraction or automatic bulk download.",

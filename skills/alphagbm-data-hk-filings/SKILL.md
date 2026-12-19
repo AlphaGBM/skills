@@ -5,7 +5,7 @@ description: "Retrieve Hong Kong issuer announcement metadata and original links
 
 # Hong Kong filings / 港股公司公告
 
-Find Hong Kong issuer announcements; the current website links to HKEXnews, not a released AlphaGBM dataset API.
+Retrieve Hong Kong issuer announcement metadata and original links from official HKEX search.
 
 ## Availability
 Account allowance query. Official HKEX announcement metadata and source links for one issuer, up to 31 days and 100 records. No PDF extraction or automatic bulk download.
