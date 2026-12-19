@@ -61,6 +61,19 @@ class ProductTests(unittest.TestCase):
         source['serverTime']=(now+timedelta(hours=2)).isoformat()
         with patch.object(product.workflow,'fetch_json',return_value={'data':source}):
             result=product.run(args);self.assertEqual(result['status'],'refresh_required');self.assertEqual(result['items'],[])
+    def test_market_dataset_uses_one_bounded_query(self):
+        response={'contractVersion':'dataset-query.v1','usage':{'units':1},'data':{'items':[]}}
+        with patch.object(product.workflow,'fetch_json',return_value=response) as fetch:
+            product.run(self.args('run','alphagbm-data-options-chain','--ticker','AAPL','--expiry','2099-01-15','--limit','5','--request-id','chain-query-1','--confirm-usage'))
+            fetch.assert_called_once()
+            self.assertEqual(fetch.call_args.kwargs['body'],{'dataset':'options-chain','query':{'symbol':'AAPL','expiry':'2099-01-15','limit':'5'}})
+            self.assertEqual(fetch.call_args.kwargs['idempotency_key'],'chain-query-1')
+    def test_prediction_research_reuses_single_dataset_call(self):
+        response={'contractVersion':'dataset-query.v1','usage':{'units':1},'data':{'outcomes':[]}}
+        with patch.object(product.workflow,'fetch_json',return_value=response) as fetch:
+            product.run(self.args('run','alphagbm-prediction-research','--slug','example-contract','--request-id','prediction-query-1','--confirm-usage'))
+            fetch.assert_called_once()
+            self.assertEqual(fetch.call_args.kwargs['body'],{'dataset':'prediction-market','query':{'slug':'example-contract'}})
     def test_news_public_scope(self):
         with patch.object(product.workflow,'fetch_json',return_value={'articles':[]}) as fetch:
             r=product.run(self.args('run','alphagbm-data-news','--query','AI','--lang','zh'))

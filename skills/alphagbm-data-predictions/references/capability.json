@@ -4,10 +4,12 @@
     "zh": "预测市场数据",
     "en": "Prediction market data"
   },
-  "description": "Availability guide (external service not released): Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
-  "purpose": "Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
-  "mode": "blocked",
-  "status": "not_released",
-  "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-  "instructions": ""
+  "description": "Retrieve one prediction contract, its outcome prices and settlement rules.",
+  "purpose": "Retrieve one prediction contract, its outcome prices and settlement rules.",
+  "mode": "dataset",
+  "status": "account_dataset",
+  "boundary": "One exact Polymarket market slug per approved account query. Preserves active/closed status, settlement rules, missing quote time and source metadata. Current outcome prices only; no price history or order execution. One successful query uses one shared unit; duplicate request IDs do not spend again.",
+  "instructions": "Confirm the exact market slug and use --slug plus a stable --request-id. Explain price versus objective probability, settlement conditions, deadlines, liquidity and evidence that could change the view. Do not infer the quote timestamp from updatedAt or retrievedAt. Reuse an already retrieved result when analyzing it; do not charge twice for the data and its explanation. Keep original settlement rules and cite the returned source.",
+  "dataset": "prediction-market",
+  "endpoint": "/api/v1/datasets/query"
 }

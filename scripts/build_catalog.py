@@ -16,7 +16,10 @@ def main():
     for x in cat['skills']:
         folder=ROOT/'skills'/x['id']
         command='guide' if x['mode']=='guide' else 'run '+x['id']
-        if x['mode']=='stock': command+=' --ticker NVDA'
+        if x['mode']=='stock' or x.get('dataset') in ('stock-market-data','options-chain','options-activity'): command+=' --ticker NVDA'
+        if x.get('dataset') in ('options-chain','options-activity'): command+=' --expiry YYYY-MM-DD'
+        if x.get('dataset')=='prediction-market': command+=' --slug MARKET-SLUG'
+        if x.get('dataset')=='commodity-quotes': command+=' --commodity GC=F'
         if x['mode']=='exact_option': command+=' --ticker NVDA --expiry YYYY-MM-DD --strike STRIKE --right PUT --strategy sell_put'
         text='---\nname: '+x['id']+'\ndescription: '+json.dumps(x['description'],ensure_ascii=False)+'\n---\n\n# '+x['name']['en']+' / '+x['name']['zh']+'\n\n'+x['purpose']+'\n\n## Availability\n'+x['boundary']+'\n\n'+COMMON+'\n## Execute\nResolve <skill-dir> to this complete installed directory. Read references/capability.json for exact scope.\n\n```bash\npython3 "<skill-dir>/scripts/run.py" '+command+' --lang en\n```\n\nUse --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis and account datasets, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.\n\n'+x['instructions']+'\n\n## Purchase and account access\nUse `python3 "<skill-dir>/scripts/run.py" access --lang en` (or zh) for official account links. Prices, remaining allowance and discounts are not inferred. The pricing page is navigation, not a checkout session or proof of payment. Unreleased capabilities must not be sold as available. Existing authorized access should be reused. Do not request browser cookies, another user’s key or internal endpoints.\n'
         files[folder/'SKILL.md']=text

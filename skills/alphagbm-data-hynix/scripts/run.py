@@ -59,7 +59,7 @@ def run(args):
         workflow.paid(args)
         if not args.request_id or not re.fullmatch(r'[A-Za-z0-9:_-]{8,128}', args.request_id):
             raise workflow.WorkflowError('REQUEST_ID_REQUIRED', 'Supply --request-id (8-128 letters, digits, colon, underscore or dash). Reuse it only for an identical retry.')
-        if args.slug or args.page != 1:
+        if (args.slug and item['dataset'] != 'prediction-market') or args.page != 1:
             raise workflow.WorkflowError('INVALID_FILTER', 'Use --report-id or cursor pagination, not published-article slugs/page numbers.')
         body = {'dataset': item['dataset']}
         if item['dataset'] == 'research-reports':
@@ -73,6 +73,24 @@ def run(args):
                 body['query'] = {'limit': str(args.limit)}
                 if args.query: body['query']['query'] = args.query
                 if args.cursor: body['query']['cursor'] = args.cursor
+        elif item['dataset'] == 'commodity-quotes':
+            if not args.commodity or args.query or args.ticker or args.report_id or args.cursor:
+                raise workflow.WorkflowError('INVALID_FILTER','Provide a supported --commodity symbol.')
+            body['query'] = {'symbol':args.commodity}
+        elif item['dataset'] == 'prediction-market':
+            if not args.slug or args.query or args.cursor or args.report_id or args.ticker:
+                raise workflow.WorkflowError('INVALID_FILTER','Provide one market --slug, not an event title or URL.')
+            body['query'] = {'slug':args.slug}
+        elif item['dataset'] in ('stock-market-data','options-chain','options-activity'):
+            if not args.ticker or args.query or args.cursor or args.report_id:
+                raise workflow.WorkflowError('INVALID_FILTER','Provide one ticker, not report search or pagination filters.')
+            body['query'] = {'symbol': args.ticker}
+            if item['dataset'] != 'stock-market-data':
+                if not args.expiry:
+                    raise workflow.WorkflowError('INPUT_REQUIRED','Provide the exact expiry.')
+                body['query'].update(expiry=args.expiry,limit=str(args.limit))
+            elif args.expiry:
+                raise workflow.WorkflowError('INVALID_FILTER','Stock quotes do not take an option expiry.')
         elif args.query or args.cursor or args.report_id:
             raise workflow.WorkflowError('INVALID_FILTER', 'Market sentiment returns the three dated market backgrounds.')
         result = workflow.fetch_json('POST', '/api/v1/datasets/query', authenticated=True, body=body, idempotency_key=args.request_id)
@@ -275,6 +293,7 @@ def parser():
     p.add_argument('--expiry');p.add_argument('--strike',type=float)
     p.add_argument('--right',choices=['CALL','PUT'])
     p.add_argument('--strategy',choices=['sell_put','sell_call','buy_put','buy_call'])
+    p.add_argument('--commodity',choices=['GC=F','SI=F','HG=F','PL=F','CL=F','BZ=F','NG=F','ZC=F','ZW=F','ZS=F','KC=F','SB=F','CC=F','CT=F'])
     p.add_argument('--asset',choices=['stocks','options'],default='stocks')
     p.add_argument('--market',choices=['US','HK','CN','ALL'],default='ALL')
     p.add_argument('--style',choices=['quality','value','growth','momentum','balanced'],default='quality')

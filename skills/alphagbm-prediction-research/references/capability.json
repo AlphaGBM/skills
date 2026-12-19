@@ -4,10 +4,12 @@
     "zh": "预测市场研究",
     "en": "Prediction market research"
   },
-  "description": "Availability guide (external service not released): Interpret a specified prediction event and its settlement rules using verified source data.",
-  "purpose": "Interpret a specified prediction event and its settlement rules using verified source data.",
-  "mode": "blocked",
-  "status": "not_released",
-  "boundary": "Structured live probability/history retrieval is not released in this runner. The homepage has real provider embeds, but do not read probabilities from the old market-derived analytics endpoint.",
-  "instructions": "Offer https://www.alphagbm.com for current provider embeds. If the user supplies dated contract evidence, distinguish market-implied prices from objective likelihood and AlphaGBM forecasts. No automatic trade."
+  "description": "Explain one prediction contract using its actual outcome prices and settlement rules.",
+  "purpose": "Explain one prediction contract using its actual outcome prices and settlement rules.",
+  "mode": "dataset",
+  "status": "account_dataset",
+  "boundary": "One exact Polymarket market slug per approved account query. Preserves active/closed status, settlement rules, missing quote time and source metadata. Current outcome prices only; no price history or order execution. One successful query uses one shared unit; duplicate request IDs do not spend again.",
+  "instructions": "Confirm the exact market slug and use --slug plus a stable --request-id. Explain price versus objective probability, settlement conditions, deadlines, liquidity and evidence that could change the view. Do not infer the quote timestamp from updatedAt or retrievedAt. Reuse an already retrieved result when analyzing it; do not charge twice for the data and its explanation. Keep original settlement rules and cite the returned source.",
+  "dataset": "prediction-market",
+  "endpoint": "/api/v1/datasets/query"
 }

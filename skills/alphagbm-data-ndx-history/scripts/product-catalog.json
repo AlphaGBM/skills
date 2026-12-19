@@ -78,12 +78,14 @@
         "zh": "美股期权成交与持仓",
         "en": "Options activity"
       },
-      "description": "Availability guide (external service not released): Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
-      "purpose": "Retrieve scoped option volume, open interest and volume/OI; do not infer informed trading from a ratio.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve volume and open interest for one underlying and expiry.",
+      "purpose": "Retrieve volume and open interest for one underlying and expiry.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "Requires explicit account allowance approval. One successful bounded query costs one shared unit; empty results cost zero. Current provider fields only, not a historical database. Preserve source timestamps and missing fields. Options are limited per side and report truncation.",
+      "instructions": "Confirm ticker and option expiry where applicable. Use a stable --request-id and --confirm-usage after approval. Retry only the identical request ID. Options-chain already includes volume and open interest: do not also charge for activity unless the user requests a separate query. A retrieval timestamp is not a quote observation time.",
+      "dataset": "options-activity",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-ashare-filings",
@@ -144,12 +146,14 @@
         "zh": "预测市场数据",
         "en": "Prediction market data"
       },
-      "description": "Availability guide (external service not released): Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
-      "purpose": "Retrieve real prediction market contracts and probabilities; webpage embeds alone do not expose structured quotes.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve one prediction contract, its outcome prices and settlement rules.",
+      "purpose": "Retrieve one prediction contract, its outcome prices and settlement rules.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "One exact Polymarket market slug per approved account query. Preserves active/closed status, settlement rules, missing quote time and source metadata. Current outcome prices only; no price history or order execution. One successful query uses one shared unit; duplicate request IDs do not spend again.",
+      "instructions": "Confirm the exact market slug and use --slug plus a stable --request-id. Explain price versus objective probability, settlement conditions, deadlines, liquidity and evidence that could change the view. Do not infer the quote timestamp from updatedAt or retrievedAt. Reuse an already retrieved result when analyzing it; do not charge twice for the data and its explanation. Keep original settlement rules and cite the returned source.",
+      "dataset": "prediction-market",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-compute",
@@ -200,12 +204,14 @@
         "zh": "股票行情与基本面",
         "en": "Stock market data"
       },
-      "description": "Availability guide (external service not released): Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
-      "purpose": "Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve current provider stock quotes and fundamentals without generating analysis.",
+      "purpose": "Retrieve current provider stock quotes and fundamentals without generating analysis.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "Requires explicit account allowance approval. One successful bounded query costs one shared unit; empty results cost zero. Current provider fields only, not a historical database. Preserve source timestamps and missing fields. Options are limited per side and report truncation.",
+      "instructions": "Confirm ticker and option expiry where applicable. Use a stable --request-id and --confirm-usage after approval. Retry only the identical request ID. Options-chain already includes volume and open interest: do not also charge for activity unless the user requests a separate query. A retrieval timestamp is not a quote observation time.",
+      "dataset": "stock-market-data",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-options-chain",
@@ -213,12 +219,14 @@
         "zh": "期权链与波动率",
         "en": "Options chain data"
       },
-      "description": "Availability guide (external service not released): Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
-      "purpose": "Retrieve option chain and volatility fields without creating a strategy recommendation; external dataset contract pending.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve a single expiry option chain with available quotes, IV and Greeks.",
+      "purpose": "Retrieve a single expiry option chain with available quotes, IV and Greeks.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "Requires explicit account allowance approval. One successful bounded query costs one shared unit; empty results cost zero. Current provider fields only, not a historical database. Preserve source timestamps and missing fields. Options are limited per side and report truncation.",
+      "instructions": "Confirm ticker and option expiry where applicable. Use a stable --request-id and --confirm-usage after approval. Retry only the identical request ID. Options-chain already includes volume and open interest: do not also charge for activity unless the user requests a separate query. A retrieval timestamp is not a quote observation time.",
+      "dataset": "options-chain",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-data-commodities",
@@ -226,12 +234,14 @@
         "zh": "商品行情",
         "en": "Commodity market data"
       },
-      "description": "Availability guide (external service not released): Retrieve supported commodity quotes and historical contract data; external dataset contract pending.",
-      "purpose": "Retrieve supported commodity quotes and historical contract data; external dataset contract pending.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.",
-      "instructions": ""
+      "description": "Retrieve a supported commodity’s published daily continuous-contract reference.",
+      "purpose": "Retrieve a supported commodity’s published daily continuous-contract reference.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "One approved account query retrieves one commodity from the existing daily snapshot. Preserve date, currency and price unit. This is a continuous-contract daily reference, not a live executable contract or official settlement. Missing or nonready snapshots cost zero.",
+      "instructions": "Use --commodity, a stable --request-id and --confirm-usage after approval. Explain USD versus US cents from priceUnit/currency. Never label a continuous-contract value an official settlement or infer verified causes from the price move.",
+      "dataset": "commodity-quotes",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-guide",
@@ -291,12 +301,14 @@
         "zh": "预测市场研究",
         "en": "Prediction market research"
       },
-      "description": "Availability guide (external service not released): Interpret a specified prediction event and its settlement rules using verified source data.",
-      "purpose": "Interpret a specified prediction event and its settlement rules using verified source data.",
-      "mode": "blocked",
-      "status": "not_released",
-      "boundary": "Structured live probability/history retrieval is not released in this runner. The homepage has real provider embeds, but do not read probabilities from the old market-derived analytics endpoint.",
-      "instructions": "Offer https://www.alphagbm.com for current provider embeds. If the user supplies dated contract evidence, distinguish market-implied prices from objective likelihood and AlphaGBM forecasts. No automatic trade."
+      "description": "Explain one prediction contract using its actual outcome prices and settlement rules.",
+      "purpose": "Explain one prediction contract using its actual outcome prices and settlement rules.",
+      "mode": "dataset",
+      "status": "account_dataset",
+      "boundary": "One exact Polymarket market slug per approved account query. Preserves active/closed status, settlement rules, missing quote time and source metadata. Current outcome prices only; no price history or order execution. One successful query uses one shared unit; duplicate request IDs do not spend again.",
+      "instructions": "Confirm the exact market slug and use --slug plus a stable --request-id. Explain price versus objective probability, settlement conditions, deadlines, liquidity and evidence that could change the view. Do not infer the quote timestamp from updatedAt or retrievedAt. Reuse an already retrieved result when analyzing it; do not charge twice for the data and its explanation. Keep original settlement rules and cite the returned source.",
+      "dataset": "prediction-market",
+      "endpoint": "/api/v1/datasets/query"
     },
     {
       "id": "alphagbm-option-strategies",

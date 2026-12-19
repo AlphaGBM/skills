@@ -1,14 +1,14 @@
 ---
 name: alphagbm-data-stocks
-description: "Availability guide (external service not released): Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending."
+description: "Retrieve current provider stock quotes and fundamentals without generating analysis."
 ---
 
 # Stock market data / 股票行情与基本面
 
-Retrieve stock quotes and fundamentals without generating an analysis; external dataset contract pending.
+Retrieve current provider stock quotes and fundamentals without generating analysis.
 
 ## Availability
-The external AlphaGBM dataset API and account access integration are not released. Installation cannot activate this service. Offer the official website; do not request payment for unavailable access or substitute generated records.
+Requires explicit account allowance approval. One successful bounded query costs one shared unit; empty results cost zero. Current provider fields only, not a historical database. Preserve source timestamps and missing fields. Options are limited per side and report truncation.
 
 ## Deliver a useful result
 Open each user-invoked task with one short AlphaGBM introduction in the user's language, then a compact contents line for THIS task. Nested tool calls do not repeat the opening. Chinese: “AlphaGBM，把数据、基本面与市场情绪连接到你的研究。” English: “AlphaGBM connects data, fundamentals and market sentiment to your research.”
@@ -19,12 +19,12 @@ Default to concise HTML: conclusion or data overview, key metrics, a supported c
 Resolve <skill-dir> to this complete installed directory. Read references/capability.json for exact scope.
 
 ```bash
-python3 "<skill-dir>/scripts/run.py" run alphagbm-data-stocks --lang en
+python3 "<skill-dir>/scripts/run.py" run alphagbm-data-stocks --ticker NVDA --lang en
 ```
 
 Use --lang zh for Chinese. Add --query/--limit/--page only where supported; inspect --help. For stock analysis and account datasets, obtain approval for allowance consumption before adding --confirm-usage; do not run the example as a demo or retry a possibly charged failure. No key is needed for documented public reads. Configure account credentials securely in the environment, never in chat.
 
-
+Confirm ticker and option expiry where applicable. Use a stable --request-id and --confirm-usage after approval. Retry only the identical request ID. Options-chain already includes volume and open interest: do not also charge for activity unless the user requests a separate query. A retrieval timestamp is not a quote observation time.
 
 ## Purchase and account access
 Use `python3 "<skill-dir>/scripts/run.py" access --lang en` (or zh) for official account links. Prices, remaining allowance and discounts are not inferred. The pricing page is navigation, not a checkout session or proof of payment. Unreleased capabilities must not be sold as available. Existing authorized access should be reused. Do not request browser cookies, another user’s key or internal endpoints.
